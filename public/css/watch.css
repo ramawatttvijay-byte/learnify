@@ -105,3 +105,14 @@
  .wstage.swap,.winfo,.wlist li{animation:none}
  .weq i{animation:none;height:10px}
 }
+
+/* own player (hosted video) */
+.wpl.wown video{object-fit:contain;background:#000}
+.wpl .wnext{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;background:rgba(7,6,26,.82);backdrop-filter:blur(6px);color:#fff}
+.wpl .wnext[hidden]{display:none}
+.wpl .wnext small{font:600 12px var(--bd);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.wpl .wnext b{font:600 clamp(18px,2.4vw,24px)/1.25 var(--hd);max-width:560px}
+.wpl .wnext span{font-size:14px;color:rgba(255,255,255,.7)}
+.wpl .wnext div{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.wpl .wnext .wnx{border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font:600 14px var(--bd);cursor:pointer}
+.wtx .wdur{display:block;font-size:12px;color:var(--mute);margin-top:2px}

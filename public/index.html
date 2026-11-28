@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=b76601dbf1">
+<link rel="stylesheet" href="css/site.css?v=47cff91c1e">
 <script src="js/backend.js?v=202611281524"></script>
 </head>
 <body>
@@ -1136,7 +1136,7 @@ function adminCourses(box){
         <input data-k="t" value="${esc(m.t)}" placeholder="Lesson title" aria-label="Lesson ${i+1} title">
         <input data-k="d" value="${esc(m.d||'')}" placeholder="What this lesson covers" aria-label="Lesson ${i+1} description">
         <input data-k="url" value="${esc(m.url||(m.drive?'https://drive.google.com/file/d/'+m.drive+'/view':''))}" placeholder="Google Drive video link: https://drive.google.com/file/d/…" aria-label="Lesson ${i+1} Google Drive link">
-        <div class="r">${m.url||m.drive?'<span class="vs">✓ Drive video linked</span>':''}
+        <div class="r">${m.src?'<span class="vs">✓ Video hosted (own player)</span>':m.url||m.drive?'<span class="vs">✓ Drive video linked</span>':''}
           <label class="ck"><input type="checkbox" data-k="free"${m.free?' checked':''}>Free preview</label>
           <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="bsm" data-mv="${i}:-1" aria-label="Move up">↑</button><button type="button" class="bsm" data-mv="${i}:1" aria-label="Move down">↓</button><button type="button" class="bsm dn" data-rm="${i}">Delete</button></span></div>
       </div></div>`).join('')}</div>
@@ -1164,7 +1164,7 @@ function adminCourses(box){
     if(d.isNew&&getC(d.s)){msg('cMsg','A course with this address already exists.');return}
     if(d.pay&&!safeUrl(d.pay)){msg('cMsg','Payment link must start with https://');return}
     if(!S.db){msg('cMsg','Saving is not available in this view.');return}
-    const body={t:d.t,cat:d.cat,by:d.by,d:d.d,price:d.price,status:d.status,pay:d.pay,thumb:d.thumb,ord:d.ord,modules:d.modules.filter(m=>m.t).map(m=>{const o={t:m.t,d:m.d||''};if(m.video)o.video=m.video;if(m.url)o.url=m.url;if(m.drive&&!m.url)o.drive=m.drive;if(m.free)o.free=true;return o})};
+    const body={t:d.t,cat:d.cat,by:d.by,d:d.d,price:d.price,status:d.status,pay:d.pay,thumb:d.thumb,ord:d.ord,modules:d.modules.filter(m=>m.t).map(m=>{const o={t:m.t,d:m.d||''};if(m.video)o.video=m.video;if(m.url)o.url=m.url;if(m.drive&&!m.url)o.drive=m.drive;if(m.src)o.src=m.src;if(m.dur)o.dur=m.dur;if(m.free)o.free=true;return o})};
     if(!SL.includes(d.s))body.img=d.img||'';
     try{await S.db.doc('courses/'+d.s).set(body);d.isNew=false;aSel=d.s;renderAdmin();msg('cMsg','Saved. The course page is live with these changes.',true)}catch(err){msg('cMsg',err&&err.code==='quota_exceeded'?'Storage is full. Delete something and try again.':'Could not save. Please try again.')}};
 }
@@ -1363,8 +1363,8 @@ document.getElementById('lf').addEventListener('submit',e=>{
 </script>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
-<script src="js/app.js?v=202611281524"></script>
-<script src="js/watch.js?v=202611281524"></script>
+<script src="js/app.js?v=202611282138"></script>
+<script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202611250622"></script>
 </body>
 </html>

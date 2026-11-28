@@ -35,11 +35,36 @@
       }
     } else if (L.S && L.S.admin) enrolled = true;
     const lessons = (course.modules || []).map((m, i) => {
-      const playable = !!m.drive || !!m.video;
+      const playable = !!m.drive || !!m.video || !!m.src;
       const open = enrolled || m.free;
       return Object.assign({}, m, { i, open, playable: open && playable });
     });
     return { slug, course, lessons, done: new Set(done), enrolled, wm };
+  }
+
+  const fmtDur = s => { s = Math.round(s); const m = Math.floor(s / 60), x = s % 60; return m ? `${m} min${x >= 30 && m < 10 ? ' ' + x + ' s' : ''}` : `${x} s`; };
+  const posKey = (slug, i) => `lf_pos:${slug}:${i}`;
+  // Own player: resume where the student left off, mark done at the end, then roll into the next lesson.
+  function wirePlayer() {
+    const v = document.getElementById('wVid'); if (!v || !state) return;
+    const i = state.cur, slug = state.slug;
+    let saved = 0; try { saved = +localStorage.getItem(posKey(slug, i)) || 0 } catch (e) {}
+    v.addEventListener('loadedmetadata', () => { if (saved > 5 && saved < v.duration - 10) v.currentTime = saved; }, { once: true });
+    let last = 0;
+    v.addEventListener('timeupdate', () => { const t = v.currentTime; if (Math.abs(t - last) > 5) { last = t; try { localStorage.setItem(posKey(slug, i), String(Math.floor(t))) } catch (e) {} } });
+    v.addEventListener('ended', () => {
+      try { localStorage.removeItem(posKey(slug, i)) } catch (e) {}
+      markDone(i, false);
+      const nx = state.lessons.find(x => x.i > i && x.playable);
+      const box = document.getElementById('wNext'); if (!nx || !box) return;
+      let n = 5;
+      box.hidden = false;
+      const paint = () => { box.innerHTML = `<small>Up next</small><b>${esc(nx.t)}</b><span>Starting in ${n}…</span><div><button type="button" class="btn btn-main" data-go>Play now</button><button type="button" class="wnx" data-stay>Stay here</button></div>`; };
+      paint();
+      const go = () => { clearInterval(tm); location.hash = '#watch-' + slug + '/' + (nx.i + 1); };
+      const tm = setInterval(() => { n--; if (n <= 0) go(); else paint(); }, 1000);
+      box.addEventListener('click', e => { if (e.target.closest('[data-go]')) go(); if (e.target.closest('[data-stay]')) { clearInterval(tm); box.hidden = true; } });
+    });
   }
 
   function progressHTML() {
@@ -56,6 +81,7 @@
       return `<div class="wpl wlock">${th ? `<img src="${esc(th)}" alt="">` : ''}<div class="wlk"><span class="wlki">${ICON.lock}</span><b>This lesson is part of the full course</b><p>Enrol once to unlock every lesson, recording and live class.</p>${c.status === 'live' && window.LFAPI ? `<button type="button" class="btn btn-main" data-buy="course:${esc(state.slug)}">Unlock course · ${priceTxt(c.price)}</button>` : `<a class="btn btn-main" href="#course-${esc(state.slug)}">See course details</a>`}</div></div>`;
     }
     if (l.drive) return `<div class="wpl" oncontextmenu="return false"><iframe src="https://drive.google.com/file/d/${encodeURIComponent(l.drive)}/preview" title="${esc(l.t)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe><span class="dvblock" aria-hidden="true"></span>${state.wm ? `<span class="wm" aria-hidden="true">${esc(state.wm)}</span>` : ''}</div>`;
+    if (l.src) return `<div class="wpl wown" oncontextmenu="return false"><video id="wVid" src="${esc(l.src)}" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback${thumbOf(state.course) ? ` poster="${esc(thumbOf(state.course))}"` : ''}></video>${state.wm ? `<span class="wm" aria-hidden="true">${esc(state.wm)}</span>` : ''}<div class="wnext" id="wNext" hidden></div></div>`;
     if (l.video) return `<div class="wpl"><video src="${esc(L.blob(l.video))}" controls playsinline controlslist="nodownload" oncontextmenu="return false"></video></div>`;
     return `<div class="wpl wempty"><div>${ICON.live}<b>Taught live on Zoom</b><p>The recording of this class will appear here after the session.</p></div></div>`;
   }
@@ -65,7 +91,7 @@
     const mark = cur && l.playable ? '<span class="weq" aria-hidden="true"><i></i><i></i><i></i></span>'
       : isDone ? `<span class="wck">${ICON.check}</span>` : !l.open ? `<span class="wlck">${ICON.lock}</span>` : `<span class="wno">${pad(l.i + 1)}</span>`;
     const tag = !state.enrolled && l.free ? '<em class="wfree">Free preview</em>' : !l.open ? '<em>Locked</em>' : isDone ? '<em class="wdone">Completed</em>' : l.playable ? '<em>Video</em>' : '<em>Live class</em>';
-    return `<li style="--i:${l.i}"><a href="#watch-${esc(state.slug)}/${l.i + 1}" class="${cur ? 'on' : ''}${!l.open ? ' lk' : ''}" ${cur ? 'aria-current="true"' : ''}>${mark}<span class="wtx"><b>${esc(l.t)}</b>${tag}</span></a></li>`;
+    return `<li style="--i:${l.i}"><a href="#watch-${esc(state.slug)}/${l.i + 1}" class="${cur ? 'on' : ''}${!l.open ? ' lk' : ''}" ${cur ? 'aria-current="true"' : ''}>${mark}<span class="wtx"><b>${esc(l.t)}</b>${tag}${l.dur ? `<small class="wdur">${fmtDur(l.dur)}</small>` : ''}</span></a></li>`;
   }
 
   function render() {
@@ -83,7 +109,7 @@
         <div class="wstage" id="wStage">${playerHTML(l)}</div>
         ${state.enrolled && ls.length && ls.every(x => state.done.has(x.i)) ? `<a class="wcert" href="#dash-certificates"><span>✓</span><div><b>Course complete</b><small>Your verified certificate is ready to download.</small></div><em>Get certificate →</em></a>` : ''}
         ${l ? `<div class="winfo">
-          <div class="wmeta"><span class="wchip">Lesson ${pad(l.i + 1)} of ${pad(ls.length)}</span>${l.free && !state.enrolled ? '<span class="wchip wfree">Free preview</span>' : ''}${state.done.has(l.i) ? '<span class="wchip wdone">Completed</span>' : ''}</div>
+          <div class="wmeta"><span class="wchip">Lesson ${pad(l.i + 1)} of ${pad(ls.length)}</span>${l.dur ? `<span class="wchip">${fmtDur(l.dur)}</span>` : ''}${l.free && !state.enrolled ? '<span class="wchip wfree">Free preview</span>' : ''}${state.done.has(l.i) ? '<span class="wchip wdone">Completed</span>' : ''}</div>
           <h1>${esc(l.t)}</h1>
           ${l.d ? `<p class="wdesc">${esc(l.d)}</p>` : ''}
           <div class="wact">
@@ -104,6 +130,7 @@
     if (on && list && list.scrollHeight > list.clientHeight) list.scrollTop = Math.max(0, on.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2); // keep the page itself still
     const b = document.getElementById('wDone');
     if (b) b.addEventListener('click', () => markDone(state.cur, true));
+    wirePlayer();
     root().querySelectorAll('[data-next]').forEach(a => a.addEventListener('click', () => { if (state.enrolled && l && l.playable) markDone(l.i, false) }));
   }
 

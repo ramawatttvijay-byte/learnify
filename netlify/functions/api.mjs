@@ -257,8 +257,9 @@ function stripCourse(c, full) {
   out.modules = (c.modules || []).map(m => {
     const o = { t: m.t, d: m.d || '' };
     if (m.free) o.free = true;
-    if (full || m.free) { if (m.drive) o.drive = m.drive; }
-    else if (m.drive) o.locked = true;
+    if (m.dur) o.dur = m.dur;
+    if (full || m.free) { if (m.drive) o.drive = m.drive; if (m.src) o.src = m.src; }
+    else if (m.drive || m.src) o.locked = true;
     return o;
   });
   return out;
@@ -543,9 +544,12 @@ on('PUT', '/admin/courses/:slug', async ({ db, params, body }) => {
   const slug = params.slug;
   if (!/^[a-z0-9][a-z0-9-]{1,48}$/.test(slug)) throw httpError(400, 'Bad course address');
   const modules = (Array.isArray(body.modules) ? body.modules : []).slice(0, 300).map(m => {
-    const o = { t: clean(m.t, 160), d: clean(m.d, 400) };
+    const o = { t: clean(m.t, 160), d: clean(m.d, 600) };
     const id = driveId(m.drive || m.url);
     if (id) o.drive = id;
+    const src = String(m.src || '');
+    if (src.length < 700 && (/^https:\/\/[^\s"'<>]+$/.test(src) || /^\/media\/[\w./-]+$/.test(src))) o.src = src; // hosted video (own player)
+    if (Number(m.dur) > 0) o.dur = Math.round(Number(m.dur));
     if (m.free) o.free = true;
     return o;
   }).filter(m => m.t);
