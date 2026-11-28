@@ -6,6 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "learnifyskill.com", "custom_domain": true },
+    { "pattern": "www.learnifyskill.com", "custom_domain": true }
+  ],
   "keep_vars": true,
   "assets": {
     "directory": "./public",

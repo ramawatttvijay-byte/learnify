@@ -19,6 +19,8 @@ export class Api extends DurableObject {
   async fetch(request) { return handler(request); }
 }
 
+const SITE_HOST = 'learnifyskill.com';
+
 async function proxy(request, base) {
   const url = new URL(request.url);
   const target = new URL(url.pathname + url.search, base);
@@ -35,6 +37,9 @@ async function proxy(request, base) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // One home: the old workers.dev link and www both move visitors to learnifyskill.com (the API keeps working everywhere).
+    if ((url.hostname.endsWith('.workers.dev') || url.hostname === 'www.' + SITE_HOST) && (url.pathname === '/' || url.pathname === '/index.html'))
+      return Response.redirect(`https://${SITE_HOST}${url.pathname}${url.search}`, 301);
     if (url.pathname === '/api/_diag') {
       // Public, non-secret setup check: which backend runs and which Razorpay Key ID it sees.
       const t = v => String(v || '').replace(/[\s"'`]/g, '');
