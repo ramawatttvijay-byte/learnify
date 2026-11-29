@@ -126,7 +126,7 @@
   window.LFAPI = {
     j, ready, refresh, toast, buy,
     get isReady() { return isReady; },
-    me: () => me, enrolled: () => enrolled.slice(),
+    me: () => me, enrolled: () => (me && me.role === 'admin' && pub ? (pub.courses || []).filter(c => c.status === 'live').map(c => c.s) : enrolled.slice()),
     async reloadMe() { await loadMe(); return me; },
     async login(email, password) { const d = await j('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); me = d.user; await loadMe(); await refresh(); return me; },
     async signup(f) { let ref = ''; try { ref = localStorage.getItem('lf_ref') || ''; } catch (e) {} const d = await j('/auth/signup', { method: 'POST', body: JSON.stringify({ ...f, ref }) }); me = d.user; await loadMe(); await refresh(); return me; },
