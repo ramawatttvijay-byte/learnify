@@ -24,7 +24,7 @@
     var l = list(); if (!l.length) return;
     var s = l.map(function (c) { return c.s + c.t + c.status; }).join('|');
     if (s === sig) return; sig = s;
-    var items = l.slice(); while (items.length < 7) items = items.concat(l);
+    var items = l.slice(); while (items.length < 4) items = items.concat(l);
     var html = '<div class="v4core" aria-hidden="true"><span>L</span></div>';
     items.forEach(function (c, i) {
       var img = '';
@@ -41,9 +41,8 @@
   function measure() {
     if (!cards.length) return;
     var w = cards[0].offsetWidth || 220, n = cards.length;
-    R = Math.max(150, (w * 0.62) / Math.tan(Math.PI / n));
     var box = orb.getBoundingClientRect().width;
-    R = Math.min(R, box * 0.62);
+    R = Math.max(120, Math.min((w * 0.75) / Math.tan(Math.PI / n), box / 2 - w * 0.32));
   }
   function place() {
     var n = cards.length;
