@@ -3,7 +3,7 @@
 /* ---------- hero frame ---------- */
 .ahero.v3h{min-height:calc(100svh - 70px);display:flex;align-items:center;padding:clamp(40px,5vw,72px) 0 clamp(64px,7vw,96px)}
 .ahero.v3h>.wrap4{width:100%}
-.v3grid{grid-template-columns:1fr 1fr}
+@media(min-width:901px){.v3grid{grid-template-columns:1fr 1fr}}
 
 /* ---------- 3D course orbit ---------- */
 .v4orb{position:relative;height:min(560px,66vh);min-height:420px;perspective:1300px;perspective-origin:50% 40%;animation:v4orbin 1.4s .35s cubic-bezier(.2,.8,.2,1) both}
