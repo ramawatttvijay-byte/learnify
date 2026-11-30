@@ -184,3 +184,12 @@ html.v4ss{scroll-behavior:auto!important}
   .v5wl{justify-content:center}
   .v5wsh .v3btn{justify-content:center}
 }
+.v4prog{display:none}
+@media(max-width:760px){
+  body{padding-bottom:0!important}
+  body:has(#mbar:not([hidden])){padding-bottom:88px!important}
+  .v3title{font-size:clamp(28px,8.1vw,40px)!important}
+  .atile:not(.t-wide){flex-direction:column!important}
+  .atile:not(.t-wide) .att{width:100%}
+  .v5wl{font-size:14.5px;line-height:1.4}
+}

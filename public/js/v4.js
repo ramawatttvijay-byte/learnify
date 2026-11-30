@@ -21,15 +21,15 @@
     dCards.forEach(function (c, k) { c.classList.toggle('on', k === dIdx); });
     deck.classList.add('has-on');
     if (deck.scrollWidth > deck.clientWidth + 4 && !dTouch) {
-      var c = dCards[dIdx], pad = parseFloat(getComputedStyle(deck).paddingLeft) || 0;
-      dAuto = true; deck.scrollTo({ left: c.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' });
+      var c = dCards[dIdx];
+      dAuto = true; deck.scrollTo({ left: c.offsetLeft - dCards[0].offsetLeft, behavior: RM ? 'auto' : 'smooth' });
       clearTimeout(dAutoT); dAutoT = setTimeout(function () { dAuto = false; }, 700);
     }
   }
   var dTouch = false, dTouchT = 0, dAuto = false, dAutoT = 0, dSc = 0;
   function nearest() {
-    var best = 0, bd = 1e9, pad = parseFloat(getComputedStyle(deck).paddingLeft) || 0;
-    dCards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - pad - deck.scrollLeft); if (d < bd) { bd = d; best = k; } });
+    var best = 0, bd = 1e9;
+    dCards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - dCards[0].offsetLeft - deck.scrollLeft); if (d < bd) { bd = d; best = k; } });
     return best;
   }
   function cycle() { clearInterval(dTimer); if (RM) return; dTimer = setInterval(function () { if (!dHover && !document.hidden) spot(dIdx + 1); }, 2800); }
@@ -202,10 +202,4 @@
       if (b && !b.contains(e.relatedTarget)) b.style.translate = '';
     });
   }
-  var bar = document.createElement('div'); bar.className = 'v4prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-  var pTick = false;
-  addEventListener('scroll', function () {
-    if (pTick) return; pTick = true;
-    requestAnimationFrame(function () { pTick = false; var m = maxY(); bar.style.transform = 'scaleX(' + (m ? scrollY / m : 0).toFixed(4) + ')'; });
-  }, { passive: true });
 })();
