@@ -12,78 +12,45 @@
   var root = document.documentElement;
   var onHome = function () { var h = document.querySelector('.ah'); return h && !h.closest('[hidden]') && !h.hidden; };
 
-  /* ---------- 1. course orbit ---------- */
-  var orb = document.getElementById('v4orb'), ring = document.getElementById('v4ring');
-  var cards = [], angle = 0, speed = 0.00022, cur = 0.00022, R = 300, mx = 0, my = 0, tx = 0, ty = 0, sig = '';
-  function list() {
-    try { return window.LF && LF.visible ? LF.visible() : []; } catch (e) { return []; }
-  }
+  /* ---------- 1. hero course bento: mask reveal, gentle float, spotlight cycle ---------- */
+  var deck = document.getElementById('v5deck'), dSig = '', dCards = [], dIdx = 0, dTimer = 0, dHover = false;
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function build() {
-    if (!ring) return;
-    var l = list(); if (!l.length) return;
-    var s = l.map(function (c) { return c.s + c.t + c.status; }).join('|');
-    if (s === sig) return; sig = s;
-    var items = l.slice(); while (items.length < 4) items = items.concat(l);
-    var html = '<div class="v4core" aria-hidden="true"><span>L</span></div>';
-    items.forEach(function (c, i) {
-      var img = '';
-      try { img = window.LF && LF.thumbOf ? LF.thumbOf(c) : (c.img || ''); } catch (e) { img = c.img || ''; }
+  function list() { try { return window.LF && LF.visible ? LF.visible() : []; } catch (e) { return []; } }
+  function spot(i) {
+    dIdx = (i + dCards.length) % dCards.length;
+    dCards.forEach(function (c, k) { c.classList.toggle('on', k === dIdx); });
+    deck.classList.add('has-on');
+  }
+  function cycle() { clearInterval(dTimer); if (RM) return; dTimer = setInterval(function () { if (!dHover && !document.hidden) spot(dIdx + 1); }, 2800); }
+  function buildDeck() {
+    if (!deck) return;
+    var l = list().slice(0, 4); if (!l.length) return;
+    var sg = l.map(function (c) { return c.s + c.t + c.status; }).join('|'); if (sg === dSig) return; dSig = sg;
+    deck.innerHTML = l.map(function (c, i) {
+      var img = ''; try { img = LF.thumbOf ? LF.thumbOf(c) : (c.img || ''); } catch (e) { img = c.img || ''; }
       var live = c.status === 'live';
-      html += '<a class="v4card" href="#course-' + esc(c.s) + '"' + (i >= l.length ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
-        '<span class="v4face">' + (img ? '<img src="' + esc(img) + '" alt="" loading="eager" decoding="async">' : '<span class="v4ph"></span>') +
-        '<span class="v4cb"><em>' + esc(c.cat) + '</em><b>' + esc(c.t) + '</b><small><i class="' + (live ? 'on' : '') + '"></i>' + (live ? 'Live now' : 'Coming soon') + ' · ₹' + Number(c.price || 2499).toLocaleString('en-IN') + '</small></span></span></a>';
+      return '<a class="v5c v5c' + i + '" href="#course-' + esc(c.s) + '" style="--d:' + (i * 0.14 + 0.3).toFixed(2) + 's;--f:' + (-i * 1.7).toFixed(1) + 's">' +
+        '<span class="v5in"><span class="v5img">' + (img ? '<img src="' + esc(img) + '" alt="" decoding="async">' : '') + '</span>' +
+        '<span class="v5sh"></span><span class="v5chip' + (live ? ' on' : '') + '"><i></i>' + (live ? 'Live now' : 'Coming soon') + '</span>' +
+        '<span class="v5tx"><em>' + esc(c.cat) + '</em><b>' + esc(c.t) + '</b></span>' +
+        '<span class="v5go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>';
+    }).join('');
+    dCards = [].slice.call(deck.querySelectorAll('.v5c'));
+    dCards.forEach(function (c, k) {
+      c.addEventListener('mouseenter', function () { dHover = true; spot(k); });
+      c.addEventListener('mouseleave', function () { dHover = false; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+      if (FINE && !RM) c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--ry', ((px - 0.5) * 10).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); c.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      });
     });
-    ring.innerHTML = html;
-    cards = [].slice.call(ring.querySelectorAll('.v4card'));
-    measure(); place();
+    if (!RM) setTimeout(function () { spot(0); cycle(); }, 1500);
   }
-  function measure() {
-    if (!cards.length) return;
-    var w = cards[0].offsetWidth || 220, n = cards.length;
-    var box = orb.getBoundingClientRect().width;
-    R = Math.max(120, Math.min((w * 0.75) / Math.tan(Math.PI / n), box / 2 - w * 0.32));
-  }
-  function place() {
-    var n = cards.length;
-    for (var i = 0; i < n; i++) {
-      var a = angle + (i / n) * Math.PI * 2;
-      var x = Math.sin(a) * R, z = Math.cos(a) * R, k = (z / R + 1) / 2; // k: 0 back, 1 front
-      var y = -Math.cos(a) * R * 0.16;
-      var el = cards[i];
-      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) scale(' + (0.72 + k * 0.28).toFixed(3) + ')';
-      el.style.opacity = (0.28 + k * 0.72).toFixed(3);
-      el.style.filter = k < 0.55 ? 'blur(' + ((0.55 - k) * 6).toFixed(2) + 'px)' : 'none';
-      el.style.zIndex = Math.round(k * 100);
-      el.style.pointerEvents = k > 0.6 ? 'auto' : 'none';
-    }
-  }
-  if (orb && ring) {
-    build();
+  if (deck) {
+    buildDeck();
     var grid = document.getElementById('homeGrid');
-    if (grid && 'MutationObserver' in window) new MutationObserver(function () { build(); }).observe(grid, { childList: true });
-    addEventListener('resize', function () { measure(); place(); });
-    orb.addEventListener('mouseenter', function () { speed = 0.00003; });
-    orb.addEventListener('mouseleave', function () { speed = 0.00022; tx = ty = 0; });
-    if (FINE) orb.addEventListener('pointermove', function (e) {
-      var r = orb.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width - 0.5) * 2; ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-    });
-    var tilt = orb.querySelector('.v4tilt'), last = performance.now(), seen = true;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(orb);
-    (function loop(t) {
-      var dt = Math.min(64, t - last); last = t;
-      if (seen && !document.hidden && cards.length) {
-        if (!RM) {
-          cur += (speed - cur) * 0.05;
-          angle += cur * dt;
-          mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
-          tilt.style.transform = 'rotateX(' + (-6 - my * 6).toFixed(2) + 'deg) rotateY(' + (mx * 10).toFixed(2) + 'deg)';
-        }
-        place();
-      }
-      if (!RM) requestAnimationFrame(loop);
-    })(last);
+    if (grid && 'MutationObserver' in window) new MutationObserver(buildDeck).observe(grid, { childList: true });
   }
 
   /* ---------- 2. cinematic sticky hero ---------- */

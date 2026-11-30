@@ -5,32 +5,44 @@
 .ahero.v3h>.wrap4{width:100%}
 @media(min-width:901px){.v3grid{grid-template-columns:1fr 1fr}}
 
-/* ---------- 3D course orbit ---------- */
-.v4orb{position:relative;height:min(560px,66vh);min-height:420px;perspective:1300px;perspective-origin:50% 40%;animation:v4orbin 1.4s .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes v4orbin{from{opacity:0;transform:scale(.86) translateY(30px);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
-.v4glow{position:absolute;left:8%;right:8%;top:14%;bottom:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(147,51,234,.42),rgba(192,38,211,.14) 62%,transparent);filter:blur(28px);animation:v4breath 7s ease-in-out infinite}
-@keyframes v4breath{50%{transform:scale(1.08);opacity:.8}}
-.v4tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-6deg)}
-.v4ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.v4card{position:absolute;left:0;top:0;width:224px;margin:-118px 0 0 -112px;display:block;text-decoration:none;color:inherit;will-change:transform,opacity}
-.v4face{position:relative;display:block;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 34px 60px -30px rgba(46,16,101,.6),0 8px 20px -12px rgba(46,16,101,.25);transition:border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.v4face::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
-.v4card:hover .v4face{border-color:#a855f7;transform:translateY(-6px);box-shadow:0 40px 80px -30px rgba(109,40,217,.75)}
-.v4card:hover .v4face::after{opacity:1}
-.v4face img,.v4ph{display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;background:var(--g)}
-.v4cb{display:grid;gap:5px;padding:12px 14px 14px}
-.v4cb em{font-style:normal;font:700 10.5px/1 var(--bd);letter-spacing:.1em;text-transform:uppercase;color:var(--pt)}
-.v4cb b{font:700 15.5px/1.25 var(--hd);letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.v4cb small{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
-.v4cb small i{width:7px;height:7px;border-radius:50%;background:#f59e0b;flex:none}
-.v4cb small i.on{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18);animation:v3pulse 1.6s infinite}
-.v4core{position:absolute;left:-58px;top:-58px;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;transform:translateZ(0);
-  background:radial-gradient(circle at 32% 28%,#d8b4fe,#9333ea 45%,#4c1d95 80%);box-shadow:0 0 0 10px rgba(147,51,234,.10),0 0 0 22px rgba(147,51,234,.05),0 30px 80px -10px rgba(109,40,217,.8),inset -10px -14px 30px rgba(30,0,60,.45)}
-.v4core span{font:800 46px/1 var(--hd);color:#fff;letter-spacing:-.04em;text-shadow:0 4px 18px rgba(30,0,60,.5)}
-.v4core::before{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px dashed color-mix(in srgb,#a855f7 45%,transparent);animation:v4spin 30s linear infinite}
-@keyframes v4spin{to{transform:rotate(360deg)}}
-.v4floor{position:absolute;left:14%;right:14%;bottom:4%;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(109,40,217,.32),transparent);filter:blur(14px)}
+/* ---------- hero course bento ---------- */
+@property --v5a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.v5deck{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;perspective:1400px;padding:8px 0 40px;position:relative}
+.v5deck::before{content:"";position:absolute;inset:10% 6% 6%;border-radius:50%;background:radial-gradient(closest-side,rgba(147,51,234,.30),transparent);filter:blur(40px);z-index:-1}
+.v5c1,.v5c3{margin-top:64px}.v5c2{margin-top:-46px}
+.v5c{display:block;text-decoration:none;color:inherit;animation:v5float 8s ease-in-out var(--f,0s) infinite}
+@keyframes v5float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.v5in{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 30px 60px -34px rgba(46,16,101,.55),0 6px 16px -10px rgba(46,16,101,.2);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px)) scale(var(--sc,1));
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .5s,opacity .6s,filter .6s;
+  animation:v5reveal 1.2s cubic-bezier(.7,0,.2,1) var(--d,0s) backwards}
+@keyframes v5reveal{from{clip-path:inset(100% 0 0 0 round 22px);transform:translateY(60px)}to{clip-path:inset(0 0 0 0 round 22px);transform:none}}
+.v5img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--g)}
+.v5img img{display:block;width:100%!important;height:100%!important;object-fit:cover;transform:scale(1.001);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);animation:v5zoom 1.6s cubic-bezier(.2,.8,.2,1) var(--d,0s) backwards}
+@keyframes v5zoom{from{transform:scale(1.35)}}
+.v5sh{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(360px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.v5chip{position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  background:rgba(15,8,35,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 11px/1 var(--bd);letter-spacing:.02em}
+.v5chip i{width:6px;height:6px;border-radius:50%;background:#fbbf24}
+.v5chip.on i{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25);animation:v3pulse 1.6s infinite}
+.v5tx{display:grid;gap:5px;padding:14px 58px 16px 16px}
+.v5tx em{font-style:normal;font:700 10.5px/1 var(--bd);letter-spacing:.12em;text-transform:uppercase;color:var(--pt)}
+.v5tx b{font:700 16px/1.25 var(--hd);letter-spacing:-.015em;color:var(--ink)}
+.v5go{position:absolute;z-index:3;right:14px;bottom:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);color:var(--ink);transition:background-color .4s,color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.v5go svg{width:16px;height:16px}
+/* glowing animated edge on the card in focus */
+.v5in::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:4;pointer-events:none;
+  background:conic-gradient(from var(--v5a),transparent 0 55%,#a855f7 70%,#e879f9 80%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .5s}
+@keyframes v5spin{to{--v5a:360deg}}
+.v5c.on .v5in{--ty:-10px;--sc:1.025;box-shadow:0 50px 90px -40px rgba(109,40,217,.7),0 10px 24px -12px rgba(46,16,101,.3)}
+.v5c.on .v5in::after{opacity:1;animation:v5spin 3s linear infinite}
+.v5c.on .v5img img{transform:scale(1.08)}
+.v5c.on .v5go{background:var(--plum);color:#fff;transform:rotate(45deg)}
+[data-theme="dark"] .v5c.on .v5go{background:#fff;color:#130b2e}
+.v5c:hover .v5sh{opacity:1}
+.v5deck.has-on .v5c:not(.on) .v5in{opacity:.82;filter:saturate(.75)}
 
 /* scroll cue */
 .v4scroll{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;
@@ -90,15 +102,13 @@ html.v4ss{scroll-behavior:auto!important}
 /* ---------- mobile ---------- */
 @media(max-width:900px){
   .ahero.v3h{min-height:0;display:block}
-  .v4orb{height:400px;min-height:0;margin-top:20px}
-  .v4card{width:170px;margin:-96px 0 0 -85px}
-  .v4cb{padding:10px 11px 11px}.v4cb b{font-size:13.5px}.v4cb small{font-size:11px}
-  .v4core{left:-44px;top:-44px;width:88px;height:88px}.v4core span{font-size:36px}
+  .v5deck{gap:12px;padding-bottom:10px}.v5c1,.v5c3{margin-top:40px}.v5c2{margin-top:-28px}
+  .v5tx{padding:11px 44px 12px 12px}.v5tx b{font-size:13.5px}.v5go{width:28px;height:28px;right:10px;bottom:12px}.v5chip{font-size:10px;padding:5px 8px}
   .v4scroll{display:none}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .v4orb,.v4glow,.v4core::before,.v4scroll,.v4scroll i::after,.v3btn::after{animation:none!important}
+  .v5c,.v5in,.v5img img,.v5in::after,.v4scroll,.v4scroll i::after,.v3btn::after{animation:none!important}
   .ar,.v4r{filter:none!important}
   .v4w>span{transform:none!important;transition:none!important}
   .cg .cc,.atile,.feats3>div{transform:none!important}
