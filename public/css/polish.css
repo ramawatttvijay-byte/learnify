@@ -144,3 +144,6 @@ html:not(.inapp) .phead::before{content:"";position:absolute;inset:0;z-index:-1;
 html:not(.inapp) .phead h1{letter-spacing:-.04em}
 html:not(.inapp) .phead .kick{display:inline-flex;width:fit-content;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:13.5px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);margin-bottom:14px}
 html:not(.inapp) .phead .kick::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--prem-g)}
+
+/* hero: three-line tagline "Learn skills. Create opportunities. Build success." */
+.atitle.atitle3{font-size:clamp(38px,7vw,84px);line-height:1.06}
