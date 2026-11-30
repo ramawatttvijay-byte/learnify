@@ -16,7 +16,7 @@
   var orb = document.getElementById('v4orb'), ring = document.getElementById('v4ring');
   var cards = [], angle = 0, speed = 0.00022, cur = 0.00022, R = 300, mx = 0, my = 0, tx = 0, ty = 0, sig = '';
   function list() {
-    try { return typeof visible === 'function' ? visible() : []; } catch (e) { return []; }
+    try { return window.LF && LF.visible ? LF.visible() : []; } catch (e) { return []; }
   }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function build() {
@@ -28,7 +28,7 @@
     var html = '<div class="v4core" aria-hidden="true"><span>L</span></div>';
     items.forEach(function (c, i) {
       var img = '';
-      try { img = typeof thumbOf === 'function' ? thumbOf(c) : (c.img || ''); } catch (e) { img = c.img || ''; }
+      try { img = window.LF && LF.thumbOf ? LF.thumbOf(c) : (c.img || ''); } catch (e) { img = c.img || ''; }
       var live = c.status === 'live';
       html += '<a class="v4card" href="#course-' + esc(c.s) + '"' + (i >= l.length ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
         '<span class="v4face">' + (img ? '<img src="' + esc(img) + '" alt="" loading="eager" decoding="async">' : '<span class="v4ph"></span>') +
