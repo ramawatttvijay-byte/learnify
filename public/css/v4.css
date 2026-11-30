@@ -113,3 +113,4 @@ html.v4ss{scroll-behavior:auto!important}
   .v4w>span{transform:none!important;transition:none!important}
   .cg .cc,.atile,.feats3>div{transform:none!important}
 }
+@media(min-width:901px){.v3grid{grid-template-columns:.95fr 1.05fr}.v3title{font-size:clamp(32px,3vw,46px)}.v5deck{gap:22px}}
