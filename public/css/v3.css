@@ -49,11 +49,11 @@ nav[aria-label="Main"] .login{border-radius:999px;background:var(--ink);color:va
   -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .v3bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent)}
 [data-theme="dark"] .v3bg{background:radial-gradient(42% 55% at 18% 30%,rgba(124,58,237,.35),transparent 70%),radial-gradient(38% 50% at 85% 25%,rgba(192,38,211,.22),transparent 70%),radial-gradient(50% 50% at 60% 100%,rgba(91,33,182,.3),transparent 70%)}
-.v3grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4vw,56px);align-items:center}
+.v3grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);align-items:center}
 .v3eye{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);
   font:600 12.5px/1 var(--bd);letter-spacing:.14em;text-transform:uppercase;color:var(--pt);box-shadow:0 6px 18px -12px var(--sh)}
 .v3eye i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,#9333ea 18%,transparent)}
-.v3title{font-family:var(--hd);font-weight:800;font-size:clamp(32px,3.5vw,50px);line-height:1.1;letter-spacing:-.035em;margin:0;color:var(--ink)}
+.v3title{font-family:var(--hd);font-weight:800;font-size:clamp(32px,3.3vw,48px);line-height:1.1;letter-spacing:-.035em;white-space:nowrap;margin:0;color:var(--ink)}
 .v3title .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .v3title .ln>span{display:inline-block;animation:v3up .9s cubic-bezier(.2,.8,.2,1) both}
 .v3title .ln:nth-child(2)>span{animation-delay:.1s}.v3title .ln:nth-child(3)>span{animation-delay:.2s}
@@ -144,3 +144,4 @@ nav[aria-label="Main"] .login{border-radius:999px;background:var(--ink);color:va
 .astats .ar b{font-family:var(--hd);font-weight:800;letter-spacing:-.03em}
 .cardp,.atile{border-radius:22px}
 .ft3{background:var(--plum)!important}
+@media(max-width:520px){.v3title{white-space:normal}}
