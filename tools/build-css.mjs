@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 const root = path.dirname(path.dirname(new URL(import.meta.url).pathname));
-export const ORDER = ['app', 'apple', 'watch', 'dash', 'pro', 'cf', 'finish', 'app2', 'polish', 'v3'];
+export const ORDER = ['app', 'apple', 'watch', 'dash', 'pro', 'cf', 'finish', 'app2', 'polish', 'v3', 'v4'];
 export function minify(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')       // comments
