@@ -1,0 +1,92 @@
+/* ===================================================================
+   Learnify v3 theme (loads last): soft lavender light theme, deep plum
+   dark theme, condensed display headings, floating pill navigation,
+   split hero with a 3D course deck.
+   =================================================================== */
+:root{
+ --bg:#f7f5ff;--bg2:#efeafd;--card:#ffffff;--card2:#f8f6ff;--soft:#ece5ff;
+ --ink:#150d33;--mute:#5d5878;--line:#e6e0f6;--pt:#6d28d9;--acc:#6d28d9;--acc2:#5b21b6;
+ --wash:#f7f5ff;--sh:rgba(46,16,101,.16);
+ --gt:linear-gradient(90deg,#6d28d9 0%,#9333ea 55%,#c026d3 100%);
+ --g:linear-gradient(90deg,#6d28d9,#9333ea 55%,#c026d3);
+ --dsp:"Oswald","Poppins",system-ui,sans-serif;
+ --plum:#1b0f3d;
+}
+[data-theme="dark"]{
+ --bg:#0d0a1c;--bg2:#141027;--card:#181331;--card2:#1e183c;--soft:#2a2052;
+ --ink:#f4f1ff;--mute:#aea8cc;--line:rgba(255,255,255,.08);--pt:#b69bff;--acc:#8b5cf6;--acc2:#a78bfa;
+ --wash:#0d0a1c;--sh:rgba(0,0,0,.55);
+ --gt:linear-gradient(90deg,#a78bfa 0%,#c084fc 55%,#e879f9 100%);
+ --g:linear-gradient(90deg,#7c3aed,#9333ea 55%,#c026d3);
+ --plum:#120b2b;
+}
+html,body{background:var(--bg)}
+::selection{background:#6d28d9;color:#fff}
+
+/* display headings: condensed, confident */
+h2{font-family:var(--dsp);font-weight:600;letter-spacing:-.005em;text-transform:uppercase;line-height:1.02}
+.asec h2,.ahead h2{font-size:clamp(36px,5.2vw,64px)}
+.mute4{color:color-mix(in srgb,var(--ink) 38%,transparent)}
+
+/* ---------- floating pill navigation ---------- */
+nav[aria-label="Main"]{background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:12px}
+nav[aria-label="Main"] > .wrap{max-width:1180px;margin:0 auto;padding:8px 10px 8px 22px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+  border:1px solid var(--line);box-shadow:0 12px 32px -18px var(--sh)}
+nav[aria-label="Main"] .links a{font-weight:500}
+nav[aria-label="Main"] .login{border-radius:999px;background:var(--ink);color:var(--bg)!important;box-shadow:none}
+[data-theme="dark"] nav[aria-label="Main"] .login{background:#fff;color:#130b2e!important}
+@media(max-width:900px){nav[aria-label="Main"] > .wrap{margin:0 12px;padding-left:16px}}
+
+/* ---------- hero ---------- */
+.ahero.v3h{position:relative;text-align:left;padding:clamp(56px,7vw,96px) 0 clamp(56px,7vw,96px);background:var(--bg);overflow:hidden;isolation:isolate}
+.v3bg{position:absolute;inset:-10% -5% 0;z-index:-1;
+  background:radial-gradient(42% 55% at 18% 30%,rgba(167,139,250,.30),transparent 70%),radial-gradient(38% 50% at 85% 25%,rgba(232,121,249,.20),transparent 70%),radial-gradient(50% 50% at 60% 100%,rgba(124,58,237,.16),transparent 70%);
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.v3bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent)}
+[data-theme="dark"] .v3bg{background:radial-gradient(42% 55% at 18% 30%,rgba(124,58,237,.35),transparent 70%),radial-gradient(38% 50% at 85% 25%,rgba(192,38,211,.22),transparent 70%),radial-gradient(50% 50% at 60% 100%,rgba(91,33,182,.3),transparent 70%)}
+.v3grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.v3eye{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font:600 12.5px/1 var(--bd);letter-spacing:.14em;text-transform:uppercase;color:var(--pt);box-shadow:0 6px 18px -12px var(--sh)}
+.v3eye i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,#9333ea 18%,transparent)}
+.v3title{font-family:var(--dsp);font-weight:700;text-transform:uppercase;font-size:clamp(34px,4.6vw,66px);line-height:1.02;letter-spacing:-.01em;margin:0;color:var(--ink)}
+.v3title span{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v3sub{max-width:520px;margin:24px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--mute)}
+.v3cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.v3btn,.v3btn2{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px var(--bd);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background-color .25s}
+.v3btn svg,.v3btn2 svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.v3btn{background:var(--plum);color:#fff;box-shadow:0 14px 30px -14px rgba(46,16,101,.7)}
+[data-theme="dark"] .v3btn{background:#fff;color:#130b2e}
+.v3btn2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.v3btn:hover,.v3btn2:hover{transform:translateY(-2px)}.v3btn:hover svg,.v3btn2:hover svg{transform:translateX(3px)}
+.v3stats{display:flex;gap:clamp(20px,3vw,44px);margin:40px 0 0;padding:0}
+.v3stats div{display:grid;gap:2px}
+.v3stats dt{font:700 clamp(26px,2.4vw,34px)/1 var(--dsp);color:var(--ink)}
+.v3stats dd{margin:0;font-size:13.5px;color:var(--mute)}
+
+/* 3D course deck */
+.v3deck{position:relative;height:clamp(380px,38vw,520px);perspective:1400px;transform-style:preserve-3d}
+.v3card{--p:0;position:absolute;left:46%;top:50%;width:min(88%,470px);margin:0;border-radius:22px;overflow:hidden;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);box-shadow:0 40px 70px -40px rgba(46,16,101,.55),0 10px 24px -16px rgba(46,16,101,.3);
+  transform:translate(-50%,-50%) translateX(calc(var(--p) * 16%)) translateZ(calc(var(--p) * -120px)) rotateY(calc(-16deg + var(--p) * -4deg)) rotateX(4deg);
+  z-index:calc(10 - var(--p));opacity:calc(1 - var(--p) * .22);filter:saturate(calc(1 - var(--p) * .15));
+  transition:transform .9s var(--ease),opacity .9s,filter .9s}
+.v3card img{display:block;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/10;object-fit:cover}
+.v3card figcaption{display:grid;gap:2px;padding:14px 18px 16px}
+.v3card small{font:600 11.5px var(--bd);letter-spacing:.1em;text-transform:uppercase;color:var(--pt)}
+.v3card b{font:600 19px/1.25 var(--hd);color:var(--ink)}
+.v3card span{font-size:13.5px;color:var(--mute)}
+.v3card:hover{filter:none}
+@media(max-width:900px){
+  .v3grid{grid-template-columns:1fr}
+  .v3deck{height:clamp(300px,82vw,420px);margin-top:8px}
+  .v3card{width:min(74%,340px)}
+}
+@media(max-width:520px){.v3title{font-size:clamp(30px,8.8vw,40px)}.v3stats{gap:18px}.v3stats dd{font-size:12.5px}.v3cta{flex-direction:column}.v3cta a{justify-content:center}.v3deck{height:300px}.v3card{width:76%}}
+@media(prefers-reduced-motion:reduce){.v3card{transition:none}}
+
+/* ---------- sections, cards and bands ---------- */
+.asec.alt,.astats{background:var(--bg2)}
+.astats .ar b{font-family:var(--dsp);font-weight:700}
+.cardp,.atile{border-radius:22px}
+.ft3{background:var(--plum)!important}
