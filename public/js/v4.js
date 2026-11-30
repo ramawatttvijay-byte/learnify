@@ -20,6 +20,17 @@
     dIdx = (i + dCards.length) % dCards.length;
     dCards.forEach(function (c, k) { c.classList.toggle('on', k === dIdx); });
     deck.classList.add('has-on');
+    if (deck.scrollWidth > deck.clientWidth + 4 && !dTouch) {
+      var c = dCards[dIdx], pad = parseFloat(getComputedStyle(deck).paddingLeft) || 0;
+      dAuto = true; deck.scrollTo({ left: c.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' });
+      clearTimeout(dAutoT); dAutoT = setTimeout(function () { dAuto = false; }, 700);
+    }
+  }
+  var dTouch = false, dTouchT = 0, dAuto = false, dAutoT = 0, dSc = 0;
+  function nearest() {
+    var best = 0, bd = 1e9, pad = parseFloat(getComputedStyle(deck).paddingLeft) || 0;
+    dCards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - pad - deck.scrollLeft); if (d < bd) { bd = d; best = k; } });
+    return best;
   }
   function cycle() { clearInterval(dTimer); if (RM) return; dTimer = setInterval(function () { if (!dHover && !document.hidden) spot(dIdx + 1); }, 2800); }
   function buildDeck() {
@@ -48,6 +59,12 @@
     if (!RM) setTimeout(function () { spot(0); cycle(); }, 1500);
   }
   if (deck) {
+    deck.addEventListener('touchstart', function () { dTouch = true; clearTimeout(dTouchT); }, { passive: true });
+    deck.addEventListener('touchend', function () { clearTimeout(dTouchT); dTouchT = setTimeout(function () { dTouch = false; }, 5000); }, { passive: true });
+    deck.addEventListener('scroll', function () {
+      if (dAuto) return; clearTimeout(dSc);
+      dSc = setTimeout(function () { var k = nearest(); dIdx = k; dCards.forEach(function (c, j) { c.classList.toggle('on', j === k); }); }, 120);
+    }, { passive: true });
     buildDeck();
     var grid = document.getElementById('homeGrid');
     if (grid && 'MutationObserver' in window) new MutationObserver(buildDeck).observe(grid, { childList: true });
@@ -139,7 +156,7 @@
   }
   function arm() {
     if (!RM) document.querySelectorAll('.ahead h2, .asec.aend h2').forEach(splitWords);
-    var sel = '.cg .cc, .feats3 > div, .steps4 li, .afaq details, .faq details, .ar-c';
+    var sel = '.cg .cc, .feats3 > div, .v5who, .s4list li, .afaq details, .faq details, .ar-c';
     document.querySelectorAll(sel).forEach(function (el) {
       if (el.dataset.v4) return; el.dataset.v4 = 1;
       if (!io) return;

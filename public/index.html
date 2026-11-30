@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=21db449871">
+<link rel="stylesheet" href="css/site.css?v=00912e27b6">
 <script src="js/backend.js?v=202611291455"></script>
 </head>
 <body>
@@ -690,14 +690,17 @@ footer nav a{text-decoration:none}
   </div>
 </section>
 
-<section class="adark" id="community-home">
-  <div class="wrap4 ar" style="text-align:center">
-    <p class="aeyebrow" style="color:#c89bff">Live workshops on Zoom</p>
-    <h2>Learn alongside<br>people like you.</h2>
-    <p class="asub" style="color:#a1a1a6">College students, freelancers and business owners, learning together in every batch.</p>
-    <div class="alinks" style="justify-content:center"><a href="#contact" class="abtn">Join the next workshop</a></div>
+<section class="asec alt" id="community-home">
+  <div class="wrap4">
+    <div class="ahead ar"><p class="aeyebrow">Who learns with us</p><h2>Learn alongside<br><span class="mute4">people like you.</span></h2></div>
+    <div class="v5whos">
+      <article class="v5who"><span class="v5wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg></span><h3>College students</h3><p>Learn a skill that pays, before you graduate.</p></article>
+      <article class="v5who"><span class="v5wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><h3>Freelancers</h3><p>Add ads, editing and AI to what you offer clients.</p></article>
+      <article class="v5who"><span class="v5wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M10 20v-5h4v5"/></svg></span><h3>Business owners</h3><p>Run your own ads and content without an agency.</p></article>
+      <article class="v5who"><span class="v5wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><h3>Working people</h3><p>Build a second income in your evenings.</p></article>
+    </div>
+    <div class="v5wsh ar"><span class="v5wl"><b></b>Live workshops on Zoom, every batch</span><a href="#contact" class="v3btn">Join the next workshop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
-  <div class="agroup ar"><img src="pair-left.webp" loading="lazy" decoding="async" width="473" height="622" alt="Two Learnify Skill students with notebooks and backpacks"><img src="pair-right.webp" loading="lazy" decoding="async" width="476" height="634" alt="Two Learnify Skill students with a laptop"></div>
 </section>
 
 <section class="asec" id="reviews" data-page="home" data-empty="1" hidden>
@@ -945,7 +948,7 @@ const courses=[
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 /* ===== v2 data layer: defaults in code, overrides + new content from the db ===== */
 const SL=['meta-ads','content-creation','affiliate-marketing','ai-for-work','web-development'];
-courses.forEach((c,i)=>{c.s=SL[i];c.price=2499;c.ord=i;c.status=c.live?'live':'soon';c.modules=[]});
+courses.forEach((c,i)=>{c.s=SL[i];c.price=2499;c.ord=i;c.status=c.live?'live':(c.s==='affiliate-marketing'?'hidden':'soon');c.modules=[]});
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=u=>{u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:''};
 const blob=id=>id?'/api/img/'+encodeURIComponent(id):'';
@@ -1360,6 +1363,6 @@ document.getElementById('lf').addEventListener('submit',e=>{
 <script src="js/app.js?v=202611282138"></script>
 <script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202612010330"></script>
-<script src="js/v4.js?v=202612010440"></script>
+<script src="js/v4.js?v=202612010500"></script>
 </body>
 </html>
