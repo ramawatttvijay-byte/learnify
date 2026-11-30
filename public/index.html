@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=fac2ab638b">
+<link rel="stylesheet" href="css/site.css?v=aa004683e5">
 <script src="js/backend.js?v=202611291455"></script>
 </head>
 <body>
@@ -589,7 +589,7 @@ footer nav a{text-decoration:none}
 <header class="ahero">
   <div class="wrap4 ahc">
     <p class="aeyebrow">Learnify Skill</p>
-    <h1 class="atitle atitle3">Learn skills.<br>Create opportunities.<br><span class="gt">Build success.</span></h1>
+    <h1 class="atitle atitle3" aria-label="Learn skills. Create opportunities. Build success."><span aria-hidden="true">Learn skills.<br>Create opportunities.<br><span class="gt">Build <span id="tw"><span class="twa">success.</span><i class="caret"></i><span class="twb"></span></span></span></span></h1>
     <p class="asub">Meta Ads, content, AI, affiliate marketing and websites. Taught live every day on Zoom, in simple Hinglish.</p>
     <div class="alinks"><a href="#home-courses" class="abtn">See the five skills</a><a href="#packages" class="alink">Pricing <span aria-hidden="true">›</span></a></div>
   </div>
@@ -1363,6 +1363,13 @@ document.getElementById('lf').addEventListener('submit',e=>{
 </script>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+<script>/* hero: type and erase "success." on a loop (hidden rest keeps the line still) */
+(function(){var el=document.getElementById('tw');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var A=el.querySelector('.twa'),B=el.querySelector('.twb'),W='success.',n=W.length;
+function set(k){A.textContent=W.slice(0,k);B.textContent=W.slice(k)}
+function erase(){if(n>0){set(--n);setTimeout(erase,55)}else setTimeout(type,450)}
+function type(){if(n<W.length){set(++n);setTimeout(type,120)}else setTimeout(erase,2400)}
+setTimeout(erase,2600)})();</script>
 <script src="js/app.js?v=202611282138"></script>
 <script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202611250622"></script>

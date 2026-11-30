@@ -147,3 +147,8 @@ html:not(.inapp) .phead .kick::before{content:"";width:6px;height:6px;border-rad
 
 /* hero: three-line tagline "Learn skills. Create opportunities. Build success." */
 .atitle.atitle3{font-size:clamp(38px,7vw,84px);line-height:1.06}
+/* hero: "success." types and erases on a loop */
+.atitle .twb{visibility:hidden}
+.atitle .caret{display:inline-block;width:.07em;height:.82em;margin:0 -.035em;vertical-align:-.04em;border-radius:2px;background:linear-gradient(#7c3aed,#ec4899);animation:cblink 1s steps(1) infinite}
+@keyframes cblink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.atitle .caret{display:none}}
