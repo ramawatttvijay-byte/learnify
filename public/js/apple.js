@@ -26,20 +26,4 @@ if(cs.length&&'IntersectionObserver' in window&&!RM){const co=new IntersectionOb
 /* hero image parallax inside the stage */
 const g=document.querySelector('.agirl'),st=document.getElementById('astage');
 if(g&&st&&!RM){let t=false;const f=()=>{t=false;const r=st.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=Math.max(-1,Math.min(1,r.top/innerHeight));g.style.translate=`0 ${(p*-24).toFixed(1)}px`};addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true})}
-
-/* smooth inertial scrolling for mouse wheels (desktop only) */
-if(!RM&&matchMedia('(pointer:fine)').matches){
- let cur=scrollY,tgt=scrollY,raf=0,own=false;
- const max=()=>document.documentElement.scrollHeight-innerHeight;
- const inner=t=>{for(let el=t;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)return true;if(el.tagName==='DIALOG')return true}return false};
- function step(){cur+=(tgt-cur)*.1;if(Math.abs(tgt-cur)<.4){cur=tgt;raf=0}else raf=requestAnimationFrame(step);own=true;scrollTo({top:cur,behavior:'instant'})}
- addEventListener('wheel',e=>{if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)||inner(e.target)||document.body.style.overflow==='hidden')return;
-  e.preventDefault();if(!raf)cur=tgt=scrollY;tgt=Math.max(0,Math.min(tgt+(e.deltaMode===1?e.deltaY*36:e.deltaY),max()));if(!raf)raf=requestAnimationFrame(step)},{passive:false});
- addEventListener('scroll',()=>{if(own){own=false;return}if(!raf)cur=tgt=scrollY},{passive:true});
- addEventListener('keydown',()=>{if(raf){cancelAnimationFrame(raf);raf=0}});
-}
-/* hero: heading drifts up and fades, floating logos move slower (parallax) */
-if(!RM){const hc=document.querySelector('.ahero .ahc'),fl=document.querySelector('.afloat');let tk=0;
- const upd=()=>{tk=0;if(!hc||!hc.offsetParent)return;const y=Math.min(scrollY,700);hc.style.transform=`translateY(${y*.18}px)`;hc.style.opacity=String(Math.max(0,1-y/650));if(fl)fl.style.transform=`translateY(${y*-.12}px)`};
- addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true})}
 }
