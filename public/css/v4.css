@@ -194,3 +194,46 @@ html.v4ss{scroll-behavior:auto!important}
   .v5wl{font-size:14.5px;line-height:1.4}
 }
 @media(max-width:760px){.v5deck{scroll-padding-left:20px;scroll-padding-right:20px}}
+
+/* ---------- premium hero headline ---------- */
+.v3copy{container-type:inline-size}
+.v3title{font-family:"Inter Tight","Plus Jakarta Sans",sans-serif!important;font-weight:600!important;font-size:clamp(28px,8.4cqi,56px)!important;line-height:1.08!important;letter-spacing:-.045em!important;color:var(--ink)}
+.v3title .ln{overflow:visible!important;white-space:normal!important;padding-bottom:0}
+.v3title .ln>span{animation:v5line 1.1s cubic-bezier(.2,.8,.2,1) both}
+.v3title .ln:nth-child(2)>span{animation-delay:.12s}.v3title .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes v5line{from{opacity:0;transform:translateY(.45em);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.v3title .dt{font-style:normal;color:#a855f7;margin-left:.02em}
+.v3title .srf{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.16em;letter-spacing:-.01em;line-height:.9;padding-right:.06em;
+  background:linear-gradient(90deg,#6d28d9,#a855f7 45%,#d946ef 70%,#6d28d9);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v5sheen 6s ease-in-out 1.4s infinite}
+@keyframes v5sheen{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+[data-theme="dark"] .v3title .dt{color:#c084fc}
+[data-theme="dark"] .v3title .srf{background-image:linear-gradient(90deg,#c4b5fd,#e879f9 45%,#f0abfc 70%,#c4b5fd)}
+@media(max-width:760px){.v3title{font-size:clamp(29px,9.3cqi,46px)!important;letter-spacing:-.04em!important}}
+@media(prefers-reduced-motion:reduce){.v3title .ln>span,.v3title .srf{animation:none!important}}
+
+/* ---------- founders ---------- */
+.v6fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1040px;margin:0 auto}
+.v6f{position:relative;border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 60px -40px rgba(46,16,101,.5)}
+.v6ph{position:relative;aspect-ratio:5/4;overflow:hidden}
+.v6ph .mph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;display:grid;place-items:center;
+  background:radial-gradient(70% 60% at 80% 0%,rgba(192,38,211,.55),transparent 60%),radial-gradient(60% 50% at 0% 100%,rgba(79,70,229,.55),transparent 60%),#140b2e}
+.v6ph .mph span{font:600 clamp(64px,9vw,112px)/1 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.05em;color:rgba(255,255,255,.92);text-shadow:0 20px 60px rgba(0,0,0,.4)}
+.v6ph .mph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.v6f:hover .v6ph .mph img{transform:scale(1.05)}
+.v6ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(10,5,25,.55));pointer-events:none}
+.v6role{position:absolute;z-index:2;left:18px;bottom:16px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 12.5px/1 var(--bd);letter-spacing:.06em;text-transform:uppercase}
+.v6b{padding:22px 26px 26px}
+.v6b h3{margin:0 0 8px;font:600 26px/1.15 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.v6b p{margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--mute)}
+.v6b ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.v6b li{padding:7px 12px;border-radius:999px;background:var(--bg2);color:var(--ink);font-size:13px;font-weight:600}
+@media(max-width:760px){
+  .v6fs{grid-template-columns:1fr;gap:16px}
+  .v6f{border-radius:22px}
+  .v6b{padding:18px 18px 20px}.v6b h3{font-size:22px}.v6b p{font-size:15px}
+}
+@media(min-width:901px){
+  .ahero.v3h>.wrap4{max-width:1280px}
+  .v3grid{grid-template-columns:1.06fr .94fr!important;gap:clamp(32px,4vw,64px)}
+  .v3title{font-size:clamp(34px,9cqi,62px)!important}
+}
