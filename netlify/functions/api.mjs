@@ -645,11 +645,27 @@ on('GET', '/admin/students', async ({ db, url }) => {
 }, { admin: true });
 
 on('POST', '/admin/enroll', async ({ db, body }) => {
-  const u = await db.collection('users').findOne({ email: clean(body.email, 120).toLowerCase() });
-  if (!u) throw httpError(404, 'No student with this email');
-  const slug = clean(body.slug, 60), active = body.action !== 'remove';
-  await db.collection('enrollments').updateOne({ _id: `${u._id}:${slug}` }, { $set: { userId: u._id, slug, active, orderId: 'manual', updatedAt: now() }, $setOnInsert: { createdAt: now() } }, { upsert: true });
-  return json({ ok: true });
+  // One or many emails (comma / space / new line), one course or 'all' (every course that is not hidden).
+  const emails = [...new Set(String(body.emails || body.email || '').toLowerCase().split(/[\s,;]+/).map(e => clean(e, 120)).filter(Boolean))].slice(0, 100);
+  if (!emails.length) throw httpError(400, 'Enter at least one email');
+  const active = body.action !== 'remove';
+  let slugs = [clean(body.slug, 60)];
+  if (slugs[0] === 'all') {
+    const dbc = await db.collection('courses').find({}).toArray();
+    const hidden = new Set(dbc.filter(c => c.status === 'hidden').map(c => c._id));
+    slugs = [...new Set([...Object.keys(DEFAULT_COURSES), ...dbc.map(c => c._id)])].filter(x => !hidden.has(x) && (DEFAULT_COURSES[x]?.status !== 'hidden' || dbc.some(c => c._id === x && c.status !== 'hidden')));
+  }
+  const results = [];
+  for (const email of emails) {
+    const u = await db.collection('users').findOne({ email });
+    if (!u) { results.push({ email, ok: false, error: 'No account with this email yet' }); continue; }
+    for (const slug of slugs) {
+      await db.collection('enrollments').updateOne({ _id: `${u._id}:${slug}` }, { $set: { userId: u._id, slug, active, orderId: 'manual', updatedAt: now() }, $setOnInsert: { createdAt: now() } }, { upsert: true });
+    }
+    results.push({ email, ok: true, name: u.name });
+  }
+  if (emails.length === 1 && !results[0].ok) throw httpError(404, 'No student with this email');
+  return json({ ok: true, results, courses: slugs.length });
 }, { admin: true });
 
 on('GET', '/admin/payouts', async ({ db }) => {
