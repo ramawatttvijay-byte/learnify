@@ -70,6 +70,16 @@
     if (grid && 'MutationObserver' in window) new MutationObserver(buildDeck).observe(grid, { childList: true });
   }
 
+  /* ---------- 1b. hero: "success." types and erases on a loop ---------- */
+  (function () {
+    var el = document.getElementById('v6tw'); if (!el || RM) return;
+    var A = el.querySelector('.twa'), B = el.querySelector('.twb'), W = 'success.', n = W.length;
+    function set(k) { A.textContent = W.slice(0, k); B.textContent = W.slice(k); }
+    function erase() { if (n > 0) { set(--n); setTimeout(erase, 55); } else setTimeout(type, 450); }
+    function type() { if (n < W.length) { set(++n); setTimeout(type, 120); } else setTimeout(erase, 2400); }
+    setTimeout(erase, 3000);
+  })();
+
   /* ---------- 2. cinematic sticky hero ---------- */
   var hero = document.querySelector('.ahero.v3h');
   var wide = matchMedia('(min-width: 901px)');
