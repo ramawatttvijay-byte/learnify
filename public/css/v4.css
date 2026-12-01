@@ -273,3 +273,7 @@ html.v4ss{scroll-behavior:auto!important}
 .afb.sh{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
 s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration:line-through;margin:6px 0 -2px}
 .plan.hot s.was2,.pkg.hot s.was2{color:inherit;opacity:.65}
+/* founders: full portrait, nothing cut */
+.v6ph{aspect-ratio:4/5!important}
+.v6ph .mph img{object-position:50% 0!important}
+#ph-vijay img,#ph-akash img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;aspect-ratio:4/5}
