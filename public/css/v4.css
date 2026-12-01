@@ -263,3 +263,13 @@ html.v4ss{scroll-behavior:auto!important}
 .v6b li{font-size:12px!important;padding:6px 10px!important}
 @media(max-width:760px){.v6fs{max-width:340px!important;gap:24px!important}}
 .cc .pr b.pr-m{font-size:17px!important;letter-spacing:-.01em;line-height:1.2}.cc .pr small{font-size:12px}
+
+/* affiliate: commission tiles + share */
+.afpct{background:linear-gradient(90deg,#fde68a,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.afcm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;max-width:460px}
+.afcm>div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.afcm b{display:block;font:800 24px/1.1 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:#fff}
+.afcm small{display:block;margin-top:4px;font-size:12.5px;color:rgba(255,255,255,.78)}
+.afb.sh{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration:line-through;margin:6px 0 -2px}
+.plan.hot s.was2,.pkg.hot s.was2{color:inherit;opacity:.65}

@@ -86,10 +86,10 @@ test('learn is locked until payment; Razorpay verify unlocks and pays referrer',
   assert.equal(await db.collection('commissions').countDocuments({}), 1);
   assert.equal((await call('POST', '/pay/order', { kind: 'course', id: 'meta-ads' }, bob)).status, 409, 'already owned');
   const aff = await call('GET', '/affiliate', undefined, alice);
-  assert.equal(aff.data.all, 625); assert.equal(aff.data.pending, 625); assert.equal(aff.data.balance, 0);
+  assert.equal(aff.data.all, 1625); assert.equal(aff.data.pending, 1625); assert.equal(aff.data.balance, 0);
   assert.equal(aff.data.referrals.length, 1);
   const lb = await call('GET', '/leaderboard?range=7d', undefined, alice);
-  assert.equal(lb.data.top.length, 1); assert.equal(lb.data.top[0].n, 'Alice'); assert.equal(lb.data.top[0].v, 625); assert.equal(lb.data.top[0].me, true); assert.equal(lb.data.top[0].em, 'al•••e@x.com'); assert.ok(!JSON.stringify(lb.data).includes('alice@x.com')); assert.equal(lb.data.myRank, 1);
+  assert.equal(lb.data.top.length, 1); assert.equal(lb.data.top[0].n, 'Alice'); assert.equal(lb.data.top[0].v, 1625); assert.equal(lb.data.top[0].me, true); assert.equal(lb.data.top[0].em, 'al•••e@x.com'); assert.ok(!JSON.stringify(lb.data).includes('alice@x.com')); assert.equal(lb.data.myRank, 1);
   const pr = await call('POST', '/progress', { slug: 'meta-ads', lesson: 1 }, bob);
   assert.deepEqual(pr.data.done, [1]);
 });
@@ -105,7 +105,7 @@ test('payouts need KYC and an approved balance', async () => {
   const c = [...db._cols.commissions.docs.values()][0]; c.releaseAt = new Date(Date.now() - 1000);
   assert.equal((await call('POST', '/payouts', { amount: 400 }, alice)).status, 400, 'below minimum');
   assert.equal((await call('POST', '/payouts', { amount: 600 }, alice)).status, 200);
-  assert.equal((await call('GET', '/affiliate', undefined, alice)).data.balance, 25);
+  assert.equal((await call('GET', '/affiliate', undefined, alice)).data.balance, 1025);
   const ps = await call('GET', '/admin/payouts', undefined, admin);
   assert.equal(ps.data.payouts[0].upi, 'alice@upi');
   await call('POST', '/admin/payouts/' + ps.data.payouts[0].id, { status: 'paid' }, admin);

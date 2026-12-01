@@ -105,7 +105,7 @@
     await ready;
     if (!me) { try { sessionStorage.setItem('lf_after', `buy:${kind}:${id}`); } catch (e) {} toast('Please log in or create an account to enrol.'); location.hash = '#login'; return; }
     try {
-      const [o] = await Promise.all([j('/pay/order', { method: 'POST', body: JSON.stringify({ kind, id }) }), loadRzp()]);
+      const [o] = await Promise.all([j('/pay/order', { method: 'POST', body: JSON.stringify({ kind, id, ref: (() => { try { return localStorage.getItem('lf_ref') || ''; } catch (e) { return ''; } })() }) }), loadRzp()]);
       const rz = new window.Razorpay({
         key: o.keyId, order_id: o.rpOrderId, amount: o.amount, currency: 'INR', name: 'Learnify Skill', description: o.title,
         prefill: { name: o.name, email: o.email, contact: o.phone }, theme: { color: '#5b1ff3' },

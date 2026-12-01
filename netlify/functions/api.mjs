@@ -274,7 +274,7 @@ on('GET', '/public', async ({ db, user, url }) => {
   ]);
   const s = settingsDoc || {};
   const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '' };
-  if (full) Object.assign(settings, { commission: s.commission ?? 625, holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
+  if (full) Object.assign(settings, { commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
   return json(data, 200, full ? {} : { 'cache-control': 'public, max-age=30, stale-while-revalidate=300' });
@@ -374,6 +374,11 @@ async function priceOf(db, kind, id) {
 
 // Keys pasted into a dashboard often carry spaces, line breaks or quotes; strip them.
 const rk = n => String(process.env[n] || '').replace(/[\s"'`]/g, '');
+// Affiliate commission: a share of what the buyer paid (default 65%), rounded up to the next ₹5.
+// ₹2,499 course → ₹1,625; ₹6,999 combo → ₹4,550.
+const commissionPct = s => Math.min(90, Math.max(0, Number(s?.commissionPct ?? 65)));
+const commissionFor = (amount, s) => Math.ceil((Number(amount) || 0) * commissionPct(s) / 100 / 5) * 5;
+
 async function razorpay(path, payload) {
   const id = rk('RAZORPAY_KEY_ID'), sec = rk('RAZORPAY_KEY_SECRET');
   if (!id || !sec) throw httpError(500, 'Razorpay keys are not set');
@@ -397,6 +402,11 @@ on('POST', '/pay/order', async ({ db, user, body }) => {
   const owned = await db.collection('enrollments').find({ userId: user._id, active: true }).toArray();
   const have = new Set(owned.map(e => e.slug));
   if (item.slugs.every(s => have.has(s))) throw httpError(409, 'You already have this course');
+  // A buyer who arrived through a referral link after signing up is still credited to that affiliate.
+  if (!user.referredBy && body.ref) {
+    const r = await db.collection('users').findOne({ code: clean(body.ref, 40).toUpperCase() });
+    if (r && r._id !== user._id) { user.referredBy = r._id; await db.collection('users').updateOne({ _id: user._id, referredBy: null }, { $set: { referredBy: r._id } }); }
+  }
   const orderId = newId('o_');
   const rp = await razorpay('/orders', { amount: item.amount * 100, currency: 'INR', receipt: orderId, notes: { orderId, userId: user._id, kind, id } });
   await db.collection('orders').insertOne({
@@ -420,7 +430,7 @@ async function fulfil(db, rpOrderId, paymentId) {
     await db.collection('commissions').updateOne({ _id: 'c_' + order._id }, {
       $setOnInsert: {
         affiliateId: order.referredBy, orderId: order._id, buyerName: order.userName, title: order.title,
-        amount: Number(s.commission ?? 625), status: 'pending', releaseAt: new Date(Date.now() + (s.holdDays ?? 7) * DAY), createdAt: now()
+        amount: commissionFor(order.amount, s), status: 'pending', releaseAt: new Date(Date.now() + (s.holdDays ?? 7) * DAY), createdAt: now()
       }
     }, { upsert: true });
   }
@@ -484,7 +494,7 @@ on('GET', '/affiliate', async ({ db, user }) => {
   const buyerOf = Object.fromEntries(ords.map(o => [o._id, o.userId]));
   const ppl = await peopleById(db, Object.values(buyerOf));
   return json({
-    code: user.code, commission: s.commission ?? 625, minPayout: s.minPayout ?? 500,
+    code: user.code, commissionPct: commissionPct(s), commission: commissionFor(2499, s), comboCommission: commissionFor(6999, s), minPayout: s.minPayout ?? 500,
     today: sum(sod), todayN: cnt(sod), d7: sum(new Date(t - 7 * DAY)), d7N: cnt(new Date(t - 7 * DAY)),
     d30: sum(new Date(t - 30 * DAY)), d30N: cnt(new Date(t - 30 * DAY)), all: live.reduce((a, c) => a + c.amount, 0), allN: live.length,
     pending, balance, week,
@@ -572,7 +582,7 @@ on('PUT', '/admin/settings', async ({ db, body }) => {
   const social = {};
   for (const k of ['whatsapp', 'instagram', 'youtube', 'telegram', 'facebook', 'x']) { const v = clean(body.social?.[k], 300); if (v && isHttps(v)) social[k] = v; }
   const set = { wa: clean(body.wa, 15).replace(/\D/g, ''), social, vijay: clean(body.vijay, 60), akash: clean(body.akash, 60) };
-  if (body.commission != null) set.commission = Math.max(0, Math.round(Number(body.commission) || 0));
+  if (body.commissionPct != null) set.commissionPct = Math.min(90, Math.max(0, Math.round(Number(body.commissionPct) || 0)));
   if (body.holdDays != null) set.holdDays = Math.min(60, Math.max(0, Math.round(Number(body.holdDays) || 0)));
   if (body.minPayout != null) set.minPayout = Math.max(0, Math.round(Number(body.minPayout) || 0));
   await db.collection('site').updateOne({ _id: 'settings' }, { $set: set }, { upsert: true });
