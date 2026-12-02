@@ -216,3 +216,27 @@
     });
   }
 })();
+
+/* Courses page: search + category chips + count */
+(function(){
+  var g=document.querySelector('#all-courses .cg');if(!g)return;
+  var q=document.getElementById('ac8q'),cw=document.getElementById('ac8c'),n=document.getElementById('ac8n'),e0=document.getElementById('ac8e0'),x=document.getElementById('ac8x');
+  var cat='All',busy=false;
+  function list(){try{return (window.LF&&LF.visible())||[]}catch(e){return []}}
+  function apply(){
+    if(busy)return;busy=true;
+    var v=list(),cards=[].slice.call(g.children).filter(function(c){return !c.classList.contains('empty')});
+    var cats=['All'];v.forEach(function(c){var k=c.cat||'Other';if(cats.indexOf(k)<0)cats.push(k)});
+    if(cats.indexOf(cat)<0)cat='All';
+    cw.innerHTML=cats.map(function(k){return '<button type="button" role="tab" aria-selected="'+(k===cat)+'" data-c="'+k.replace(/"/g,'&quot;')+'">'+k.replace(/</g,'&lt;')+'</button>'}).join('');
+    var t=(q.value||'').trim().toLowerCase(),shown=0;
+    cards.forEach(function(el,i){var c=v[i]||{};var ok=(cat==='All'||(c.cat||'Other')===cat)&&(!t||((c.t||'')+' '+(c.d||'')+' '+(c.cat||'')+' '+(c.by||'')).toLowerCase().indexOf(t)>=0);el.hidden=!ok;if(ok)shown++});
+    n.textContent=(cat==='All'?'All courses':cat)+' · '+shown+(shown===1?' course':' courses');
+    e0.hidden=shown>0||!cards.length;
+    setTimeout(function(){busy=false},0);
+  }
+  new MutationObserver(apply).observe(g,{childList:true});
+  cw.addEventListener('click',function(ev){var b=ev.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;apply()});
+  q.addEventListener('input',apply);x.addEventListener('click',function(){q.value='';cat='All';apply()});
+  apply();
+})();
