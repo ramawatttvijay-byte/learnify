@@ -168,7 +168,7 @@
   }
   function arm() {
     if (!RM) document.querySelectorAll('.ahead h2, .asec.aend h2').forEach(splitWords);
-    var sel = '.cg .cc, .feats3 > div, .v5who, .v6f, .v7team .mate, .s4list li, .afaq details, .faq details, .ar-c';
+    var sel = '.cg .cc, .feats3 > div, .v5who, .v6f, .fx7c, .v7team .mate, .s4list li, .afaq details, .faq details, .ar-c';
     document.querySelectorAll(sel).forEach(function (el) {
       if (el.dataset.v4) return; el.dataset.v4 = 1;
       if (el.closest(APP)) return; // no entrance animations inside the dashboard, admin or player

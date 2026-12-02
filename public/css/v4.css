@@ -510,3 +510,30 @@ html:not(.inapp) #mentors .v6f li{background:rgba(167,139,250,.14)!important;bor
 html:not(.inapp) #mentors .v6f h3{color:#fff!important}
 html:not(.inapp) #compare .cmp::before{left:calc(28px + (100% - 56px - 32px)*.375 + 16px - 10px)!important;width:calc((100% - 56px - 32px)*.3125 + 20px)!important}
 @media(max-width:600px){html:not(.inapp) #compare .cmp::before{left:calc(16px + (100% - 32px - 20px)*.375 + 10px - 6px)!important;width:calc((100% - 32px - 20px)*.3125 + 12px)!important}}
+/* ===== Founders: horizontal story cards ===== */
+.fx7{display:grid;gap:clamp(22px,3vw,34px);max-width:1120px;margin:0 auto}
+.fx7c{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);border-radius:30px;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -50px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(12px);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.fx7c.rev{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr)}
+.fx7c.rev .fx7ph{order:2}
+@media(hover:hover){.fx7c:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.4)}.fx7c:hover .fx7ph img{transform:scale(1.05)}}
+.fx7ph{position:relative;min-height:360px;overflow:hidden}
+.fx7ph .mph,.fx7ph img{position:absolute;inset:0;width:100%;height:100%}
+.fx7ph img{object-fit:cover;object-position:50% 25%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.fx7ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,9,32,.55)),linear-gradient(90deg,transparent 70%,rgba(12,9,32,.35));pointer-events:none}
+.fx7c.rev .fx7ph::after{background:linear-gradient(180deg,transparent 55%,rgba(12,9,32,.55)),linear-gradient(270deg,transparent 70%,rgba(12,9,32,.35))}
+.fx7tag{position:absolute;left:20px;bottom:20px;z-index:2;padding:9px 16px;border-radius:999px;font:700 12px/1 var(--bd);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#6d28d9,#a855f7);box-shadow:0 10px 24px -8px rgba(124,58,237,.8)}
+.fx7b{position:relative;padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.fx7q{position:absolute;right:34px;top:8px;font:900 150px/1 Georgia,serif;color:rgba(167,139,250,.16)}
+.fx7n{position:absolute;right:34px;bottom:14px;font:900 clamp(70px,8vw,110px)/1 var(--hd);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(167,139,250,.22)}
+.fx7ey{margin:0;font:700 12px/1 var(--bd);letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd}
+.fx7b h3{margin:12px 0 0;font:800 clamp(30px,3.4vw,44px)/1.05 var(--hd);letter-spacing:-.03em;color:#fff!important}
+.fx7ln{display:block;width:72px;height:4px;border-radius:4px;margin:16px 0 20px;background:linear-gradient(90deg,#7c3aed,#f0abfc)}
+.fx7b>p:not(.fx7ey){position:relative;margin:0;max-width:600px;font-size:clamp(15.5px,1.25vw,17.5px);line-height:1.7;color:rgba(235,230,255,.74)}
+.fx7s{position:relative;list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0}
+.fx7s li{display:flex;flex-direction:column;gap:3px;min-width:120px;padding:12px 16px;border-radius:16px;background:rgba(167,139,250,.10);border:1px solid rgba(167,139,250,.22)}
+.fx7s b{font:800 20px/1 var(--hd);color:#fff}
+.fx7s span{font-size:12.5px;color:rgba(235,230,255,.65)}
+@media(max-width:820px){.fx7c,.fx7c.rev{grid-template-columns:1fr}.fx7c.rev .fx7ph{order:0}.fx7ph{min-height:0;aspect-ratio:4/4.2}.fx7q{font-size:110px;right:18px}.fx7n{right:20px;bottom:10px}.fx7s li{min-width:0;flex:1 1 30%}}
+[data-theme="dark"] html:not(.inapp) .fx7c{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.fx7n{right:20px!important;bottom:auto!important;top:14px;z-index:2;font-size:clamp(56px,6vw,84px)!important;-webkit-text-stroke:1.5px rgba(255,255,255,.55)!important;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+@media(max-width:820px){.fx7s{display:grid;grid-template-columns:repeat(3,1fr)}.fx7s li{padding:10px 12px}.fx7s b{font-size:17px;white-space:nowrap}.fx7s span{font-size:11.5px}}
