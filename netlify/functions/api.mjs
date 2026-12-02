@@ -512,6 +512,12 @@ async function fulfil(db, rpOrderId, paymentId) {
       { $set: { userId: who, slug, active: true, orderId: order._id, updatedAt: now() }, $setOnInsert: { createdAt: now() } }, { upsert: true });
   }
   // A partner activation: the affiliate already kept their commission from the student, so none is added.
+  if (order.resale) {
+    // Recorded for the affiliate's dashboard and leaderboard; 'kept' never enters the wallet or payouts.
+    await db.collection('commissions').updateOne({ _id: 'c_' + order._id }, {
+      $setOnInsert: { affiliateId: order.userId, orderId: order._id, buyerName: order.forName || '', title: order.title, amount: order.kept || 0, status: 'kept', createdAt: now() }
+    }, { upsert: true });
+  }
   if (!order.resale && order.referredBy && order.referredBy !== order.userId) {
     const s = (await db.collection('site').findOne({ _id: 'settings' })) || {};
     await db.collection('commissions').updateOne({ _id: 'c_' + order._id }, {
@@ -578,7 +584,7 @@ on('GET', '/affiliate', async ({ db, user }) => {
   const refs = await db.collection('users').find({ referredBy: user._id }).sort({ createdAt: -1 }).limit(100).toArray();
   const recent = live.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 100);
   const ords = recent.length ? await db.collection('orders').find({ _id: { $in: recent.map(c => c.orderId) } }).toArray() : [];
-  const buyerOf = Object.fromEntries(ords.map(o => [o._id, o.userId]));
+  const buyerOf = Object.fromEntries(ords.map(o => [o._id, o.forUserId || o.userId]));
   const ppl = await peopleById(db, Object.values(buyerOf));
   return json({
     code: user.code, commissionPct: commissionPct(s), commission: commissionFor(2499, s), comboCommission: commissionFor(6999, s), minPayout: s.minPayout ?? 500,

@@ -67,7 +67,7 @@ async function loadLive(){if(!LIVE||!L.getUser()){liveLoaded=true;return}
   const en=LFAPI.enrolled(),nAll=L.visible().length;
   Object.assign(ME,{all:a.all,today:a.today,w:a.d7,m:a.d30,bal:a.balance,todayN:a.todayN,wN:a.d7N,mN:a.d30N,allN:a.allN,pending:a.pending,comm:a.commission,comboComm:a.comboCommission,commPct:a.commissionPct,minPayout:a.minPayout,code:a.code,
    goal:Math.max(10000,Math.ceil(((a.d30||0)*1.25)/5000)*5000),pkg:en.length&&en.length>=nAll?'Complete':en.length?'Single Skill':'Free'});
-  SALES.splice(0,SALES.length,...a.sales.map(x=>({d:new Date(x.d),name:x.name,av:x.av||'',em:x.em||'',course:x.course,amt:x.amt,st:x.st==='pending'?'Pending':x.st==='cancelled'?'Cancelled':x.st==='paid'?'Paid':'Approved'})));
+  SALES.splice(0,SALES.length,...a.sales.map(x=>({d:new Date(x.d),name:x.name,av:x.av||'',em:x.em||'',course:x.course,amt:x.amt,st:x.st==='kept'?'Kept by you':x.st==='pending'?'Pending':x.st==='cancelled'?'Cancelled':x.st==='paid'?'Paid':'Approved'})));
   WEEK.splice(0,WEEK.length,...a.week.map(w=>({l:new Date(w.d).toLocaleDateString('en-IN',{weekday:'short'}),v:w.v})));
   PAYOUTS.splice(0,PAYOUTS.length,...a.payouts.map(p=>[new Date(p.d),p.amt,p.mode,p.st.charAt(0).toUpperCase()+p.st.slice(1)]));
   REFS=a.referrals||[];
@@ -142,7 +142,7 @@ function wireCopy(){document.querySelectorAll('#mainp [data-copy]').forEach(b=>b
 const refCode=()=>ME.code||user().name.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'learner';
 const refUrl=(s)=>(LIVE?location.origin:'https://learnify.in')+'/?ref='+refCode()+(s?(String(s).startsWith('pkg-')?'#packages':'#course-'+s):'');
 function table(head,rows,numCols=[]){return `<div class="tw"><table class="t2"><thead><tr>${head.map((h,i)=>`<th${numCols.includes(i)?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${numCols.includes(i)?' class="num"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-const stTag=s=>`<span class="tg2 ${s==='Paid'||s==='Active'||s==='Completed'||s==='Approved'?'ok':s==='Pending'?'pn':'pu'}">${s}</span>`;
+const stTag=s=>`<span class="tg2 ${s==='Paid'||s==='Active'||s==='Completed'||s==='Approved'||s==='Kept by you'?'ok':s==='Pending'?'pn':'pu'}">${s}</span>`;
 function packages(){const db=L.S.pkgs||[];if(db.length)return db;
   const n=L.visible().length;return [
    {id:'single',t:'Single Skill',tag:'Pick any one skill',price:2499,feat:['Any one Learnify skill','Recorded lessons + daily live classes on Zoom','Homework and doubt support','Certificate on completion'],color:'linear-gradient(140deg,#4b1ff5,#7a5cff)'},

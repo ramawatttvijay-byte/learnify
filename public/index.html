@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=c1101c589c">
+<link rel="stylesheet" href="css/site.css?v=1ebec5607d">
 <script src="js/backend.js?v=202612030110"></script>
 </head>
 <body>
@@ -782,11 +782,12 @@ footer nav a{text-decoration:none}
 <section class="band" id="founder" data-page="about" style="background:var(--bg2)">
   <div class="wrap">
     <div class="head">
-      <span class="kick">Meet the team</span>
+      <span class="kick" style="display:block;text-align:center">Meet the founders</span>
       <h2>The people <span class="gt">behind Learnify Skill</span></h2>
+      <p class="v7sub">Two people who run real campaigns every day, and teach you exactly how they do it.</p>
     </div>
-    <div class="team">
-      <article class="mate">
+    <div class="team v7team">
+      <article class="mate"><span class="v7n" aria-hidden="true">01</span>
         <div class="photo" id="ph-vijay"><img src="founder-vijay.webp" alt="Vijay Ramawat" loading="lazy"></div>
         <div class="mtxt">
           <span class="chip chip-y" style="align-self:flex-start">Founder</span>
@@ -795,7 +796,7 @@ footer nav a{text-decoration:none}
           <ul class="ticks"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a60eef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>5 years in the online industry</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a60eef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Runs his own Meta Ads agency with a team</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a60eef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Helps students start freelancing or build their own agency</span></li></ul>
         </div>
       </article>
-      <article class="mate">
+      <article class="mate"><span class="v7n" aria-hidden="true">02</span>
         <div class="photo" id="ph-akash"><img src="founder-akash2.webp" alt="Akash Patel" loading="lazy"></div>
         <div class="mtxt">
           <span class="chip chip-l" style="align-self:flex-start">Co-founder</span>
@@ -979,7 +980,7 @@ function cardHtml(c){
     <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
     <ul class="inc"><li><i class="rec"></i>Recorded lessons</li><li><i class="lv"></i>Daily live sessions on Zoom</li></ul>
     <span class="by">By ${esc(c.by)}</span>
-    <div class="cf"><div class="pr pr2">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small class="pcode">with promo code</small></div>
+    <div class="cf"><div class="pr pr2">${wasOf(c)?`<div class="pmv"><s>${priceTxt(wasOf(c))}</s><span class="poff">${Math.round((1-c.price/wasOf(c))*100)}% OFF</span></div>`:''}<b class="pnow">${priceTxt(c.price)}</b>${wasOf(c)?`<span class="ptag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Promo code price</span>`:''}</div>
       <div class="acts"><a class="cart" href="${href}" aria-label="Enroll in ${esc(c.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
       <a class="vc" href="${href}">View Course <span aria-hidden="true">↗</span></a></div></div>
   </div></article>`}
@@ -1090,13 +1091,13 @@ function renderCourse(slug){
     <section class="cdbox"><h2>Your mentor</h2><div class="ment"><span class="rv-av">${esc((c.by||'L').charAt(0))}</span><span><b style="font-family:var(--hd);font-size:18px">${esc(c.by)}</b><br><small class="muted">Teaches live, on screen, in every class.</small></span></div></section>
   </div>
   <aside class="cds"><div class="th">${th?`<img src="${esc(th)}" alt="">`:''}</div><div class="in">
-    <div class="pz">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small><span class="pcode">with promo code</span>${wasOf(c)?` · ${priceTxt(wasOf(c))} without a code`:''} · one-time, full course</small></div>
+    <div class="pz pz2">${wasOf(c)?`<div class="pmv"><span class="pml">Course price</span><s>${priceTxt(wasOf(c))}</s><span class="poff">${Math.round((1-c.price/wasOf(c))*100)}% OFF</span></div>`:''}<div class="pnr"><b class="pnow">${priceTxt(c.price)}</b>${wasOf(c)?`<span class="ptag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>with promo code</span>`:''}</div><small>One-time payment${wasOf(c)?` · you save ${priceTxt(wasOf(c)-c.price)}`:''}</small></div>
     ${enroll}
     ${wa?`<a class="btn btn-alt" href="${esc(waLink('Hi Learnify Skill, I have a question about the '+c.t+' course.'))}" target="_blank" rel="noopener" style="width:100%">Ask on WhatsApp</a>`:''}
     <ul><li>Recorded lessons, watch any time</li><li>Daily live sessions on Zoom</li><li>Homework + doubt support</li><li>Taught in simple Hinglish</li></ul>
     ${live&&!pay&&!window.LFAPI?`<p class="note">We'll confirm your seat and share payment details on WhatsApp.</p>`:''}
   </div></aside></div>`;
-  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b> <small class="pcode">with promo code</small><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
+  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b> <small class="pcode">promo price</small><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
   w.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>playLesson(mods[+b.dataset.play])));
 }
 function playLesson(m){const d=document.getElementById('vd');document.getElementById('vdT').textContent=m.t;const v=document.getElementById('vdV'),fr=document.getElementById('vdF');if(m.drive){v.hidden=true;fr.parentElement.hidden=false;fr.src='https://drive.google.com/file/d/'+encodeURIComponent(m.drive)+'/preview'}else{fr.parentElement.hidden=true;v.hidden=false;v.src=blob(m.video)}if(d.showModal)d.showModal();else d.setAttribute('open','');if(!m.drive&&v.play)v.play().catch(()=>{})}
@@ -1375,9 +1376,9 @@ document.getElementById('lf').addEventListener('submit',e=>{
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
 
-<script src="js/app.js?v=202612030110"></script>
+<script src="js/app.js?v=202612030125"></script>
 <script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202612010330"></script>
-<script src="js/v4.js?v=202612030005"></script>
+<script src="js/v4.js?v=202612030125"></script>
 </body>
 </html>
