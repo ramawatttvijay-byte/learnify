@@ -273,7 +273,7 @@ on('GET', '/public', async ({ db, user, url }) => {
     ...PUBLIC_COLS.map(c => db.collection(c).find({}).sort({ ts: -1 }).limit(200).toArray())
   ]);
   const s = settingsDoc || {};
-  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '' };
+  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {} };
   if (full) Object.assign(settings, { commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
@@ -582,6 +582,11 @@ on('PUT', '/admin/settings', async ({ db, body }) => {
   const social = {};
   for (const k of ['whatsapp', 'instagram', 'youtube', 'telegram', 'facebook', 'x']) { const v = clean(body.social?.[k], 300); if (v && isHttps(v)) social[k] = v; }
   const set = { wa: clean(body.wa, 15).replace(/\D/g, ''), social, vijay: clean(body.vijay, 60), akash: clean(body.akash, 60) };
+  if (body.text && typeof body.text === 'object') {
+    const text = {};
+    for (const [k, v] of Object.entries(body.text).slice(0, 80)) if (/^[a-z0-9_.-]{1,40}$/.test(k) && typeof v === 'string' && v.trim()) text[k] = clean(v, 800);
+    set.text = text;
+  }
   if (body.commissionPct != null) set.commissionPct = Math.min(90, Math.max(0, Math.round(Number(body.commissionPct) || 0)));
   if (body.holdDays != null) set.holdDays = Math.min(60, Math.max(0, Math.round(Number(body.holdDays) || 0)));
   if (body.minPayout != null) set.minPayout = Math.max(0, Math.round(Number(body.minPayout) || 0));
@@ -696,12 +701,12 @@ const FIELDS = {
   reviews: { name: 80, meta: 80, course: 120, result: 120, text: 1200, photo: 60 },
   jobs: { t: 120, co: 120, loc: 80, type: 40, pay: 80, cat: 60, apply: 400 },
   missions: { t: 120, target: 10, reward: 200, valid: 80, img: 60 },
-  packages: { t: 80, tag: 80, price: 10, pay: 400, feat: 2000, hot: 5, ord: 5, img: 60, courses: 400 }
+  packages: { t: 80, tag: 80, price: 10, was: 10, pay: 400, feat: 2000, hot: 5, ord: 5, img: 60, courses: 400 }
 };
-on('POST', '/admin/:col', async ({ db, params, body }) => {
-  const f = FIELDS[params.col];
+function listDoc(col, body) {
+  const f = FIELDS[col];
   if (!f) throw httpError(404, 'Unknown list');
-  const doc = { _id: newId(params.col.slice(0, 2) + '_'), ts: Date.now() };
+  const doc = {};
   for (const [k, max] of Object.entries(f)) {
     let v = body[k];
     if (Array.isArray(v)) v = v.map(x => clean(x, 200)).filter(Boolean);
@@ -709,11 +714,23 @@ on('POST', '/admin/:col', async ({ db, params, body }) => {
     else v = clean(v, max);
     if (v !== '' && v != null) doc[k] = v;
   }
-  if (params.col === 'packages') { doc.price = Number(doc.price) || null; doc.hot = doc.hot === true || doc.hot === 'Yes'; doc.ord = Number(doc.ord) || 99; if (typeof doc.feat === 'string') doc.feat = doc.feat.split('\n').map(x => x.trim()).filter(Boolean); }
-  if (params.col === 'missions') doc.target = Number(doc.target) || 0;
+  if (col === 'packages') { doc.price = Number(doc.price) || null; doc.was = Number(doc.was) || null; doc.hot = doc.hot === true || doc.hot === 'Yes'; doc.ord = Number(doc.ord) || 99; if (typeof doc.feat === 'string') doc.feat = doc.feat.split('\n').map(x => x.trim()).filter(Boolean); }
+  if (col === 'missions') doc.target = Number(doc.target) || 0;
   if ((doc.apply && !isHttps(doc.apply)) || (doc.pay && !isHttps(doc.pay))) throw httpError(400, 'Links must start with https://');
+  return doc;
+}
+on('POST', '/admin/:col', async ({ db, params, body }) => {
+  const doc = { _id: newId(params.col.slice(0, 2) + '_'), ts: Date.now(), ...listDoc(params.col, body) };
   await db.collection(params.col).insertOne(doc);
   return json({ ok: true, id: doc._id }, 201);
+}, { admin: true });
+
+on('PUT', '/admin/:col/:id', async ({ db, params, body }) => {
+  const doc = listDoc(params.col, body);
+  const old = await db.collection(params.col).findOne({ _id: params.id });
+  if (!old) throw httpError(404, 'Not found');
+  await db.collection(params.col).replaceOne({ _id: params.id }, { _id: params.id, ts: old.ts || Date.now(), ...doc });
+  return json({ ok: true });
 }, { admin: true });
 
 on('DELETE', '/admin/:col/:id', async ({ db, params }) => {

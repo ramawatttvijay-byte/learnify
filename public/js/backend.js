@@ -37,7 +37,7 @@
       async set(body) {
         if (col === 'courses') await j('/admin/courses/' + encodeURIComponent(id), { method: 'PUT', body: JSON.stringify(body) });
         else if (col === 'site') await j('/admin/settings', { method: 'PUT', body: JSON.stringify(body) });
-        else throw new Error('Not supported');
+        else await j(`/admin/${col}/` + encodeURIComponent(id), { method: 'PUT', body: JSON.stringify(body) });
         await refresh();
       },
       async delete() {
