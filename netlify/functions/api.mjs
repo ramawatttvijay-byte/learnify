@@ -301,7 +301,7 @@ on('GET', '/public', async ({ db, user, url }) => {
   ]);
   const s = settingsDoc || {};
   const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {} };
-  if (full) Object.assign(settings, { promoCodes: s.promoCodes || [], commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
+  if (full) Object.assign(settings, { promoCodes: s.promoCodes || [], commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500, manager: s.manager || {} });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
   return json(data, 200, full ? {} : { 'cache-control': 'public, max-age=30, stale-while-revalidate=300' });
@@ -618,7 +618,7 @@ on('GET', '/affiliate', async ({ db, user }) => {
   const d30s = new Date(t - 30 * DAY).toISOString().slice(0, 10);
   const clicksAll = clicks.reduce((a, c) => a + (c.n || 0), 0), clicks30 = clicks.filter(c => c.day >= d30s).reduce((a, c) => a + (c.n || 0), 0);
   return json({
-    clicks: clicksAll, clicks30, signups: refs.length,
+    clicks: clicksAll, clicks30, signups: refs.length, manager: s.manager?.name ? s.manager : null,
     code: user.code, commissionPct: commissionPct(s), commission: commissionFor(2499, s), comboCommission: commissionFor(6999, s), minPayout: s.minPayout ?? 500,
     today: sum(sod), todayN: cnt(sod), d7: sum(new Date(t - 7 * DAY)), d7N: cnt(new Date(t - 7 * DAY)),
     d30: sum(new Date(t - 30 * DAY)), d30N: cnt(new Date(t - 30 * DAY)), all: live.reduce((a, c) => a + c.amount, 0), allN: live.length,
@@ -628,6 +628,27 @@ on('GET', '/affiliate', async ({ db, user }) => {
     referrals: refs.map(r => ({ name: r.name, av: r.avatar || '', em: maskEmail(r.email), d: r.createdAt }))
   });
 }, { auth: true });
+
+on('POST', '/lead', async ({ db, body, req }) => {
+  const name = clean(body.name, 60), phone = clean(body.phone, 15).replace(/\D/g, '');
+  if (!name || phone.length < 10) throw httpError(400, 'Please enter your name and a 10-digit phone number');
+  const ip = req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for') || 'x';
+  const recent = await db.collection('leads').countDocuments({ ip, createdAt: { $gte: new Date(Date.now() - 10 * 60000) } });
+  if (recent >= 3) throw httpError(429, 'We already have your request. Our team will call you soon.');
+  await db.collection('leads').insertOne({ _id: newId('l_'), name, phone: phone.slice(-10), email: clean(body.email, 120), interest: clean(body.interest, 80), msg: clean(body.msg, 600), src: clean(body.src, 30), ref: clean(body.ref, 30), ip, status: 'new', createdAt: now() });
+  return json({ ok: true }, 201);
+});
+
+on('GET', '/admin/leads', async ({ db }) => {
+  const ls = await db.collection('leads').find({}).sort({ createdAt: -1 }).limit(500).toArray();
+  return json({ leads: ls.map(l => ({ id: l._id, name: l.name, phone: l.phone, email: l.email, interest: l.interest, msg: l.msg, src: l.src, ref: l.ref, status: l.status, d: l.createdAt })) });
+}, { admin: true });
+
+on('POST', '/admin/leads/:id', async ({ db, params, body }) => {
+  const st = ['new', 'called', 'joined', 'not interested'].includes(body.status) ? body.status : 'called';
+  await db.collection('leads').updateOne({ _id: params.id }, { $set: { status: st, updatedAt: now() } });
+  return json({ ok: true });
+}, { admin: true });
 
 on('GET', '/leaderboard', async ({ db, url, user }) => {
   const range = url.searchParams.get('range') || 'all';
@@ -715,6 +736,10 @@ on('PUT', '/admin/settings', async ({ db, body }) => {
   if (body.promoCodes != null) set.promoCodes = [...new Set(String(Array.isArray(body.promoCodes) ? body.promoCodes.join(',') : body.promoCodes).toUpperCase().split(/[\s,]+/).map(x => x.replace(/[^A-Z0-9]/g, '')).filter(x => x.length >= 3 && x.length <= 20))].slice(0, 50);
   if (body.commissionPct != null) set.commissionPct = Math.min(90, Math.max(0, Math.round(Number(body.commissionPct) || 0)));
   if (body.holdDays != null) set.holdDays = Math.min(60, Math.max(0, Math.round(Number(body.holdDays) || 0)));
+  if (body.manager && typeof body.manager === 'object') {
+    const m = body.manager, link = clean(m.community, 300);
+    set.manager = { name: clean(m.name, 60), role: clean(m.role, 60), phone: clean(m.phone, 15).replace(/\D/g, ''), email: clean(m.email, 120), community: isHttps(link) ? link : '', img: /^i_[\w-]{4,40}$/.test(m.img || '') ? m.img : '' };
+  }
   if (body.minPayout != null) set.minPayout = Math.max(0, Math.round(Number(body.minPayout) || 0));
   await db.collection('site').updateOne({ _id: 'settings' }, { $set: set }, { upsert: true });
   return json({ ok: true });

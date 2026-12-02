@@ -111,6 +111,50 @@
   const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
   const savedRef = () => { try { return localStorage.getItem('lf_ref') || ''; } catch (e) { return ''; } };
   // Checkout sheet: shows the market value, applies a promo code, then opens Razorpay.
+
+  function callback(src) {
+    let sh = document.getElementById('lfCo'); if (sh) sh.remove();
+    try { localStorage.setItem('lf_cb_at', String(Date.now())); } catch (e) {}
+    const courses = ((window.LF && window.LF.visible && window.LF.visible()) || []).map(c => c.t).filter(Boolean).slice(0, 8);
+    sh = document.createElement('div'); sh.id = 'lfCo'; sh.className = 'cb5'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Request a call back');
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    sh.innerHTML = `<div class="co-card"><button type="button" class="co-x" aria-label="Close">×</button><div class="cb5-in"><p class="co-eye">Free career call</p><h3 class="co-t">Not sure which skill is right for you?</h3><p class="cb5-s">Leave your number. A Learnify mentor will call you within 24 hours, free, no pressure.</p>
+      <form class="cb5-f" novalidate><label>Your name<input name="name" autocomplete="name" required placeholder="Full name"></label><label>Phone number<span class="cb5-ph"><i>+91</i><input name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" required placeholder="10-digit mobile number"></span></label>
+      <label>Interested in<select name="interest"><option value="">Not sure yet, help me choose</option>${courses.map(c => `<option>${esc(c)}</option>`).join('')}<option>Earning as an affiliate</option></select></label>
+      <button type="submit" class="btn btn-main co-pay">Request a call back</button><small class="co-msg" role="status"></small></form>
+      <ul class="cb5-p"><li>Talk to a real mentor</li><li>Get a personal learning plan</li><li>Know exactly what you will earn</li></ul></div></div>`;
+    document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add('on'));
+    const close = () => { sh.classList.remove('on'); setTimeout(() => sh.remove(), 250); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
+    sh.querySelector('.co-x').onclick = close; sh.addEventListener('click', e => { if (e.target === sh) close(); });
+    const f = sh.querySelector('form'), m = sh.querySelector('.co-msg');
+    setTimeout(() => f.name.focus(), 300);
+    f.phone.oninput = () => { f.phone.value = f.phone.value.replace(/\D/g, '').slice(0, 10); };
+    f.onsubmit = async e => {
+      e.preventDefault(); const name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (!name) { m.textContent = 'Please enter your name.'; m.className = 'co-msg bad'; f.name.focus(); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { m.textContent = 'Please enter a valid 10-digit mobile number.'; m.className = 'co-msg bad'; f.phone.focus(); return; }
+      const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
+      try { await j('/lead', { method: 'POST', body: JSON.stringify({ name, phone, interest: f.interest.value, src: src || 'site', ref: savedRef() }) });
+        sh.querySelector('.cb5-in').innerHTML = `<div class="cb5-ok"><span class="cb5-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 class="co-t">Request received</h3><p class="cb5-s">Thanks ${esc(name.split(' ')[0])}! Our mentor will call you on +91 ${esc(phone)} within 24 hours.</p><button type="button" class="btn btn-main co-pay">Done</button></div>`;
+        sh.querySelector('.cb5-ok .btn').onclick = close;
+      } catch (err) { m.textContent = err.message || 'Could not send. Please try again.'; m.className = 'co-msg bad'; b.disabled = false; b.textContent = 'Request a call back'; }
+    };
+  }
+  const fab = () => {
+    let b = document.getElementById('cbFab');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'cbFab'; b.dataset.callback = 'float'; b.setAttribute('aria-label', 'Request a free call back');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Free call</span>'; document.body.appendChild(b); }
+    b.hidden = /^#?(dashboard|admin|watch|login|reset|verify|join|course-)/.test(location.hash) || !!me;
+  };
+  window.addEventListener('hashchange', fab); setTimeout(fab, 1200);
+  document.addEventListener('click', e => { const t = e.target.closest('[data-callback]'); if (t) { e.preventDefault(); callback(t.dataset.callback || 'button'); } });
+  setTimeout(() => {
+    try { if (me || document.getElementById('lfCo')) return; if (Date.now() - (+localStorage.getItem('lf_cb_at') || 0) < 7 * 864e5) return; } catch (e) { return; }
+    const h = location.hash.replace('#', ''); if (h && !['home', 'top', ''].includes(h)) return;
+    callback('auto');
+  }, 45000);
+
   function checkout(kind, id) {
     return new Promise(resolve => {
       let sh = document.getElementById('lfCo');
@@ -184,6 +228,7 @@
     });
   }
   window.LFAPI = {
+    callback,
     j, ready, refresh, toast, buy, partnerBuy,
     get isReady() { return isReady; },
     me: () => me, enrolled: () => (me && me.role === 'admin' && pub ? (pub.courses || []).filter(c => c.status === 'live').map(c => c.s) : enrolled.slice()),
