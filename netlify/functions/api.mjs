@@ -465,16 +465,54 @@ on('POST', '/pay/order', async ({ db, user, body }) => {
   return json({ keyId: rk('RAZORPAY_KEY_ID'), rpOrderId: rp.id, amount: item.amount * 100, title: item.title, name: user.name, email: user.email, phone: user.phone || '' });
 }, { auth: true });
 
+/* Partner activation (net settlement): an affiliate collects the full offer price from a student,
+   pays Learnify only its share (offer price minus the affiliate's commission), and the student's
+   ID is activated. No commission or payout is created, since the affiliate already kept it. */
+async function resaleQuote(db, kind, id) {
+  const item = await priceOf(db, kind, id);
+  const s = (await db.collection('site').findOne({ _id: 'settings' })) || {};
+  const keep = commissionFor(item.amount, s);
+  return { item, keep, pay: Math.max(1, item.amount - keep) };
+}
+on('GET', '/partner/quote', async ({ db, url }) => {
+  const q = url.searchParams;
+  const { item, keep, pay } = await resaleQuote(db, clean(q.get('kind'), 10), clean(q.get('id'), 60));
+  return json({ title: item.title, price: item.amount, keep, pay });
+}, { auth: true });
+on('POST', '/partner/order', async ({ db, user, body }) => {
+  if (!user.code) throw httpError(403, 'Only affiliates can activate IDs');
+  const kind = clean(body.kind, 10), id = clean(body.id, 60);
+  const email = clean(body.email, 120).toLowerCase();
+  if (!isEmail(email)) throw httpError(400, 'Enter the student’s email');
+  const st = await db.collection('users').findOne({ email });
+  if (!st) throw httpError(404, 'No account with this email. Ask the student to sign up first.');
+  if (st._id === user._id) throw httpError(400, 'Use Enroll for your own account');
+  const { item, keep, pay } = await resaleQuote(db, kind, id);
+  const owned = new Set((await db.collection('enrollments').find({ userId: st._id, active: true }).toArray()).map(e => e.slug));
+  if (item.slugs.every(x => owned.has(x))) throw httpError(409, 'This student already has it');
+  if (!st.referredBy) await db.collection('users').updateOne({ _id: st._id, referredBy: null }, { $set: { referredBy: user._id } });
+  const orderId = newId('o_');
+  const rp = await razorpay('/orders', { amount: pay * 100, currency: 'INR', receipt: orderId, notes: { orderId, userId: user._id, forUserId: st._id, kind, id, resale: '1' } });
+  await db.collection('orders').insertOne({
+    _id: orderId, rpOrderId: rp.id, userId: user._id, userName: user.name, userEmail: user.email, forUserId: st._id, forName: st.name, forEmail: st.email,
+    kind, itemId: id, title: item.title + ' · for ' + st.name, slugs: item.slugs, amount: pay, listPrice: item.amount, kept: keep, resale: true,
+    status: 'created', referredBy: user._id, createdAt: now()
+  });
+  return json({ keyId: rk('RAZORPAY_KEY_ID'), rpOrderId: rp.id, amount: pay * 100, title: item.title + ' for ' + st.name, name: user.name, email: user.email, phone: user.phone || '' });
+}, { auth: true });
+
 async function fulfil(db, rpOrderId, paymentId) {
   const order = await db.collection('orders').findOne({ rpOrderId });
   if (!order) return null;
   const res = await db.collection('orders').updateOne({ _id: order._id, status: { $ne: 'paid' } }, { $set: { status: 'paid', paymentId, paidAt: now() } });
   if (!res.modifiedCount) return order; // already done (webhook + verify both arrive)
   for (const slug of order.slugs) {
-    await db.collection('enrollments').updateOne({ _id: `${order.userId}:${slug}` },
-      { $set: { userId: order.userId, slug, active: true, orderId: order._id, updatedAt: now() }, $setOnInsert: { createdAt: now() } }, { upsert: true });
+    const who = order.forUserId || order.userId;
+    await db.collection('enrollments').updateOne({ _id: `${who}:${slug}` },
+      { $set: { userId: who, slug, active: true, orderId: order._id, updatedAt: now() }, $setOnInsert: { createdAt: now() } }, { upsert: true });
   }
-  if (order.referredBy && order.referredBy !== order.userId) {
+  // A partner activation: the affiliate already kept their commission from the student, so none is added.
+  if (!order.resale && order.referredBy && order.referredBy !== order.userId) {
     const s = (await db.collection('site').findOne({ _id: 'settings' })) || {};
     await db.collection('commissions').updateOne({ _id: 'c_' + order._id }, {
       $setOnInsert: {
@@ -508,7 +546,7 @@ on('POST', '/pay/webhook', async ({ req, db, raw }) => {
     const order = await db.collection('orders').findOne({ paymentId: pid });
     if (order && order.status !== 'refunded') {
       await db.collection('orders').updateOne({ _id: order._id }, { $set: { status: 'refunded', refundedAt: now() } });
-      for (const slug of order.slugs) await db.collection('enrollments').updateOne({ _id: `${order.userId}:${slug}`, orderId: order._id }, { $set: { active: false } });
+      for (const slug of order.slugs) await db.collection('enrollments').updateOne({ _id: `${order.forUserId || order.userId}:${slug}`, orderId: order._id }, { $set: { active: false } });
       await db.collection('commissions').updateOne({ _id: 'c_' + order._id, status: { $ne: 'paid' } }, { $set: { status: 'cancelled' } });
     }
   }

@@ -309,3 +309,17 @@ s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration
 .co-msg.ok{color:#059669}.co-msg.bad{color:#e11d48}
 .co-pay{width:100%;margin-top:14px;justify-content:center;min-height:52px;font-size:16px}
 .co-safe{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}
+
+/* partner activation */
+.pafm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:end}
+.pafm label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.pafm input,.pafm select{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:500 15px var(--bd)}
+.paq{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.paq>div{padding:14px 16px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.paq small{display:block;font-size:12px;color:var(--mute)}
+.paq b{display:block;margin-top:4px;font:800 22px/1.1 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.paq .hl{background:linear-gradient(135deg,#2e1065,#6d28d9);border-color:transparent}
+.paq .hl small{color:rgba(255,255,255,.75)}.paq .hl b{color:#fff}
+.pafm .btn{grid-column:1/-1;justify-content:center;min-height:50px}
+.pafm .amsg{grid-column:1/-1}
+@media(max-width:640px){.pafm{grid-template-columns:1fr}.paq{grid-template-columns:1fr 1fr}.paq .hl{grid-column:1/-1}}

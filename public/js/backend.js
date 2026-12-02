@@ -162,8 +162,22 @@
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; e.preventDefault(); const [kind, ...rest] = b.dataset.buy.split(':'); buy(kind, rest.join(':')); });
 
+  // Partner activation: the affiliate pays only Learnify's share for a student's course.
+  async function partnerBuy(kind, id, email) {
+    const [o] = await Promise.all([j('/partner/order', { method: 'POST', body: JSON.stringify({ kind, id, email }) }), loadRzp()]);
+    return new Promise((resolve, reject) => {
+      const rz = new window.Razorpay({
+        key: o.keyId, order_id: o.rpOrderId, amount: o.amount, currency: 'INR', name: 'Learnify Skill', description: o.title,
+        prefill: { name: o.name, email: o.email, contact: o.phone }, theme: { color: '#5b1ff3' },
+        handler: async resp => { try { await j('/pay/verify', { method: 'POST', body: JSON.stringify(resp) }); toast('Payment done. The student’s course is active.', true); resolve(); } catch (e) { reject(new Error('Payment received. If the course is not active in a minute, contact us.')); } },
+        modal: { ondismiss: () => reject(new Error('Payment was not completed.')) }
+      });
+      rz.on('payment.failed', () => reject(new Error('Payment failed. No money was taken; please try again.')));
+      rz.open();
+    });
+  }
   window.LFAPI = {
-    j, ready, refresh, toast, buy,
+    j, ready, refresh, toast, buy, partnerBuy,
     get isReady() { return isReady; },
     me: () => me, enrolled: () => (me && me.role === 'admin' && pub ? (pub.courses || []).filter(c => c.status === 'live').map(c => c.s) : enrolled.slice()),
     async reloadMe() { await loadMe(); return me; },
