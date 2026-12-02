@@ -1208,7 +1208,8 @@ function adminSettings(box){
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>{aTab=b.dataset.t;renderAdmin()}));
 
 /* ===== Connect the backend ===== */
-function refreshAll(){renderCards();renderReviews();renderTeam();const p=curPage();if(p==='course'&&curCourse)renderCourse(curCourse.s);if(p==='admin'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.aform')))renderAdmin()}
+let raT=0;function refreshAll(){clearTimeout(raT);raT=setTimeout(refreshAllNow,60)}
+function refreshAllNow(){renderCards();renderReviews();renderTeam();const p=curPage();if(p==='course'&&curCourse)renderCourse(curCourse.s);if(p==='admin'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.aform')))renderAdmin()}
 (async()=>{
   if(!window.claude||!claude.use)return;
   try{
@@ -1264,7 +1265,7 @@ async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.
   er.textContent='';btn.disabled=true;const old=btn.textContent;btn.textContent='Please wait…';
   try{
    if(mode==='forgot'){const r=await LFAPI.j('/auth/forgot',{method:'POST',body:JSON.stringify({id})});const w=LF.waLink('Hi Learnify Skill, I forgot my password. My account: '+id);
-    done(`<b>Request received</b><p>If an account matches <strong>${esc(id)}</strong>, ${r.emailed?'a reset link has been emailed to it. The Learnify Skill team can also send it to your WhatsApp.':'the Learnify Skill team will send a reset link to its WhatsApp number shortly.'} The link works once and expires in 1 hour.</p>${w?`<a class="btn btn-main" href="${esc(w)}" target="_blank" rel="noopener">Get it faster on WhatsApp</a>`:''}`);btn.textContent=old;return}
+    done(r.auto?`<b>Check your ${r.via==='whatsapp'?'WhatsApp':'email'}</b><p>If an account matches <strong>${esc(id)}</strong>, we have just sent a reset link to its ${r.via==='whatsapp'?'WhatsApp number':'email inbox'}. Tap it to set a new password. The link works once and expires in 1 hour.</p><small class="muted">Nothing in 2 minutes? Check spam, or ask again with your ${r.via==='whatsapp'?'email':'phone number'}.</small>`:`<b>Request received</b><p>If an account matches <strong>${esc(id)}</strong>, the Learnify Skill team will send a reset link to its WhatsApp number shortly. The link works once and expires in 1 hour.</p>${w?`<a class="btn btn-main" href="${esc(w)}" target="_blank" rel="noopener">Get it faster on WhatsApp</a>`:''}`);btn.textContent=old;return}
    if(mode==='reset'){const r=await LFAPI.j('/auth/reset',{method:'POST',body:JSON.stringify({token:resetToken,password:pw})});history.replaceState(null,'','#login');setMode('login');$('le').value=r.email||'';$('lp').value='';
     const o=$('authOk');o.innerHTML='<b>Password updated</b><p>Log in with your new password.</p>';o.hidden=false;btn.textContent=T.login[2];return}
    const ph=$('lph').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
@@ -1280,6 +1281,7 @@ const pages=['home','about','courses','contact','login','dashboard','admin','pac
 let PAGE='home';function curPage(){return PAGE}
 window.LFtext=function(){const t=(S.settings&&S.settings.text)||{};document.querySelectorAll('[data-tx]').forEach(e=>{if(e.dataset.txo==null)e.dataset.txo=e.textContent.trim();const v=t[e.dataset.tx];e.textContent=v||e.dataset.txo})};
 function route(){
+  {const q=new URLSearchParams(location.search).get('reset');if(q&&/^[0-9a-f]{40,80}$/.test(q))history.replaceState(null,'',location.pathname+'#reset-'+q)}
   const h=(location.hash||'#home').slice(1);
   if(h.startsWith('dash-learn-')){location.replace('#watch-'+h.slice(11));return}
   let page=pages.includes(h)?h:null, target=null;
@@ -1370,9 +1372,9 @@ document.getElementById('lf').addEventListener('submit',e=>{
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
 
-<script src="js/app.js?v=202612022355"></script>
+<script src="js/app.js?v=202612030005"></script>
 <script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202612010330"></script>
-<script src="js/v4.js?v=202612011600"></script>
+<script src="js/v4.js?v=202612030005"></script>
 </body>
 </html>

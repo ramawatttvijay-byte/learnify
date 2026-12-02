@@ -32,7 +32,7 @@
     dCards.forEach(function (c, k) { var d = Math.abs(c.offsetLeft - dCards[0].offsetLeft - deck.scrollLeft); if (d < bd) { bd = d; best = k; } });
     return best;
   }
-  function cycle() { clearInterval(dTimer); if (RM) return; dTimer = setInterval(function () { if (!dHover && !document.hidden) spot(dIdx + 1); }, 2800); }
+  function cycle() { clearInterval(dTimer); if (RM) return; dTimer = setInterval(function () { if (!dHover && !document.hidden && deck.offsetParent) spot(dIdx + 1); }, 2800); }
   function buildDeck() {
     if (!deck) return;
     var l = list().slice(0, 4); if (!l.length) return;
@@ -75,7 +75,8 @@
     var el = document.getElementById('v6tw'); if (!el || RM) return;
     var A = el.querySelector('.twa'), B = el.querySelector('.twb'), W = 'success.', n = W.length;
     function set(k) { A.textContent = W.slice(0, k); B.textContent = W.slice(k); }
-    function erase() { if (n > 0) { set(--n); setTimeout(erase, 55); } else setTimeout(type, 450); }
+    function idle() { return !el.offsetParent || document.hidden; }
+    function erase() { if (idle()) return setTimeout(erase, 1000); if (n > 0) { set(--n); setTimeout(erase, 55); } else setTimeout(type, 450); }
     function type() { if (n < W.length) { set(++n); setTimeout(type, 120); } else setTimeout(erase, 2400); }
     setTimeout(erase, 3000);
   })();
@@ -147,6 +148,7 @@
   var io = !RM && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('v4in'); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
+  var APP = '.dash2, .adm, #admin, #dashboard, #watch, #course, #login, #packages';
   function splitWords(h) {
     if (h.dataset.sw) return; h.dataset.sw = 1;
     var i = 0, walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = [], n;
@@ -169,6 +171,7 @@
     var sel = '.cg .cc, .feats3 > div, .v5who, .v6f, .s4list li, .afaq details, .faq details, .ar-c';
     document.querySelectorAll(sel).forEach(function (el) {
       if (el.dataset.v4) return; el.dataset.v4 = 1;
+      if (el.closest(APP)) return; // no entrance animations inside the dashboard, admin or player
       if (!io) return;
       var sib = [].filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
       el.style.setProperty('--sd', (Math.min(sib.indexOf(el), 6) * 0.09) + 's');
@@ -179,7 +182,7 @@
   addEventListener('hashchange', function () { setTimeout(arm, 60); });
   if ('MutationObserver' in window) {
     var mt = 0;
-    new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(arm, 80); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { clearTimeout(mt); mt = setTimeout(arm, 250); }).observe(document.body, { childList: true, subtree: true });
   }
 
   /* ---------- 5. spotlight + tilt, magnetic buttons, progress ---------- */
@@ -187,7 +190,7 @@
     var TS = '.cg .cc, .atile, .feats3 > div, .v4face';
     document.addEventListener('pointermove', function (e) {
       var el = e.target.closest && e.target.closest(TS);
-      if (!el) return;
+      if (!el || el.closest(APP)) return;
       var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
       el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
       el.style.setProperty('--my', (py * 100).toFixed(1) + '%');

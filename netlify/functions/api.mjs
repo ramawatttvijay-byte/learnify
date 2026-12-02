@@ -202,22 +202,49 @@ async function sendMail(to, subject, html) {
   } catch (e) { console.error('Mail error', e); return false; }
 }
 
+/* WhatsApp Cloud API (Meta). Needs WA_TOKEN, WA_PHONE_ID and an approved template WA_RESET_TEMPLATE
+   with one body variable (the name) and a URL button "https://learnifyskill.com/?reset={{1}}". */
+async function sendWhatsAppReset(phone, name, token) {
+  const tok = process.env.WA_TOKEN, pid = process.env.WA_PHONE_ID, tpl = process.env.WA_RESET_TEMPLATE;
+  const to = phoneKey(phone);
+  if (!tok || !pid || !tpl || !to) return false;
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${pid}/messages`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: '91' + to, type: 'template', template: { name: tpl, language: { code: process.env.WA_RESET_LANG || 'en' },
+        components: [{ type: 'body', parameters: [{ type: 'text', text: String(name || 'there').slice(0, 40) }] }, { type: 'button', sub_type: 'url', index: '0', parameters: [{ type: 'text', text: token }] }] } }) });
+    if (!r.ok) console.error('WhatsApp error', r.status, await r.text());
+    return r.ok;
+  } catch (e) { console.error('WhatsApp error', e); return false; }
+}
+const mailOn = () => !!(process.env.BREVO_API_KEY && process.env.MAIL_FROM);
+const waOn = () => !!(process.env.WA_TOKEN && process.env.WA_PHONE_ID && process.env.WA_RESET_TEMPLATE);
+
 on('POST', '/auth/forgot', async ({ db, req, body }) => {
-  const u = await findByLogin(db, body.id);
-  let emailed = false;
+  const id = clean(body.id, 120);
+  const byPhone = !isEmail(id.toLowerCase());
+  const u = await findByLogin(db, id);
   if (u && !u.blocked) {
-    const open = await db.collection('resetRequests').findOne({ userId: u._id, status: 'open' });
-    if (open) await db.collection('resetRequests').updateOne({ _id: open._id }, { $set: { updatedAt: now() } });
-    else await db.collection('resetRequests').insertOne({ _id: newId('q_'), userId: u._id, status: 'open', createdAt: now(), updatedAt: now() });
-    if (process.env.BREVO_API_KEY && (!u.lastResetMail || Date.now() - new Date(u.lastResetMail) > 2 * 60e3)) {
+    let sent = false;
+    // One automatic message per account every 2 minutes, so the button can't be used to spam someone.
+    if ((mailOn() || waOn()) && (!u.lastResetMail || Date.now() - new Date(u.lastResetMail) > 2 * 60e3)) {
       const link = await makeResetLink(db, req, u);
-      emailed = await sendMail(u.email, 'Reset your Learnify Skill password',
-        `<p>Hi ${u.name.replace(/[<>&]/g, '')},</p><p>Tap the button to set a new password. The link works once and expires in ${RESET_MIN} minutes.</p><p><a href="${link}" style="display:inline-block;padding:12px 22px;background:#5b1ff3;color:#fff;border-radius:10px;text-decoration:none">Set new password</a></p><p>If you did not ask for this, ignore this email.</p><p>Team Learnify Skill</p>`);
+      const token = link.split('#reset-')[1];
+      const tryWa = () => u.phone ? sendWhatsAppReset(u.phone, u.name, token) : false;
+      const tryMail = () => sendMail(u.email, 'Reset your Learnify Skill password',
+        `<p>Hi ${String(u.name || '').replace(/[<>&]/g, '')},</p><p>Tap the button to set a new password. The link works once and expires in ${RESET_MIN} minutes.</p><p><a href="${link}" style="display:inline-block;padding:12px 22px;background:#5b1ff3;color:#fff;border-radius:10px;text-decoration:none">Set new password</a></p><p>If you did not ask for this, ignore this email.</p><p>Team Learnify Skill</p>`);
+      // Phone typed: WhatsApp first. Email typed: email first. Each falls back to the other.
+      sent = byPhone ? (await tryWa()) || (await tryMail()) : (await tryMail()) || (await tryWa());
       await db.collection('users').updateOne({ _id: u._id }, { $set: { lastResetMail: now() } });
+    }
+    if (!sent) {
+      // Nothing could be sent automatically: queue it for the admin panel as before.
+      const open = await db.collection('resetRequests').findOne({ userId: u._id, status: 'open' });
+      if (open) await db.collection('resetRequests').updateOne({ _id: open._id }, { $set: { updatedAt: now() } });
+      else await db.collection('resetRequests').insertOne({ _id: newId('q_'), userId: u._id, status: 'open', createdAt: now(), updatedAt: now() });
     }
   }
   // Same answer whether or not the account exists, so this cannot be used to find accounts.
-  return json({ ok: true, emailed: !!process.env.BREVO_API_KEY });
+  return json({ ok: true, auto: mailOn() || waOn(), via: byPhone ? (waOn() ? 'whatsapp' : mailOn() ? 'email' : '') : (mailOn() ? 'email' : waOn() ? 'whatsapp' : '') });
 });
 
 on('POST', '/auth/reset', async ({ db, body }) => {

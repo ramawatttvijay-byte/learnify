@@ -117,7 +117,9 @@ function show(hash){
   enter(m);
   if(window.__lfAfterShow)window.__lfAfterShow();
 }
-function rerender(){plansHome();if(L.curPage()==='dashboard')show(current);const p=L.curPage();if(p==='packages')renderPackages();if(p==='jobs')renderJobs()}
+// Data arrives in several pieces on first load; draw once per burst instead of once per piece.
+let rrT=0;function rerender(){clearTimeout(rrT);rrT=setTimeout(rerenderNow,80)}
+function rerenderNow(){plansHome();if(L.curPage()==='dashboard')show(current);const p=L.curPage();if(p==='packages')renderPackages();if(p==='jobs')renderJobs()}
 /* ---------- motion ---------- */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function enter(m){[...m.children].forEach((el,i)=>{el.style.setProperty('--d',Math.min(i,10)*55+'ms');el.classList.remove('rin');void el.offsetWidth;el.classList.add('rin')});countUps(m)}
