@@ -277,3 +277,10 @@ s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration
 .v6ph{aspect-ratio:4/5!important}
 .v6ph .mph img{object-position:50% 0!important}
 #ph-vijay img,#ph-akash img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;aspect-ratio:4/5}
+
+/* market value, cut */
+.prw{display:block;font:600 14px/1 var(--hd);color:var(--mute);text-decoration:line-through;text-decoration-color:#e11d48;text-decoration-thickness:2px;margin-bottom:4px;opacity:.85}
+.cc .pr2 b{font:800 24px/1.05 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.cc .pr2 small{font-size:12px}
+.pz .prw{font-size:20px;margin-bottom:6px}
+.mbar .prw{display:inline;font-size:13px;margin:0 4px 0 0}

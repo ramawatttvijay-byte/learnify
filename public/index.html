@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=44a847f44a">
+<link rel="stylesheet" href="css/site.css?v=d556b569c1">
 <script src="js/backend.js?v=202612022355"></script>
 </head>
 <body>
@@ -969,6 +969,7 @@ const visible=()=>allCourses().filter(c=>c.status!=='hidden');
 const getC=s=>allCourses().find(c=>c.s===s);
 const thumbOf=c=>c.thumb?blob(c.thumb):(c.img||'');
 const priceTxt=p=>'₹'+Number(p||0).toLocaleString('en-IN');
+const wasOf=c=>{const p=Number(c&&c.price)||0,w=Number(c&&c.was)||4999;return p&&w>p?w:0};
 function cardHtml(c){
   const live=c.status==='live',th=thumbOf(c),href='#course-'+c.s;
   return `<article class="cc${live?' islive':''}">
@@ -978,7 +979,7 @@ function cardHtml(c){
     <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
     <ul class="inc"><li><i class="rec"></i>Recorded lessons</li><li><i class="lv"></i>Daily live sessions on Zoom</li></ul>
     <span class="by">By ${esc(c.by)}</span>
-    <div class="cf"><div class="pr"><b class="pr-m">${(c.modules||[]).length?(c.modules.length+' lessons'):(live?'Live on Zoom':'Starting soon')}</b><small>Hinglish · Live + recorded</small></div>
+    <div class="cf"><div class="pr pr2">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small>${(c.modules||[]).length?(c.modules.length+' lessons · '):''}Live + recorded</small></div>
       <div class="acts"><a class="cart" href="${href}" aria-label="Enroll in ${esc(c.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
       <a class="vc" href="${href}">View Course <span aria-hidden="true">↗</span></a></div></div>
   </div></article>`}
@@ -1089,13 +1090,13 @@ function renderCourse(slug){
     <section class="cdbox"><h2>Your mentor</h2><div class="ment"><span class="rv-av">${esc((c.by||'L').charAt(0))}</span><span><b style="font-family:var(--hd);font-size:18px">${esc(c.by)}</b><br><small class="muted">Teaches live, on screen, in every class.</small></span></div></section>
   </div>
   <aside class="cds"><div class="th">${th?`<img src="${esc(th)}" alt="">`:''}</div><div class="in">
-    <div class="pz"><b>${priceTxt(c.price)}</b><small>one-time · full course</small></div>
+    <div class="pz">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small>one-time · full course${wasOf(c)?` · you save ${priceTxt(wasOf(c)-c.price)}`:''}</small></div>
     ${enroll}
     ${wa?`<a class="btn btn-alt" href="${esc(waLink('Hi Learnify Skill, I have a question about the '+c.t+' course.'))}" target="_blank" rel="noopener" style="width:100%">Ask on WhatsApp</a>`:''}
     <ul><li>Recorded lessons, watch any time</li><li>Daily live sessions on Zoom</li><li>Homework + doubt support</li><li>Taught in simple Hinglish</li></ul>
     ${live&&!pay&&!window.LFAPI?`<p class="note">We'll confirm your seat and share payment details on WhatsApp.</p>`:''}
   </div></aside></div>`;
-  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div><b>${priceTxt(c.price)}</b><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
+  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
   w.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>playLesson(mods[+b.dataset.play])));
 }
 function playLesson(m){const d=document.getElementById('vd');document.getElementById('vdT').textContent=m.t;const v=document.getElementById('vdV'),fr=document.getElementById('vdF');if(m.drive){v.hidden=true;fr.parentElement.hidden=false;fr.src='https://drive.google.com/file/d/'+encodeURIComponent(m.drive)+'/preview'}else{fr.parentElement.hidden=true;v.hidden=false;v.src=blob(m.video)}if(d.showModal)d.showModal();else d.setAttribute('open','');if(!m.drive&&v.play)v.play().catch(()=>{})}
