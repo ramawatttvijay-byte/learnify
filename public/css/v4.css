@@ -472,3 +472,41 @@ s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration
 .ck5-g{padding:10px 12px 4px;font:700 11px var(--bd);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .ck5-e{padding:28px 12px;text-align:center;color:var(--mute)}
 .cb5-f .co-msg:empty{display:none}
+/* ===== Premium pass: dark feature bands + depth ===== */
+html:not(.inapp) #compare,html:not(.inapp) #mentors{position:relative;overflow:hidden;background:#0c0920;color:#fff;--ink:#fff;--mute:rgba(235,230,255,.62);--line:rgba(255,255,255,.10);--card:rgba(255,255,255,.04)}
+html:not(.inapp) #compare::before,html:not(.inapp) #mentors::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 15% 0%,rgba(124,58,237,.35),transparent 70%),radial-gradient(700px 480px at 90% 100%,rgba(236,72,153,.18),transparent 70%)}
+html:not(.inapp) #compare::after,html:not(.inapp) #mentors::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
+html:not(.inapp) #compare .wrap4,html:not(.inapp) #mentors .wrap4{position:relative;z-index:1}
+html:not(.inapp) #compare h2,html:not(.inapp) #mentors h2{color:#fff}
+html:not(.inapp) #compare .mute4,html:not(.inapp) #mentors .mute4{background:linear-gradient(90deg,#b9a3ff,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not(.inapp) #mentors .aeyebrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#d8ccff}
+html:not(.inapp) #compare .cmp{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 100px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+html:not(.inapp) #compare .cmp::before{content:"";position:absolute;top:10px;bottom:10px;left:calc(28px + (100% - 56px)*.375 + 6px);width:calc((100% - 56px)*.3125);border-radius:20px;background:linear-gradient(180deg,rgba(124,58,237,.30),rgba(124,58,237,.08));border:1px solid rgba(167,139,250,.35);box-shadow:0 0 60px -10px rgba(124,58,237,.6);pointer-events:none}
+html:not(.inapp) #compare .cr{position:relative;color:rgba(255,255,255,.86)}
+html:not(.inapp) #compare .cr .y{color:#fff}
+html:not(.inapp) #compare .cr .y::before{color:#c4b5fd}
+html:not(.inapp) #compare .ch .cl{background:linear-gradient(90deg,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text}
+@media(max-width:600px){html:not(.inapp) #compare .cmp::before{left:calc(16px + (100% - 32px)*.375 + 4px);width:calc((100% - 32px)*.3125)}}
+html:not(.inapp) #mentors .v6f{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+html:not(.inapp) #mentors .v6f *{--ink:#fff}
+html:not(.inapp) #mentors .v6f h3,html:not(.inapp) #mentors .v6f b{color:#fff}
+html:not(.inapp) #mentors .v6f p{color:rgba(235,230,255,.7)}
+/* tighter scroll-steps on desktop */
+@media(min-width:821px){.s4list li{min-height:min(52vh,400px)}.s4vis{height:min(52vh,400px)}}
+/* light sections: subtle depth instead of flat lavender */
+html:not(.inapp):not([data-theme="dark"]) .asec.alt{background:linear-gradient(180deg,#ffffff 0%,#f6f2ff 100%)}
+html:not(.inapp) .asec{position:relative}
+/* premium card hover */
+html:not(.inapp) .v5whos>*,html:not(.inapp) .plan{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+@media(hover:hover){html:not(.inapp) .v5whos>*:hover,html:not(.inapp) .plan:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(76,29,149,.45)}}
+/* hot plan as dark premium card */
+html:not(.inapp) .plan.hot{background:radial-gradient(500px 300px at 100% 0%,rgba(168,85,247,.35),transparent 70%),linear-gradient(160deg,#1a1040,#0c0920);color:#fff;border-color:rgba(167,139,250,.35);--ink:#fff;--mute:rgba(235,230,255,.65)}
+html:not(.inapp) .plan.hot h3,html:not(.inapp) .plan.hot .pz2{color:#fff}
+html:not(.inapp) .plan.hot li{color:rgba(255,255,255,.85)}
+html:not(.inapp) .plan.hot small{color:rgba(235,230,255,.7)}
+/* call-back button smaller, less intrusive */
+@media(max-width:600px){#cbFab{width:46px;height:46px;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));opacity:.95}#cbFab::after{animation:none}}
+html:not(.inapp) #mentors .v6f li{background:rgba(167,139,250,.14)!important;border:1px solid rgba(167,139,250,.3)!important;color:#e9e3ff!important}
+html:not(.inapp) #mentors .v6f h3{color:#fff!important}
+html:not(.inapp) #compare .cmp::before{left:calc(28px + (100% - 56px - 32px)*.375 + 16px - 10px)!important;width:calc((100% - 56px - 32px)*.3125 + 20px)!important}
+@media(max-width:600px){html:not(.inapp) #compare .cmp::before{left:calc(16px + (100% - 32px - 20px)*.375 + 10px - 6px)!important;width:calc((100% - 32px - 20px)*.3125 + 12px)!important}}
