@@ -562,8 +562,8 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=d556b569c1">
-<script src="js/backend.js?v=202612022355"></script>
+<link rel="stylesheet" href="css/site.css?v=333335ed87">
+<script src="js/backend.js?v=202612030045"></script>
 </head>
 <body>
 
@@ -979,7 +979,7 @@ function cardHtml(c){
     <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
     <ul class="inc"><li><i class="rec"></i>Recorded lessons</li><li><i class="lv"></i>Daily live sessions on Zoom</li></ul>
     <span class="by">By ${esc(c.by)}</span>
-    <div class="cf"><div class="pr pr2">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small>${(c.modules||[]).length?(c.modules.length+' lessons · '):''}Live + recorded</small></div>
+    <div class="cf"><div class="pr pr2">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small class="pcode">with promo code</small></div>
       <div class="acts"><a class="cart" href="${href}" aria-label="Enroll in ${esc(c.t)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
       <a class="vc" href="${href}">View Course <span aria-hidden="true">↗</span></a></div></div>
   </div></article>`}
@@ -1077,7 +1077,7 @@ function renderCourse(slug){
   if(!c||c.status==='hidden'){w.innerHTML=`<div class="lock"><h1>Course not found</h1><p class="lead" style="margin:12px auto">This course may have moved.</p><a class="btn btn-main" href="#courses">See all courses</a></div>`;document.getElementById('mbar').hidden=true;return}
   const live=c.status==='live',pay=safeUrl(c.pay),wa=waLink(`Hi Learnify Skill, I want to join the ${c.t} course.`);
   const owned=window.LFAPI&&LFAPI.enrolled().includes(c.s);
-  const enroll=owned?`<a class="btn btn-main" href="#watch-${esc(c.s)}">Continue learning</a>`:live&&window.LFAPI?`<button type="button" class="btn btn-main" data-buy="course:${esc(c.s)}">Enroll now · ${priceTxt(c.price)}</button>`:live?(pay?`<a class="btn btn-main" href="${esc(pay)}" target="_blank" rel="noopener">Enroll now · ${priceTxt(c.price)}</a>`:`<a class="btn btn-main" href="${wa?esc(wa):'#contact'}"${wa?' target="_blank" rel="noopener"':''}>Enroll now · ${priceTxt(c.price)}</a>`)
+  const enroll=owned?`<a class="btn btn-main" href="#watch-${esc(c.s)}">Continue learning</a>`:live&&window.LFAPI?`<button type="button" class="btn btn-main" data-buy="course:${esc(c.s)}">Enroll now</button>`:live?(pay?`<a class="btn btn-main" href="${esc(pay)}" target="_blank" rel="noopener">Enroll now · ${priceTxt(c.price)}</a>`:`<a class="btn btn-main" href="${wa?esc(wa):'#contact'}"${wa?' target="_blank" rel="noopener"':''}>Enroll now · ${priceTxt(c.price)}</a>`)
                    :`<a class="btn btn-main" href="${wa?esc(wa):'#contact'}"${wa?' target="_blank" rel="noopener"':''}>Join the waitlist</a>`;
   const mods=c.modules||[],th=thumbOf(c);
   w.innerHTML=`<div class="crumb" role="navigation" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#courses">Courses</a><span>/</span><span>${esc(c.t)}</span></div>
@@ -1090,13 +1090,13 @@ function renderCourse(slug){
     <section class="cdbox"><h2>Your mentor</h2><div class="ment"><span class="rv-av">${esc((c.by||'L').charAt(0))}</span><span><b style="font-family:var(--hd);font-size:18px">${esc(c.by)}</b><br><small class="muted">Teaches live, on screen, in every class.</small></span></div></section>
   </div>
   <aside class="cds"><div class="th">${th?`<img src="${esc(th)}" alt="">`:''}</div><div class="in">
-    <div class="pz">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small>one-time · full course${wasOf(c)?` · you save ${priceTxt(wasOf(c)-c.price)}`:''}</small></div>
+    <div class="pz">${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s>`:''}<b>${priceTxt(c.price)}</b><small><span class="pcode">with promo code</span>${wasOf(c)?` · ${priceTxt(wasOf(c))} without a code`:''} · one-time, full course</small></div>
     ${enroll}
     ${wa?`<a class="btn btn-alt" href="${esc(waLink('Hi Learnify Skill, I have a question about the '+c.t+' course.'))}" target="_blank" rel="noopener" style="width:100%">Ask on WhatsApp</a>`:''}
     <ul><li>Recorded lessons, watch any time</li><li>Daily live sessions on Zoom</li><li>Homework + doubt support</li><li>Taught in simple Hinglish</li></ul>
     ${live&&!pay&&!window.LFAPI?`<p class="note">We'll confirm your seat and share payment details on WhatsApp.</p>`:''}
   </div></aside></div>`;
-  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
+  const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b> <small class="pcode">with promo code</small><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
   w.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>playLesson(mods[+b.dataset.play])));
 }
 function playLesson(m){const d=document.getElementById('vd');document.getElementById('vdT').textContent=m.t;const v=document.getElementById('vdV'),fr=document.getElementById('vdF');if(m.drive){v.hidden=true;fr.parentElement.hidden=false;fr.src='https://drive.google.com/file/d/'+encodeURIComponent(m.drive)+'/preview'}else{fr.parentElement.hidden=true;v.hidden=false;v.src=blob(m.video)}if(d.showModal)d.showModal();else d.setAttribute('open','');if(!m.drive&&v.play)v.play().catch(()=>{})}
@@ -1200,11 +1200,13 @@ function adminSettings(box){
     <div class="fld"><label for="sW">WhatsApp number for enquiries</label><input id="sW" inputmode="tel" value="${esc(st.wa||'')}" placeholder="10-digit number"><small>Used by "Enroll now" (when a course has no payment link), "Ask on WhatsApp" and the contact form.</small></div>
     <h2 style="margin-top:8px">Affiliate commission</h2>
     <div class="frow"><div class="fld"><label for="sC">Commission (% of what the buyer pays)</label><input id="sC" type="number" min="0" max="90" inputmode="numeric" value="${esc(st.commissionPct??65)}"><small>65% → ₹1,625 on ₹2,499, ₹4,550 on ₹6,999.</small></div><div class="fld"><label for="sH">Hold before it can be withdrawn (days)</label><input id="sH" type="number" min="0" max="60" inputmode="numeric" value="${esc(st.holdDays??7)}"></div><div class="fld"><label for="sP">Minimum withdrawal (₹)</label><input id="sP" type="number" min="0" inputmode="numeric" value="${esc(st.minPayout??500)}"></div></div>
+    <h2 style="margin-top:8px">Promo codes</h2>
+    <div class="fld"><label for="sPc">General promo codes (comma separated)</label><input id="sPc" value="${esc((st.promoCodes||[]).join(', '))}" placeholder="e.g. LEARNIFY, LAUNCH"><small>With a code the buyer pays the offer price (₹2,499); without one, the market value (₹4,999). Every affiliate's own code also works as a promo code and credits them the sale.</small></div>
     <div class="abar"><button class="btn btn-main" type="submit">Save settings</button><span class="amsg" id="sMsg"></span></div>
   </form></div>`;
   const save=async patch=>{if(!S.db){msg('sMsg','Saving is not available in this view.');return false}try{await S.db.doc('site/settings').set(Object.assign({},S.settings,patch));return true}catch(e){msg('sMsg','Could not save. Please try again.');return false}};
   box.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const id=await upload(file,'sMsg');if(id&&await save({[inp.dataset.ph]:id})){S.settings[inp.dataset.ph]=id;renderAdmin();msg('sMsg','Photo updated on the About page.',true)}});
-  document.getElementById('sForm').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('sW').value.replace(/\D/g,'');if(n&&n.length<10){msg('sMsg','Please enter a valid WhatsApp number.');return}const cp=+document.getElementById('sC').value,hd=+document.getElementById('sH').value,mp=+document.getElementById('sP').value;if(await save({wa:n,commissionPct:cp,holdDays:hd,minPayout:mp})){Object.assign(S.settings,{wa:n,commissionPct:cp,holdDays:hd,minPayout:mp});renderAdmin();msg('sMsg','Saved.',true)}};
+  document.getElementById('sForm').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('sW').value.replace(/\D/g,'');if(n&&n.length<10){msg('sMsg','Please enter a valid WhatsApp number.');return}const cp=+document.getElementById('sC').value,hd=+document.getElementById('sH').value,mp=+document.getElementById('sP').value;const pc=document.getElementById('sPc').value;if(await save({wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc})){Object.assign(S.settings,{wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc.toUpperCase().split(/[\s,]+/).filter(Boolean)});renderAdmin();msg('sMsg','Saved.',true)}};
 }
 document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click',()=>{aTab=b.dataset.t;renderAdmin()}));
 
@@ -1373,7 +1375,7 @@ document.getElementById('lf').addEventListener('submit',e=>{
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
 
-<script src="js/app.js?v=202612030005"></script>
+<script src="js/app.js?v=202612030045"></script>
 <script src="js/watch.js?v=202611282138"></script>
 <script src="js/apple.js?v=202612010330"></script>
 <script src="js/v4.js?v=202612030005"></script>

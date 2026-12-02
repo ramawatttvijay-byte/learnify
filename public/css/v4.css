@@ -284,3 +284,28 @@ s.was2{display:block;font:600 18px/1 var(--hd);color:var(--mute);text-decoration
 .cc .pr2 small{font-size:12px}
 .pz .prw{font-size:20px;margin-bottom:6px}
 .mbar .prw{display:inline;font-size:13px;margin:0 4px 0 0}
+
+/* promo label */
+.pcode{display:block;font-size:11.5px;font-weight:600;color:#059669;letter-spacing:.01em}
+.pz .pcode,.mbar .pcode{display:inline}
+/* checkout sheet */
+#lfCo{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(14,8,32,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+#lfCo.on{opacity:1}
+#lfCo .co-card{position:relative;width:min(420px,100%);background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:28px;padding:28px 24px 22px;box-shadow:0 40px 90px -30px rgba(46,16,101,.6);transform:translateY(16px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#lfCo.on .co-card{transform:none}
+.co-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.co-eye{margin:0;font:700 11px/1 var(--bd);letter-spacing:.14em;text-transform:uppercase;color:var(--pt,#7c3aed)}
+.co-t{margin:8px 40px 14px 0;font:700 21px/1.2 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.co-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;background:var(--bg2);margin-bottom:16px}
+.co-was{font:600 18px/1 var(--hd);color:var(--mute);text-decoration-color:#e11d48;text-decoration-thickness:2px}
+.co-now{font:800 34px/1 "Inter Tight","Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+.co-tag{font-size:12px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:999px;padding:5px 10px}
+.co-pf label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.co-row{display:flex;gap:8px}
+.co-row input{flex:1;min-width:0;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 15px var(--bd);letter-spacing:.06em;text-transform:uppercase}
+.co-ap{height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--plum,#1b0f3d);color:#fff;font-weight:700;cursor:pointer}
+[data-theme="dark"] .co-ap{background:#fff;color:#130b2e}
+.co-msg{display:block;min-height:18px;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.co-msg.ok{color:#059669}.co-msg.bad{color:#e11d48}
+.co-pay{width:100%;margin-top:14px;justify-content:center;min-height:52px;font-size:16px}
+.co-safe{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}

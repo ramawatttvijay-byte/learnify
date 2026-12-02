@@ -301,7 +301,7 @@ on('GET', '/public', async ({ db, user, url }) => {
   ]);
   const s = settingsDoc || {};
   const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {} };
-  if (full) Object.assign(settings, { commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
+  if (full) Object.assign(settings, { promoCodes: s.promoCodes || [], commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500 });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
   return json(data, 200, full ? {} : { 'cache-control': 'public, max-age=30, stale-while-revalidate=300' });
@@ -384,7 +384,8 @@ async function priceOf(db, kind, id) {
     if (!c) throw httpError(404, 'Course not found');
     if (c.status !== 'live') throw httpError(400, 'This course is not open for enrolment yet');
     if (!c.price) throw httpError(400, 'Price not set');
-    return { amount: Math.round(c.price), title: c.t, slugs: [id] };
+    const price = Math.round(c.price);
+    return { amount: price, was: Math.max(price, Math.round(Number(c.was) || (price < 4999 ? 4999 : price))), title: c.t, slugs: [id] };
   }
   if (kind === 'package') {
     const p = await db.collection('packages').findOne({ _id: id });
@@ -394,7 +395,7 @@ async function priceOf(db, kind, id) {
       : String(p.courses).split(',').map(s => s.trim()).filter(Boolean);
     const hidden = new Set((await db.collection('courses').find({ status: 'hidden' }).toArray()).map(c => c._id));
     slugs = slugs.filter(s => !hidden.has(s));
-    return { amount: Math.round(p.price), title: p.t + ' package', slugs };
+    return { amount: Math.round(p.price), was: Math.max(Math.round(p.price), Math.round(Number(p.was) || p.price)), title: p.t + ' package', slugs };
   }
   throw httpError(400, 'Unknown item');
 }
@@ -423,22 +424,43 @@ async function razorpay(path, payload) {
   return data;
 }
 
+/* Promo codes: every affiliate's own code works as a promo code, plus any general codes the admin
+   adds in Settings. With a valid code the buyer pays the offer price; without one, the market value. */
+async function checkPromo(db, raw) {
+  const code = clean(raw, 40).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return null;
+  const s = (await db.collection('site').findOne({ _id: 'settings' })) || {};
+  if ((s.promoCodes || []).includes(code)) return { code, aff: null };
+  const a = await db.collection('users').findOne({ code });
+  return a ? { code, aff: a._id } : null;
+}
+on('GET', '/promo', async ({ db, url, user }) => {
+  const q = url.searchParams;
+  const item = await priceOf(db, clean(q.get('kind'), 10), clean(q.get('id'), 60));
+  let p = await checkPromo(db, q.get('code'));
+  if (!p && !q.get('code') && user?.referredBy) { const a = await db.collection('users').findOne({ _id: user.referredBy }); if (a && a.code) p = { code: a.code, aff: a._id }; }
+  return json({ ok: !!p, code: p ? p.code : '', price: p ? item.amount : item.was, offer: item.amount, was: item.was, title: item.title });
+});
+
 on('POST', '/pay/order', async ({ db, user, body }) => {
   const kind = clean(body.kind, 10), id = clean(body.id, 60);
   const item = await priceOf(db, kind, id);
   const owned = await db.collection('enrollments').find({ userId: user._id, active: true }).toArray();
   const have = new Set(owned.map(e => e.slug));
   if (item.slugs.every(s => have.has(s))) throw httpError(409, 'You already have this course');
-  // A buyer who arrived through a referral link after signing up is still credited to that affiliate.
-  if (!user.referredBy && body.ref) {
-    const r = await db.collection('users').findOne({ code: clean(body.ref, 40).toUpperCase() });
-    if (r && r._id !== user._id) { user.referredBy = r._id; await db.collection('users').updateOne({ _id: user._id, referredBy: null }, { $set: { referredBy: r._id } }); }
+  let promo = await checkPromo(db, body.promo || body.ref);
+  // Someone who signed up through an affiliate's link keeps that affiliate's promo price.
+  if (!promo && user.referredBy) { const a = await db.collection('users').findOne({ _id: user.referredBy }); if (a && a.code) promo = { code: a.code, aff: a._id }; }
+  // An affiliate's code also credits that affiliate, if the buyer isn't credited to someone already.
+  if (promo && promo.aff && promo.aff !== user._id && !user.referredBy) {
+    user.referredBy = promo.aff; await db.collection('users').updateOne({ _id: user._id, referredBy: null }, { $set: { referredBy: promo.aff } });
   }
+  item.amount = promo ? item.amount : item.was;
   const orderId = newId('o_');
   const rp = await razorpay('/orders', { amount: item.amount * 100, currency: 'INR', receipt: orderId, notes: { orderId, userId: user._id, kind, id } });
   await db.collection('orders').insertOne({
     _id: orderId, rpOrderId: rp.id, userId: user._id, userName: user.name, userEmail: user.email, kind, itemId: id,
-    title: item.title, slugs: item.slugs, amount: item.amount, status: 'created', referredBy: user.referredBy || null, createdAt: now()
+    title: item.title, slugs: item.slugs, amount: item.amount, promo: promo ? promo.code : null, status: 'created', referredBy: user.referredBy || null, createdAt: now()
   });
   return json({ keyId: rk('RAZORPAY_KEY_ID'), rpOrderId: rp.id, amount: item.amount * 100, title: item.title, name: user.name, email: user.email, phone: user.phone || '' });
 }, { auth: true });
@@ -614,6 +636,7 @@ on('PUT', '/admin/settings', async ({ db, body }) => {
     for (const [k, v] of Object.entries(body.text).slice(0, 80)) if (/^[a-z0-9_.-]{1,40}$/.test(k) && typeof v === 'string' && v.trim()) text[k] = clean(v, 800);
     set.text = text;
   }
+  if (body.promoCodes != null) set.promoCodes = [...new Set(String(Array.isArray(body.promoCodes) ? body.promoCodes.join(',') : body.promoCodes).toUpperCase().split(/[\s,]+/).map(x => x.replace(/[^A-Z0-9]/g, '')).filter(x => x.length >= 3 && x.length <= 20))].slice(0, 50);
   if (body.commissionPct != null) set.commissionPct = Math.min(90, Math.max(0, Math.round(Number(body.commissionPct) || 0)));
   if (body.holdDays != null) set.holdDays = Math.min(60, Math.max(0, Math.round(Number(body.holdDays) || 0)));
   if (body.minPayout != null) set.minPayout = Math.max(0, Math.round(Number(body.minPayout) || 0));

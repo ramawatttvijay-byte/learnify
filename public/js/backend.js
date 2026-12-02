@@ -101,11 +101,50 @@
     t.textContent = msg; t.className = ok ? 'ok' : 'bad'; t.classList.add('on');
     clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ok ? 4200 : 12000);
   }
+  const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+  const savedRef = () => { try { return localStorage.getItem('lf_ref') || ''; } catch (e) { return ''; } };
+  // Checkout sheet: shows the market value, applies a promo code, then opens Razorpay.
+  function checkout(kind, id) {
+    return new Promise(resolve => {
+      let sh = document.getElementById('lfCo');
+      if (sh) sh.remove();
+      sh = document.createElement('div'); sh.id = 'lfCo'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Checkout');
+      sh.innerHTML = `<div class="co-card"><button type="button" class="co-x" aria-label="Close">×</button><p class="co-eye">Checkout</p><h3 class="co-t">…</h3>
+        <div class="co-price"><s class="co-was" hidden></s><b class="co-now">…</b><span class="co-tag" hidden>Promo applied</span></div>
+        <form class="co-pf" novalidate><label for="coCode">Promo code</label><div class="co-row"><input id="coCode" autocomplete="off" autocapitalize="characters" placeholder="Enter promo code"><button type="submit" class="co-ap">Apply</button></div><small class="co-msg"></small></form>
+        <button type="button" class="co-pay btn btn-main">Continue to pay</button><p class="co-safe">Secure payment by Razorpay · UPI, cards, net banking</p></div>`;
+      document.body.appendChild(sh); requestAnimationFrame(() => sh.classList.add('on'));
+      const $ = q => sh.querySelector(q), inp = $('#coCode');
+      let code = '';
+      const close = v => { sh.classList.remove('on'); setTimeout(() => sh.remove(), 250); resolve(v); };
+      $('.co-x').onclick = () => close(null); sh.addEventListener('click', e => { if (e.target === sh) close(null); });
+      const show = (d, tried) => {
+        $('.co-now').textContent = inr(d.price);
+        const w = $('.co-was'); w.hidden = !(d.ok && d.was > d.price); w.textContent = inr(d.was);
+        $('.co-tag').hidden = !d.ok;
+        $('.co-pay').textContent = 'Pay ' + inr(d.price);
+        const m = $('.co-msg');
+        if (d.ok) { m.textContent = `Code ${d.code} applied. You save ${inr(d.was - d.price)}.`; m.className = 'co-msg ok'; }
+        else { m.textContent = tried ? 'This code is not valid.' : (d.was > d.offer ? `Have a promo code? Pay just ${inr(d.offer)}.` : ''); m.className = 'co-msg' + (tried ? ' bad' : ''); }
+      };
+      const check = async (c, tried) => {
+        try { const d = await j(`/promo?kind=${encodeURIComponent(kind)}&id=${encodeURIComponent(id)}&code=${encodeURIComponent(c)}`); code = d.ok ? d.code : ''; if (d.ok && !inp.value) inp.value = d.code; if (d.title) $('.co-t').textContent = d.title; show(d, tried && !!c); }
+        catch (e) { $('.co-msg').textContent = e.message; $('.co-msg').className = 'co-msg bad'; }
+      };
+      $('.co-pf').onsubmit = e => { e.preventDefault(); check(inp.value.trim(), true); };
+      $('.co-pay').onclick = () => close({ promo: code });
+      const pre = savedRef(); inp.value = pre;
+      $('.co-t').textContent = kind === 'package' ? 'Package' : 'Course';
+      check(pre, false).then(() => {});
+    });
+  }
   async function buy(kind, id) {
     await ready;
     if (!me) { try { sessionStorage.setItem('lf_after', `buy:${kind}:${id}`); } catch (e) {} toast('Please log in or create an account to enrol.'); location.hash = '#login'; return; }
+    const pick = await checkout(kind, id);
+    if (!pick) return;
     try {
-      const [o] = await Promise.all([j('/pay/order', { method: 'POST', body: JSON.stringify({ kind, id, ref: (() => { try { return localStorage.getItem('lf_ref') || ''; } catch (e) { return ''; } })() }) }), loadRzp()]);
+      const [o] = await Promise.all([j('/pay/order', { method: 'POST', body: JSON.stringify({ kind, id, promo: pick.promo, ref: savedRef() }) }), loadRzp()]);
       const rz = new window.Razorpay({
         key: o.keyId, order_id: o.rpOrderId, amount: o.amount, currency: 'INR', name: 'Learnify Skill', description: o.title,
         prefill: { name: o.name, email: o.email, contact: o.phone }, theme: { color: '#5b1ff3' },
