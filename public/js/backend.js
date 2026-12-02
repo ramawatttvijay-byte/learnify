@@ -11,7 +11,14 @@
     return d;
   }
   // remember who referred this visitor (?ref=CODE)
-  try { const ref = new URLSearchParams(location.search).get('ref'); if (ref) localStorage.setItem('lf_ref', ref.toUpperCase()); } catch (e) {}
+  // Referral link: remembered for 30 days (last link clicked wins), and each visit counted once per session.
+  try {
+    const ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (ref) {
+      localStorage.setItem('lf_ref', ref); localStorage.setItem('lf_ref_at', String(Date.now()));
+      if (sessionStorage.getItem('lf_click') !== ref) { sessionStorage.setItem('lf_click', ref); fetch('/api/ref/click', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: ref }), keepalive: true }).catch(() => {}); }
+    } else if (Date.now() - (+localStorage.getItem('lf_ref_at') || 0) > 30 * 864e5) { localStorage.removeItem('lf_ref'); localStorage.removeItem('lf_ref_at'); }
+  } catch (e) {}
 
   let me = null, enrolled = [], pub = null, isReady = false;
   const listeners = new Set();

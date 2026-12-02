@@ -14,7 +14,7 @@ const DEFAULT_COURSES = {
   'ai-for-work': { t: 'AI & Automation', price: 2499, status: 'soon' },
   'web-development': { t: 'Web Development', price: 2499, status: 'soon' }
 };
-const PUBLIC_COLS = ['reviews', 'jobs', 'missions', 'packages'];
+const PUBLIC_COLS = ['reviews', 'jobs', 'missions', 'packages', 'creatives'];
 const DAY = 864e5;
 
 /* ---------------- router ---------------- */
@@ -501,6 +501,25 @@ on('POST', '/partner/order', async ({ db, user, body }) => {
   return json({ keyId: rk('RAZORPAY_KEY_ID'), rpOrderId: rp.id, amount: pay * 100, title: item.title + ' for ' + st.name, name: user.name, email: user.email, phone: user.phone || '' });
 }, { auth: true });
 
+/* Tell the affiliate the moment a sale lands: email (Brevo) and WhatsApp (template WA_SALE_TEMPLATE,
+   body variables: affiliate name, amount earned, buyer's first name). Each runs only if configured. */
+async function notifySale(db, order) {
+  const a = await db.collection('users').findOne({ _id: order.referredBy });
+  if (!a) return;
+  const s = (await db.collection('site').findOne({ _id: 'settings' })) || {};
+  const amt = '₹' + commissionFor(order.amount, s).toLocaleString('en-IN');
+  const buyer = String(order.userName || 'Someone').split(' ')[0];
+  const nm = String(a.name || '').replace(/[<>&]/g, '');
+  if (mailOn()) await sendMail(a.email, `You earned ${amt} on Learnify Skill`, `<p>Hi ${nm},</p><p><b>${buyer.replace(/[<>&]/g, '')}</b> just bought <b>${String(order.title).replace(/[<>&]/g, '')}</b> with your link.</p><p style="font-size:22px"><b>You earned ${amt}</b></p><p>It is in your wallet now and can be withdrawn after the hold period.</p><p>Keep sharing!<br>Team Learnify Skill</p>`);
+  const tok = process.env.WA_TOKEN, pid = process.env.WA_PHONE_ID, tpl = process.env.WA_SALE_TEMPLATE, to = phoneKey(a.phone);
+  if (tok && pid && tpl && to) {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${pid}/messages`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', to: '91' + to, type: 'template', template: { name: tpl, language: { code: process.env.WA_RESET_LANG || 'en' },
+        components: [{ type: 'body', parameters: [nm.split(' ')[0] || 'there', amt, buyer].map(t => ({ type: 'text', text: String(t).slice(0, 40) })) }] } }) });
+    if (!r.ok) console.error('WhatsApp sale', r.status, await r.text());
+  }
+}
+
 async function fulfil(db, rpOrderId, paymentId) {
   const order = await db.collection('orders').findOne({ rpOrderId });
   if (!order) return null;
@@ -527,6 +546,7 @@ async function fulfil(db, rpOrderId, paymentId) {
       }
     }, { upsert: true });
   }
+  if (!order.resale && order.referredBy && order.referredBy !== order.userId) await notifySale(db, order).catch(e => console.error('notify', e));
   return order;
 }
 
@@ -570,6 +590,14 @@ async function walletOf(db, userId) {
   return { cs, ps, approved, pending, balance: Math.max(0, approved - out) };
 }
 
+on('POST', '/ref/click', async ({ db, body }) => {
+  const code = clean(body.code, 40).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) return json({ ok: true });
+  const a = await db.collection('users').findOne({ code }, { projection: { _id: 1 } });
+  if (a) { const day = new Date().toISOString().slice(0, 10); await db.collection('refClicks').updateOne({ _id: `${a._id}:${day}` }, { $inc: { n: 1 }, $set: { affiliateId: a._id, day } }, { upsert: true }); }
+  return json({ ok: true });
+});
+
 on('GET', '/affiliate', async ({ db, user }) => {
   const { cs, ps, pending, balance } = await walletOf(db, user._id);
   const live = cs.filter(c => c.status !== 'cancelled');
@@ -586,7 +614,11 @@ on('GET', '/affiliate', async ({ db, user }) => {
   const ords = recent.length ? await db.collection('orders').find({ _id: { $in: recent.map(c => c.orderId) } }).toArray() : [];
   const buyerOf = Object.fromEntries(ords.map(o => [o._id, o.forUserId || o.userId]));
   const ppl = await peopleById(db, Object.values(buyerOf));
+  const clicks = await db.collection('refClicks').find({ affiliateId: user._id }).toArray();
+  const d30s = new Date(t - 30 * DAY).toISOString().slice(0, 10);
+  const clicksAll = clicks.reduce((a, c) => a + (c.n || 0), 0), clicks30 = clicks.filter(c => c.day >= d30s).reduce((a, c) => a + (c.n || 0), 0);
   return json({
+    clicks: clicksAll, clicks30, signups: refs.length,
     code: user.code, commissionPct: commissionPct(s), commission: commissionFor(2499, s), comboCommission: commissionFor(6999, s), minPayout: s.minPayout ?? 500,
     today: sum(sod), todayN: cnt(sod), d7: sum(new Date(t - 7 * DAY)), d7N: cnt(new Date(t - 7 * DAY)),
     d30: sum(new Date(t - 30 * DAY)), d30N: cnt(new Date(t - 30 * DAY)), all: live.reduce((a, c) => a + c.amount, 0), allN: live.length,
@@ -795,6 +827,7 @@ const FIELDS = {
   reviews: { name: 80, meta: 80, course: 120, result: 120, text: 1200, photo: 60 },
   jobs: { t: 120, co: 120, loc: 80, type: 40, pay: 80, cat: 60, apply: 400 },
   missions: { t: 120, target: 10, reward: 200, valid: 80, img: 60 },
+  creatives: { t: 120, kind: 20, caption: 2200, img: 60, video: 400, day: 20 },
   packages: { t: 80, tag: 80, price: 10, was: 10, pay: 400, feat: 2000, hot: 5, ord: 5, img: 60, courses: 400 }
 };
 function listDoc(col, body) {
