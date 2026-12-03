@@ -997,3 +997,24 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 @media(max-width:820px){.tm9{grid-template-columns:1fr!important}.tm9ph{min-height:0!important;aspect-ratio:1/1;max-height:340px}}
 #reviews .ahead{display:flex;flex-direction:column;align-items:center}
 .tm9lead{margin:10px auto 0;max-width:560px;text-align:center;color:var(--mute);font-size:16px;line-height:1.6}
+/* feedback: smaller again + draw attention to more stories */
+.tm9{max-width:900px!important;padding:clamp(18px,2.8vw,36px) clamp(16px,2.8vw,36px)!important;grid-template-columns:64px minmax(0,1fr)!important;gap:clamp(14px,2.2vw,28px)!important}
+.tm9ph{min-height:320px!important}
+.tm9s{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+.tm9h{font-size:clamp(22px,2.3vw,30px)!important;margin-bottom:14px!important}
+.tm9ey{font-size:12.5px!important}
+.tm9card{padding:clamp(16px,2vw,24px)!important}
+.tm9card blockquote{font-size:15px!important}
+.tm9who b{font-size:16px!important}.tm9who small{font-size:13px!important}
+.tm9q{font-size:60px!important;height:30px!important}
+.tm9t{width:46px!important;height:46px!important;margin-top:-8px}
+.tm9b{width:46px!important;height:54px!important;font-size:24px!important}
+.tm9b.prev{left:-22px}.tm9b.next{right:-22px}
+.tm9.seen .tm9t{animation:tm9pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.tm9.seen .tm9t:nth-child(2){animation-delay:.08s}.tm9.seen .tm9t:nth-child(3){animation-delay:.16s}.tm9.seen .tm9t:nth-child(4){animation-delay:.24s}.tm9.seen .tm9t:nth-child(5){animation-delay:.32s}.tm9.seen .tm9t:nth-child(n+6){animation-delay:.4s}
+@keyframes tm9pop{from{transform:scale(.3);opacity:0}}
+.tm9.seen .tm9b.next{animation:tm9nudge 1.2s ease-in-out .8s 3}
+@keyframes tm9nudge{50%{transform:translateX(6px)}}
+.tm9more{position:absolute;right:18px;top:14px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font:700 12px var(--bd)}
+@media(max-width:820px){.tm9ph{max-height:300px}.tm9more{display:none}}
+@media(prefers-reduced-motion:reduce){.tm9.seen .tm9t,.tm9.seen .tm9b.next{animation:none}}

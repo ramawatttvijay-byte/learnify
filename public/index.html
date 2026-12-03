@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=b57a787082">
+<link rel="stylesheet" href="css/site.css?v=d5e5c0e18a">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -759,7 +759,7 @@ footer nav a{text-decoration:none}
 
 
 <section class="asec" id="reviews" data-page="home" data-empty="1" hidden>
-  <div class="wrap4"><div class="ahead ar"><p class="aeyebrow">Learnify Skill student success stories</p><h2>Learnify Skill students, <span class="mute4">in their own words.</span></h2><p class="tm9lead">Our students learned a skill here and now work with real clients. Here is how they are doing today.</p></div><div id="revs"></div></div>
+  <div class="wrap4"><div class="ahead ar"><p class="aeyebrow">Learnify Skill student success stories</p><h2>Learnify Skill students, <span class="mute4">real results.</span></h2><p class="tm9lead">Our students learned a skill here and now work with real clients. Here is how they are doing today.</p></div><div id="revs"></div></div>
 </section>
 
 
@@ -1086,7 +1086,7 @@ function renderReviews(){
     const sk=r=>{const c=(r.course||'').toLowerCase();return c.includes('meta')?'meta':c.includes('video')?'video':c.includes('ai')?'ai':c.includes('web')?'web':'other'};
     const cur=Math.min(+(box.dataset.i||0),list.length-1);
     box.innerHTML=`<div class="tm9">
-      <div class="tm9side"><div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div><p class="tm9cnt"><b>${list.length}</b> success ${list.length===1?'story':'stories'}</p></div>
+      ${list.length>1?`<span class="tm9more">${list.length} stories · tap a photo</span>`:''}<div class="tm9side"><div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div><p class="tm9cnt"><b>${list.length}</b> success ${list.length===1?'story':'stories'}</p></div>
       <div class="tm9stage">${list.map((r,i)=>`<article class="tm9s${i===cur?' on':''}" data-i="${i}" aria-hidden="${i!==cur}">
         <div class="tm9ph">${r.photo?`<img src="${esc(blob(r.photo))}" alt="${esc(r.name)}" loading="lazy">`:`<span class="tm9ini">${esc((r.name||'?').charAt(0).toUpperCase())}</span>`}<span class="tm9sk ${sk(r)}">${esc(r.course||'')}</span></div>
         <div class="tm9tx"><p class="tm9ey">Success story</p><h3 class="tm9h">From learning to earning</h3>
@@ -1097,6 +1097,7 @@ function renderReviews(){
       const go=i=>{const n=box.querySelectorAll('.tm9s').length;if(!n)return;i=(i+n)%n;box.dataset.i=i;box.querySelectorAll('.tm9s').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-hidden',k!==i)});box.querySelectorAll('.tm9t').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)e.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})};
       box.addEventListener('click',e=>{const t=e.target.closest('[data-tm],[data-go]');if(!t)return;box.dataset.paused='1';go(t.dataset.go!=null?+t.dataset.go:+(box.dataset.i||0)+ +t.dataset.tm)});
       let sx=0;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){box.dataset.paused='1';go(+(box.dataset.i||0)+(dx<0?1:-1))}});
+      try{new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){const t=box.querySelector('.tm9');t&&t.classList.add('seen');o.disconnect()}})},{threshold:.35}).observe(box)}catch(_){}
       setInterval(()=>{if(box.dataset.paused||document.hidden||!box.offsetParent)return;go(+(box.dataset.i||0)+1)},5000);}
   }
   sec.hidden=sec.dataset.page!==curPage()||sec.dataset.empty==='1';
