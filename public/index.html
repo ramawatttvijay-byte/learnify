@@ -640,7 +640,7 @@ footer nav a{text-decoration:none}
 <section class="asec alt" id="home-courses">
   <div class="wrap4">
     <div class="ahead row ar"><h2>Four skills.<br><span class="mute4">One place to learn them.</span></h2>
-      <div class="ctabs" role="tablist" aria-label="Filter courses"><button type="button" data-f="all" aria-selected="true">All</button><button type="button" data-f="live" aria-selected="false">Live now</button><button type="button" data-f="soon" aria-selected="false">Coming soon</button></div></div>
+      </div>
   </div>
   <div class="arail-w">
     <div class="grid cg arail" data-f="all" id="homeGrid"></div>
@@ -949,7 +949,7 @@ const courses=[
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 /* ===== v2 data layer: defaults in code, overrides + new content from the db ===== */
 const SL=['meta-ads','content-creation','affiliate-marketing','ai-for-work','web-development'];
-courses.forEach((c,i)=>{c.s=SL[i];c.price=2499;c.ord=i;c.status=c.live?'live':(c.s==='affiliate-marketing'?'hidden':'soon');c.modules=[]});
+courses.forEach((c,i)=>{c.s=SL[i];c.price=2499;c.ord=i;c.status=c.s==='affiliate-marketing'?'hidden':'live';c.modules=[]});
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=u=>{u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:''};
 const blob=id=>id?'/api/img/'+encodeURIComponent(id):'';

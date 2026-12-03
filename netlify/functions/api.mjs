@@ -9,10 +9,10 @@ export const config = { path: '/api/*' };
 /* Default skills, used until the admin saves a course in the database. */
 const DEFAULT_COURSES = {
   'meta-ads': { t: 'Meta Ads Mastery Course', price: 2499, status: 'live' },
-  'content-creation': { t: 'Video Editing Mastery', price: 2499, status: 'soon' },
+  'content-creation': { t: 'Video Editing Mastery', price: 2499, status: 'live' },
   'affiliate-marketing': { t: 'Affiliate Marketing Blueprint', price: 2499, status: 'hidden' },
-  'ai-for-work': { t: 'AI & Automation', price: 2499, status: 'soon' },
-  'web-development': { t: 'Web Development', price: 2499, status: 'soon' }
+  'ai-for-work': { t: 'AI & Automation', price: 2499, status: 'live' },
+  'web-development': { t: 'Web Development', price: 2499, status: 'live' }
 };
 const PUBLIC_COLS = ['reviews', 'jobs', 'missions', 'packages', 'creatives'];
 const DAY = 864e5;

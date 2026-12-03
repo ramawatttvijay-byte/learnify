@@ -68,7 +68,7 @@ test('admin saves course; public hides locked drive ids', async () => {
 test('learn is locked until payment; Razorpay verify unlocks and pays referrer', async () => {
   assert.equal((await call('GET', '/learn/meta-ads')).status, 401);
   assert.equal((await call('GET', '/learn/meta-ads', undefined, bob)).status, 403);
-  assert.equal((await call('POST', '/pay/order', { kind: 'course', id: 'content-creation' }, bob)).status, 400, 'soon course not buyable');
+  assert.equal((await call('POST', '/pay/order', { kind: 'course', id: 'affiliate-marketing' }, bob)).status, 400, 'hidden course not buyable');
   const o = await call('POST', '/pay/order', { kind: 'course', id: 'meta-ads' }, bob);
   assert.equal(o.status, 200); assert.equal(o.data.amount, 249900);
   const bad = await call('POST', '/pay/verify', { razorpay_order_id: o.data.rpOrderId, razorpay_payment_id: 'pay_1', razorpay_signature: 'x' }, bob);
