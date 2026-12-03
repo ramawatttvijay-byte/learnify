@@ -826,3 +826,11 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .ws9ok{text-align:center;padding:18px 6px}.ws9ok h3{margin:4px 0 6px;font:800 22px var(--hd)}.ws9ok p{margin:0;color:var(--mute)}
 @media(max-width:900px){.ws9g{grid-template-columns:1fr}.ws9p{max-width:400px}.ws9row{grid-template-columns:1fr}}
 @media(max-width:600px){.ws9p{padding:22px 20px}.ws9brand{font-size:10.5px;max-width:62%}.ws9live{top:16px;right:14px;font-size:11px;padding:6px 10px}.ws9h{font-size:36px}.ws9meta{max-width:50%;gap:10px;margin-top:18px}.ws9meta b{font-size:14px}.ws9ic{width:32px;height:32px;border-radius:10px}.ws9img{height:60%;right:-10%}.ws9sp{left:16px;bottom:16px}.ws9sp b{font-size:15px}}
+/* workshop: the founder's own poster, date filled in automatically */
+.ws9q{position:relative;container-type:inline-size;width:100%;max-width:460px;justify-self:center;border-radius:26px;overflow:hidden;box-shadow:0 50px 100px -40px rgba(30,58,138,.55)}
+.ws9q img{display:block;width:100%;height:auto}
+.ws9qd,.ws9qt{position:absolute;color:#0b1a4e;font-family:"Inter Tight","Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:-.015em;white-space:nowrap}
+.ws9qd{left:17.4%;top:46.6%;font-size:4.3cqw;line-height:1.24}
+.ws9qt{left:17.8%;top:59.2%;font-size:7.2cqw;line-height:1}
+.ws9qd{font-size:5.1cqw!important;top:46.3%!important;line-height:1.18!important;font-weight:700}
+.ws9qt{font-size:8.6cqw!important;top:58.6%!important;font-weight:700}

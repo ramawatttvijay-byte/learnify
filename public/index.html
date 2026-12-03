@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=03f468bff2">
+<link rel="stylesheet" href="css/site.css?v=4c7c85d6cc">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -630,14 +630,10 @@ footer nav a{text-decoration:none}
 </section>
 <section class="ws9" id="workshop" aria-labelledby="ws9t">
   <div class="wrap4 ws9g">
-    <div class="ws9p" aria-hidden="false">
-      <div class="ws9pb"></div>
-      <p class="ws9brand">Learnify Skill · Free live workshop</p>
-      <h3 class="ws9h"><span>Skills</span><span>Monetize</span><em>Opportunities</em></h3>
-      <ul class="ws9meta"><li><span class="ws9ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><b data-wsshort>Today</b></li><li><span class="ws9ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>6:00 PM</b><small>on Zoom</small></li></ul>
-      <div class="ws9sp"><span class="ws9mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><small>Speaker</small><b>Vijay Ramawat</b></span></div>
-      <img class="ws9img" src="vijay-cut.webp" alt="Vijay Ramawat, speaker" width="700" height="774" loading="lazy">
-      <span class="ws9live"><i></i>Live every day</span>
+    <div class="ws9q">
+      <img src="workshop-poster.webp" alt="Learnify Skill free live workshop: Skills, Monetize, Opportunities. Speaker Mr. Vijay Ramawat" width="1086" height="1448" loading="lazy">
+      <span class="ws9qd" data-wsposter>Wednesday<br>2 December 2026</span>
+      <span class="ws9qt">6 PM</span>
     </div>
     <div class="ws9c">
       <p class="aeyebrow">Free live workshop · every day at 6 PM</p>
@@ -1412,7 +1408,7 @@ document.getElementById('lf').addEventListener('submit',e=>{
   var d=next(),now=new Date(new Date().getTime()+(new Date().getTimezoneOffset()+330)*60000);
   var same=d.toDateString()===now.toDateString();
   var txt=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.querySelectorAll('[data-wsdate]').forEach(function(e){e.textContent=(same?'Today · ':'Tomorrow · ')+txt});var sh=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});document.querySelectorAll('[data-wsshort]').forEach(function(e){e.innerHTML=sh.replace(', ',',<br>')});
+  document.querySelectorAll('[data-wsdate]').forEach(function(e){e.textContent=(same?'Today · ':'Tomorrow · ')+txt});var sh=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});document.querySelectorAll('[data-wsposter]').forEach(function(e){e.innerHTML=d.toLocaleDateString('en-IN',{weekday:'long'})+'<br>'+d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})});document.querySelectorAll('[data-wsshort]').forEach(function(e){e.innerHTML=sh.replace(', ',',<br>')});
   var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m');
   f.phone.addEventListener('input',function(){f.phone.value=f.phone.value.replace(/\D/g,'').slice(0,10)});
   f.addEventListener('submit',async function(e){e.preventDefault();var name=f.name.value.trim(),phone=f.phone.value.trim(),sk=f.interest.value;
