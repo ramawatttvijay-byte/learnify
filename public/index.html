@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=8fd8d6e410">
+<link rel="stylesheet" href="css/site.css?v=e0ab88a741">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -732,7 +732,7 @@ footer nav a{text-decoration:none}
 </section>
 
 <section class="asec" id="reviews" data-page="home" data-empty="1" hidden>
-  <div class="wrap4"><div class="ahead ar"><h2>What students say.</h2></div><div class="revs" id="revs"></div></div>
+  <div class="wrap4"><div class="ahead ar"><p class="aeyebrow">Student success stories</p><h2>Real students. <span class="mute4">Real clients.</span></h2></div><div id="revs"></div></div>
 </section>
 
 <section class="asec" id="mentors">
@@ -1099,8 +1099,21 @@ function renderReviews(){
     box.innerHTML=S.admin?`<div class="empty" style="grid-column:1/-1"><b>No reviews yet.</b><span>Add real reviews from your students in Admin → Reviews. Visitors won't see this section until you add one.</span><a class="btn btn-main" href="#admin">Open Admin</a></div>`:'';
   }else{
     delete sec.dataset.empty;
-    box.innerHTML=list.map(r=>`<figure class="rv-c" style="margin:0">${r.result?`<span class="rv-res">${esc(r.result)}</span>`:''}<q>${esc(r.text)}</q>
-      <figcaption class="rv-who"><span class="rv-av">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0).toUpperCase())}</span><span><b>${esc(r.name)}</b><small>${esc([r.meta,r.course].filter(Boolean).join(' · '))}</small></span></figcaption></figure>`).join('');
+    const sk=r=>{const c=(r.course||'').toLowerCase();return c.includes('meta')?'meta':c.includes('video')?'video':c.includes('ai')?'ai':c.includes('web')?'web':'other'};
+    const cur=Math.min(+(box.dataset.i||0),list.length-1);
+    box.innerHTML=`<div class="tm9">
+      <div class="tm9stage">${list.map((r,i)=>`<article class="tm9s${i===cur?' on':''}" data-i="${i}" aria-hidden="${i!==cur}">
+        <div class="tm9ph">${r.photo?`<img src="${esc(blob(r.photo))}" alt="${esc(r.name)}" loading="lazy">`:`<span class="tm9ini">${esc((r.name||'?').charAt(0).toUpperCase())}</span>`}<span class="tm9sk ${sk(r)}">${esc(r.course||'')}</span></div>
+        <div class="tm9tx"><span class="tm9q" aria-hidden="true">&ldquo;</span>${r.result?`<p class="tm9res">${esc(r.result)}</p>`:''}<blockquote>${esc(r.text)}</blockquote>
+          <p class="tm9who"><b>${esc(r.name)}</b><small>${esc(r.meta||'')}</small></p></div></article>`).join('')}</div>
+      <div class="tm9nav"><button type="button" class="tm9b" data-tm="-1" aria-label="Previous student">‹</button>
+        <div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div>
+        <button type="button" class="tm9b" data-tm="1" aria-label="Next student">›</button></div></div>`;
+    if(!box.dataset.wired){box.dataset.wired='1';
+      const go=i=>{const n=box.querySelectorAll('.tm9s').length;if(!n)return;i=(i+n)%n;box.dataset.i=i;box.querySelectorAll('.tm9s').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-hidden',k!==i)});box.querySelectorAll('.tm9t').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)e.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})};
+      box.addEventListener('click',e=>{const t=e.target.closest('[data-tm],[data-go]');if(!t)return;box.dataset.paused='1';go(t.dataset.go!=null?+t.dataset.go:+(box.dataset.i||0)+ +t.dataset.tm)});
+      let sx=0;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){box.dataset.paused='1';go(+(box.dataset.i||0)+(dx<0?1:-1))}});
+      setInterval(()=>{if(box.dataset.paused||document.hidden||!box.offsetParent)return;go(+(box.dataset.i||0)+1)},5000);}
   }
   sec.hidden=sec.dataset.page!==curPage()||sec.dataset.empty==='1';
 }
@@ -1334,7 +1347,7 @@ async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.
  setMode('login');}
 fillDash();
 const dbWait=[];
-window.LF={S,esc,blob,safeUrl,priceTxt,thumbOf,visible,allCourses,getC,getUser,waLink,logout,msg,upload,route:()=>route(),curPage:()=>PAGE,onDb(f){if(S.db)f(S.db);else dbWait.push(f)}};
+window.LF={S,esc,blob,safeUrl,priceTxt,thumbOf,visible,allCourses,getC,getUser,waLink,logout,msg,upload,route:()=>route(),renderReviews:()=>renderReviews(),curPage:()=>PAGE,onDb(f){if(S.db)f(S.db);else dbWait.push(f)}};
 const pages=['home','about','courses','contact','login','dashboard','admin','packages','jobs'];
 let PAGE='home';function curPage(){return PAGE}
 window.LFtext=function(){const t=(S.settings&&S.settings.text)||{};document.querySelectorAll('[data-tx]').forEach(e=>{if(e.dataset.txo==null)e.dataset.txo=e.textContent.trim();const v=t[e.dataset.tx];e.textContent=v||e.dataset.txo})};
