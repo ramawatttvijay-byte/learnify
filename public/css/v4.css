@@ -758,3 +758,16 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .ms9p1{left:-8%!important;height:84%!important}
 .ms9p2{right:-12%!important;height:78%!important;opacity:1!important}
 .ms9art img{-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
+/* ===== Hero v10: same type system as the mission section + real student photo ===== */
+.v3h .v3title,.v3h .v3title *{font-family:var(--hd)!important}
+.v3h .v3title{font-weight:800!important;font-size:clamp(38px,5vw,68px)!important;line-height:1.04!important;letter-spacing:-.035em!important;text-transform:none!important}
+.v3h .v3title .ln,.v3h .v3title .ln *{font-weight:800!important;font-style:normal!important;letter-spacing:-.035em!important}
+.v3h .v3title .v6g,.v3h .v3title .v6g *{background:linear-gradient(90deg,#6d28d9,#a855f7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+.v3h .v3title .v6car{background:#a855f7!important;-webkit-text-fill-color:initial}
+.v3h .v3sub{font-size:clamp(16px,1.35vw,18.5px)!important;line-height:1.7!important}
+.h9blob{left:10%!important;right:6%!important;top:12%!important;bottom:6%!important}
+.h9ring{inset:4% 0 0!important}
+.h9art .h9girl{position:absolute;left:4%;bottom:6%;width:96%;height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent);filter:drop-shadow(0 30px 40px rgba(20,8,60,.4))!important;animation:none}
+.h9art .h9glow{display:none}
+.h9c1{left:-2%!important;bottom:4%!important}
+.h9i1{top:2%!important;left:-6%!important}
