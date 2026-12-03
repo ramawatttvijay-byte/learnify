@@ -834,3 +834,5 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .ws9qt{left:17.8%;top:59.2%;font-size:7.2cqw;line-height:1}
 .ws9qd{font-size:5.1cqw!important;top:46.3%!important;line-height:1.18!important;font-weight:700}
 .ws9qt{font-size:8.6cqw!important;top:58.6%!important;font-weight:700}
+.ws9q{max-width:360px!important;border-radius:22px}
+@media(max-width:900px){.ws9q{max-width:300px!important}}
