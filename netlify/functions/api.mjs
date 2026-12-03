@@ -343,6 +343,8 @@ on('POST', '/progress', async ({ db, user, body }) => {
 const certId = (uid, slug) => 'LF-' + hmacHex(process.env.JWT_SECRET || 'lf', uid + ':' + slug).slice(0, 10).toUpperCase();
 on('GET', '/certificate/:slug', async ({ db, user, params }) => {
   const slug = params.slug;
+  const ac = await db.collection('certificates').findOne({ byAdmin: true, slug, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] });
+  if (ac) return json({ ready: true, id: ac._id, name: ac.name, avatar: user.avatar || '', course: ac.course, mentor: ac.mentor, issuedAt: ac.issuedAt, lessons: ac.lessons || 0, kind: ac.kind || 'completion' });
   if (!(await isEnrolled(db, user._id, slug)) && user.role !== 'admin') throw httpError(403, 'Not enrolled');
   const c = (await db.collection('courses').findOne({ _id: slug })) || DEFAULT_COURSES[slug];
   if (!c) throw httpError(404, 'Course not found');
@@ -360,8 +362,39 @@ on('GET', '/certificate/:slug', async ({ db, user, params }) => {
 on('GET', '/verify/:id', async ({ db, params }) => {
   const c = await db.collection('certificates').findOne({ _id: clean(params.id, 20).toUpperCase() });
   if (!c) return json({ valid: false }, 404);
-  return json({ valid: true, id: c._id, name: c.name, course: c.course, issuedAt: c.issuedAt });
+  return json({ valid: true, id: c._id, name: c.name, course: c.course, issuedAt: c.issuedAt, kind: c.kind || 'completion' });
 });
+
+on('GET', '/me/certificates', async ({ db, user }) => {
+  const cs = await db.collection('certificates').find({ byAdmin: true, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] }).sort({ issuedAt: -1 }).toArray();
+  return json({ certificates: cs.map(c => ({ id: c._id, name: c.name, avatar: user.avatar || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0 })) });
+}, { auth: true });
+
+/* admin-issued certificates (team, offline / live-class students) */
+const CERT_KINDS = ['completion', 'achievement', 'participation'];
+const pubCert = c => ({ id: c._id, name: c.name, email: c.email || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0, linked: !!c.userId });
+on('GET', '/admin/certificates', async ({ db }) => {
+  const cs = await db.collection('certificates').find({ byAdmin: true }).sort({ issuedAt: -1 }).limit(500).toArray();
+  return json({ certificates: cs.map(pubCert) });
+}, { admin: true });
+on('POST', '/admin/certificates', async ({ db, body, user }) => {
+  const name = clean(body.name, 80), email = clean(body.email, 120).toLowerCase(), slug = clean(body.slug, 60);
+  const kind = CERT_KINDS.includes(body.kind) ? body.kind : 'completion';
+  if (name.length < 2) throw httpError(400, 'Enter the full name for the certificate');
+  if (email && !isEmail(email)) throw httpError(400, 'Email looks wrong');
+  const c = (await db.collection('courses').findOne({ _id: slug })) || DEFAULT_COURSES[slug];
+  if (!c) throw httpError(400, 'Pick a course');
+  const u = email ? await db.collection('users').findOne({ email }) : null;
+  const id = 'LF-' + crypto.getRandomValues(new Uint8Array(5)).reduce((a, b) => a + b.toString(16).padStart(2, '0'), '').toUpperCase();
+  const doc = { _id: id, byAdmin: true, issuedBy: user._id, name, email, userId: u?._id || null, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', lessons: (c.modules || []).length, kind, issuedAt: now() };
+  await db.collection('certificates').insertOne(doc);
+  return json({ certificate: pubCert(doc) });
+}, { admin: true });
+on('DELETE', '/admin/certificates/:id', async ({ db, params }) => {
+  const r = await db.collection('certificates').deleteOne({ _id: clean(params.id, 20).toUpperCase(), byAdmin: true });
+  if (!r.deletedCount) throw httpError(404, 'Certificate not found');
+  return json({ ok: true });
+}, { admin: true });
 
 /* ---------------- live updates for the dashboard bell ---------------- */
 on('GET', '/pulse', async ({ db, user, url }) => {
