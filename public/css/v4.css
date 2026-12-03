@@ -877,3 +877,32 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .cb9more{margin-top:12px;align-self:center;font:600 14px var(--bd);color:#e9e3ff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.cb9{grid-template-columns:1fr;border-radius:26px}.cb9r{border-left:0;border-top:1px solid rgba(255,255,255,.12);align-items:stretch}.cb9s{grid-template-columns:1fr 1fr}.cb9f{grid-template-columns:1fr}.cb9s li{font-size:13px;padding:8px}.cb9i{width:32px;height:32px}}
 @media(min-width:1001px){#homeGrid .cc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}#homeGrid .cc .cimg img{object-position:0% 50%!important}}
+/* ===== Courses: back to full cards with complete explanation ===== */
+@media(min-width:1001px){
+ #home-courses #homeGrid.arail{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+ #homeGrid .cc{display:flex!important;flex-direction:column!important}
+ #homeGrid .cc .cimg{aspect-ratio:16/10!important;height:auto!important;min-height:0!important}
+ #homeGrid .cc .cimg img{height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
+ #homeGrid .cc .inc,#homeGrid .cc .by{display:flex!important}
+ #homeGrid .cc .inc{display:grid!important}
+}
+@media(min-width:701px) and (max-width:1000px){#home-courses #homeGrid.arail{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#homeGrid .cc .cb p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+@media(max-width:700px){
+ #home-courses #homeGrid.arail{grid-template-columns:1fr!important;gap:16px!important}
+ #homeGrid .cc .cb{padding:16px 16px 18px!important;gap:8px!important}
+ #homeGrid .cc .cb p,#homeGrid .cc .by,#homeGrid .cc .ptag,#homeGrid .cc .cart,#homeGrid .cc .poff,#homeGrid .cc .tg .cat{display:revert!important}
+ #homeGrid .cc .inc{display:grid!important}
+ #homeGrid .cc h3{font-size:19px!important;min-height:0!important}
+ #homeGrid .cc .tg{font-size:12px!important}
+ #homeGrid .cc .cf{flex-direction:row!important;align-items:flex-end!important}
+ #homeGrid .cc .pnow{font-size:24px!important}
+ #homeGrid .cc .acts{width:auto}
+ #homeGrid .cc .vc{width:auto;min-height:44px!important;padding:0 18px!important;font-size:14px!important}
+}
+.cc .lrn{margin:4px 0 2px;padding:12px 14px;border-radius:14px;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12)}
+.cc .lrn b{display:block;font:700 12px var(--bd);letter-spacing:.08em;text-transform:uppercase;color:#7c3aed;margin-bottom:6px}
+.cc .lrn ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.cc .lrn li{position:relative;padding-left:20px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.cc .lrn li::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;background:#7c3aed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/8px no-repeat}
+[data-theme="dark"] .cc .lrn{background:rgba(167,139,250,.08)}

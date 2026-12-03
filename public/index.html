@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=34d166e6a6">
+<link rel="stylesheet" href="css/site.css?v=e0ca2464b8">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -1012,6 +1012,8 @@ const getC=s=>allCourses().find(c=>c.s===s);
 const thumbOf=c=>c.thumb?blob(c.thumb):(c.img||'');
 const priceTxt=p=>'₹'+Number(p||0).toLocaleString('en-IN');
 const wasOf=c=>{const p=Number(c&&c.price)||0,w=Number(c&&c.was)||4999;return p&&w>p?w:0};
+const LEARN={'meta-ads':['Facebook &amp; Instagram campaign setup','Lead generation &amp; sales ads','Targeting, retargeting &amp; pixels','Scaling and managing client accounts'],'content-creation':['Hooks, scripts &amp; content research','Premium editing in CapCut &amp; Premiere','AI tools for reels and thumbnails','Growing a page &amp; getting clients'],'ai-for-work':['ChatGPT &amp; prompt writing for work','AI images, voice &amp; video','No-code automation workflows','Selling AI services to clients'],'web-development':['Business websites &amp; landing pages','No-code builders and WordPress','HTML &amp; CSS basics','Domain, hosting &amp; going live']};
+function learnList(c){const m=(c.modules||[]).map(x=>esc(x.t||x.title||'')).filter(Boolean).slice(0,4);const l=m.length?m:(LEARN[c.s]||[]);return l.length?`<div class="lrn"><b>What you'll learn</b><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}
 function cardHtml(c){
   const live=c.status==='live',th=thumbOf(c),href='#course-'+c.s;
   return `<article class="cc${live?' islive':''}">
@@ -1019,6 +1021,7 @@ function cardHtml(c){
   <div class="cb">
     <div class="tg"><span class="cat">${esc(c.cat)}</span><span class="st ${live?'on':''}">${live?'● Live now':'Coming soon'}</span></div>
     <h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>
+    ${learnList(c)}
     <ul class="inc"><li><i class="rec"></i>Recorded lessons</li><li><i class="lv"></i>Daily live sessions on Zoom</li></ul>
     <span class="by">By ${esc(c.by)}</span>
     <div class="cf"><div class="pr pr2">${wasOf(c)?`<div class="pmv"><s>${priceTxt(wasOf(c))}</s><span class="poff">${Math.round((1-c.price/wasOf(c))*100)}% OFF</span></div>`:''}<b class="pnow">${priceTxt(c.price)}</b>${wasOf(c)?`<span class="ptag"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Promo code price</span>`:''}</div>
