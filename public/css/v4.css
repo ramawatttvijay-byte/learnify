@@ -908,3 +908,16 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 [data-theme="dark"] .cc .lrn{background:rgba(167,139,250,.08)}
 .cc .lrn{display:none!important}
 #homeGrid .cc .by,.cg .cc .by{display:none!important}
+/* workshop countdown */
+.ws9left{display:flex;flex-direction:column;align-items:center;gap:16px;justify-self:center;width:100%;max-width:380px}
+.ws9left .ws9q{max-width:360px!important}
+.ws9cd{width:100%;max-width:360px;box-sizing:border-box;padding:16px 16px 18px;border-radius:22px;background:linear-gradient(140deg,#1b0e45,#4c1d95);color:#fff;text-align:center;box-shadow:0 30px 60px -30px rgba(46,16,101,.8)}
+.ws9cdl{margin:0 0 10px;font:700 12.5px var(--bd);letter-spacing:.12em;text-transform:uppercase;color:#e9d5ff}
+.ws9cdg{display:flex;justify-content:center;align-items:flex-start;gap:6px}
+.ws9cdg span{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:10px 6px 8px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.ws9cdg b{font:800 32px/1 var(--hd);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ws9cdg small{margin-top:5px;font:600 10.5px var(--bd);letter-spacing:.1em;text-transform:uppercase;color:rgba(235,230,255,.7)}
+.ws9cdg i{font:800 28px/1.4 var(--hd);font-style:normal;color:#facc15}
+.ws9cdg.live b{color:#f43f5e;font-size:22px;line-height:1.45}
+.ws9cdb{display:flex;align-items:center;justify-content:center;margin-top:14px;min-height:46px;border-radius:999px;background:linear-gradient(90deg,#facc15,#fbbf24);color:#1b0e45!important;font:800 15px var(--bd);text-decoration:none}
+@media(max-width:900px){.ws9left{max-width:320px}.ws9cdg span{min-width:62px}.ws9cdg b{font-size:28px}}

@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=6782df7da4">
+<link rel="stylesheet" href="css/site.css?v=8fd8d6e410">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -630,10 +630,16 @@ footer nav a{text-decoration:none}
 </section>
 <section class="ws9" id="workshop" aria-labelledby="ws9t">
   <div class="wrap4 ws9g">
-    <div class="ws9q">
+    <div class="ws9left"><div class="ws9q">
       <img src="workshop-poster.webp" alt="Learnify Skill free live workshop: Skills, Monetize, Opportunities. Speaker Mr. Vijay Ramawat" width="1086" height="1448" loading="lazy">
       <span class="ws9qd" data-wsposter>Wednesday<br>2 December 2026</span>
       <span class="ws9qt">6 PM</span>
+    </div>
+      <div class="ws9cd" id="ws9cd" aria-live="polite">
+        <p class="ws9cdl" id="ws9cdl">Workshop starts in</p>
+        <div class="ws9cdg" id="ws9cdg"><span><b data-cd="h">00</b><small>Hours</small></span><i>:</i><span><b data-cd="m">00</b><small>Minutes</small></span><i>:</i><span><b data-cd="s">00</b><small>Seconds</small></span></div>
+        <a class="ws9cdb" href="#ws9f">Book my free slot</a>
+      </div>
     </div>
     <div class="ws9c">
       <p class="aeyebrow">Free live workshop · every day at 6 PM</p>
@@ -1435,7 +1441,17 @@ document.getElementById('lf').addEventListener('submit',e=>{
   var same=d.toDateString()===now.toDateString();
   var txt=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   document.querySelectorAll('[data-wsdate]').forEach(function(e){e.textContent=(same?'Today · ':'Tomorrow · ')+txt});var sh=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});document.querySelectorAll('[data-wsposter]').forEach(function(e){e.innerHTML=d.toLocaleDateString('en-IN',{weekday:'long'})+'<br>'+d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})});document.querySelectorAll('[data-wsshort]').forEach(function(e){e.innerHTML=sh.replace(', ',',<br>')});
-  var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m');
+  
+  (function(){var g=document.getElementById('ws9cdg');if(!g)return;var L=document.getElementById('ws9cdl'),B=document.querySelector('.ws9cdb');
+    function ist(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+330)*60000)}
+    function p(x){return String(x).padStart(2,'0')}
+    function tick(){var n=ist(),t=new Date(n);t.setHours(18,0,0,0);var end=new Date(n);end.setHours(19,0,0,0);
+      if(n>=t&&n<end){L.textContent='Workshop is LIVE now';g.classList.add('live');g.querySelector('[data-cd=h]').textContent='LIVE';g.querySelector('[data-cd=m]').textContent='NOW';g.querySelector('[data-cd=s]').textContent='●';B.textContent='Book and join now';return}
+      g.classList.remove('live');if(n>=end)t.setDate(t.getDate()+1);var d=Math.max(0,Math.floor((t-n)/1000));
+      L.textContent=(t.getDate()===n.getDate()?'Today\'s':'Tomorrow\'s')+' workshop starts in';
+      g.querySelector('[data-cd=h]').textContent=p(Math.floor(d/3600));g.querySelector('[data-cd=m]').textContent=p(Math.floor(d%3600/60));g.querySelector('[data-cd=s]').textContent=p(d%60)}
+    tick();setInterval(tick,1000)})();
+var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m');
   f.phone.addEventListener('input',function(){f.phone.value=f.phone.value.replace(/\D/g,'').slice(0,10)});
   f.addEventListener('submit',async function(e){e.preventDefault();var name=f.name.value.trim(),phone=f.phone.value.trim(),sk=f.interest.value;
     function bad(t,el){m.textContent=t;m.className='ws9m bad';el&&el.focus()}
