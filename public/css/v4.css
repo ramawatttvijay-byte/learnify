@@ -587,10 +587,6 @@ html:not(.inapp) #compare .cmp::before{left:calc(28px + (100% - 56px - 32px)*.37
 .mt5-im{aspect-ratio:16/10}
 .mt5-im.tall{aspect-ratio:9/16}
 /* ===== Hero v9: student illustration (Career Fix style, Learnify theme) ===== */
-.v3h .v3title{text-transform:uppercase;letter-spacing:-.035em}
-.v3h .v3title .ln:nth-child(3){text-transform:none}
-.v3h .v3title .v6g,.v3h .v3title .v6g *{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic;font-weight:400!important;letter-spacing:-.01em}
-.v3h .v3title .ln:nth-child(3){font-size:1.18em;line-height:1}
 .h9art{position:relative;width:100%;max-width:640px;justify-self:end;aspect-ratio:1/1}
 .h9glow{position:absolute;inset:8% 6% 6% 10%;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(168,85,247,.45),rgba(124,58,237,.18) 45%,transparent 70%);filter:blur(10px)}
 .h9art::before{content:"";position:absolute;left:14%;right:8%;bottom:6%;height:14%;border-radius:50%;background:radial-gradient(ellipse,rgba(76,29,149,.28),transparent 70%);filter:blur(6px)}
@@ -707,3 +703,25 @@ html:not(.inapp) #compare .cmp::before{left:calc(28px + (100% - 56px - 32px)*.37
 .v3h .v3title.h9h .ln{text-transform:none!important}
 .v3h .v3title.h9h .sf,.v3h .v3title.h9h #v6tw,.v3h .v3title.h9h #v6tw *{font-family:"Plus Jakarta Sans",Poppins,sans-serif!important;font-weight:800!important;font-style:normal!important;letter-spacing:-.045em!important;font-size:1em!important;text-transform:none!important}
 .v3h .v3title.h9h .dt{margin-left:0!important}
+/* ===== Founders v2: light editorial cards ===== */
+html:not(.inapp) #mentors{background:linear-gradient(180deg,#faf8ff,#f3eeff)!important;color:var(--ink)!important;--ink:#140b2e;--mute:#5f5a78;--line:rgba(76,29,149,.10)}
+html:not(.inapp) #mentors::before,html:not(.inapp) #mentors::after{display:none!important}
+html:not(.inapp) #mentors h2{color:#140b2e!important}
+html:not(.inapp) #mentors .mute4{background:linear-gradient(90deg,#6d28d9,#a855f7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(124,58,237,.18)!important;color:#5b21b6!important}
+#mentors .fx7c{background:#fff!important;border:1px solid rgba(124,58,237,.10)!important;box-shadow:0 40px 80px -48px rgba(76,29,149,.45)!important;backdrop-filter:none!important;border-radius:36px!important}
+#mentors .fx7ph::after{background:linear-gradient(180deg,transparent 65%,rgba(20,11,46,.35))!important}
+#mentors .fx7q{color:rgba(139,92,246,.16)!important;font:900 190px/1 Georgia,serif!important;top:0!important;right:40px!important}
+#mentors .fx7b h3{color:#140b2e!important;font-size:clamp(32px,3.6vw,50px)!important}
+#mentors .fx7ey{color:#7c3aed!important}
+#mentors .fx7ln{width:90px!important;height:6px!important;background:linear-gradient(90deg,#6d28d9,#9333ea)!important}
+#mentors .fx7b>p:not(.fx7ey){color:#5f5a78!important;font-size:clamp(15.5px,1.3vw,18px)!important;line-height:1.85!important}
+#mentors .fx7s li{background:#f6f2ff!important;border-color:rgba(124,58,237,.14)!important}
+#mentors .fx7s b{color:#140b2e!important}#mentors .fx7s span{color:#6b6585!important}
+#mentors .fx7n{top:auto!important;bottom:18px!important;right:28px!important;left:auto;-webkit-text-stroke:0!important;color:rgba(139,92,246,.10)!important;text-shadow:none!important;font-size:clamp(80px,9vw,130px)!important}
+#mentors .fx7c .fx7ph .fx7n{display:none}
+#mentors .fx7b{position:relative}
+#mentors .fx7b::after{position:absolute;right:28px;bottom:10px;font:900 clamp(80px,9vw,130px)/1 var(--hd);color:rgba(139,92,246,.09);letter-spacing:-.05em;pointer-events:none}
+#mentors .fx7c:first-child .fx7b::after{content:"01"}#mentors .fx7c:nth-child(2) .fx7b::after{content:"02"}
+#mentors .fx7tag{padding:12px 22px!important;font-size:14px!important;left:26px!important;bottom:26px!important}
+[data-theme="dark"] html:not(.inapp) #mentors{background:#0e0a20!important;--ink:#fff;--mute:rgba(235,230,255,.7)}
