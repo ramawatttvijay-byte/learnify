@@ -73,7 +73,7 @@
   /* ---------- 1b. hero: "success." types and erases on a loop ---------- */
   (function () {
     var el = document.getElementById('v6tw'); if (!el || RM) return;
-    var A = el.querySelector('.twa'), B = el.querySelector('.twb'), W = 'success.', n = W.length;
+    var A = el.querySelector('.twa'), B = el.querySelector('.twb'), W = 'Success.', n = W.length;
     function set(k) { A.textContent = W.slice(0, k); B.textContent = W.slice(k); }
     function idle() { return !el.offsetParent || document.hidden; }
     function erase() { if (idle()) return setTimeout(erase, 1000); if (n > 0) { set(--n); setTimeout(erase, 55); } else setTimeout(type, 450); }
