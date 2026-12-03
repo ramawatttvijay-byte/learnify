@@ -1037,3 +1037,29 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
  .tm9b{top:130px!important;bottom:auto!important;width:40px!important;height:46px!important;font-size:22px!important}
  .tm9b.prev{left:-6px!important}.tm9b.next{right:-6px!important}
 }
+/* ===== Dashboard: Learnify purple theme ===== */
+.dash2 .wel{position:relative;overflow:hidden;background:radial-gradient(520px 320px at 100% 0%,rgba(236,72,153,.35),transparent 65%),radial-gradient(520px 380px at 0% 100%,rgba(59,130,246,.25),transparent 65%),linear-gradient(130deg,#1b0e45,#4c1d95 60%,#2a1266)!important;border:0!important;color:#fff;box-shadow:0 40px 80px -45px rgba(46,16,101,.85)!important}
+.dash2 .wel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(120deg,#000,transparent 70%);mask-image:linear-gradient(120deg,#000,transparent 70%);pointer-events:none}
+.dash2 .wel>*{position:relative}
+.dash2 .wel h1{color:#fff!important}
+.dash2 .wel small,.dash2 .wel .eml{color:rgba(235,230,255,.75)!important}
+.dash2 .wel .pk{background:#facc15!important;color:#1b0e45!important}
+.dash2 .wel .btn-alt{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,255,255,.22)!important}
+.dash2 .wel .btn-main{background:linear-gradient(90deg,#facc15,#fbbf24)!important;color:#1b0e45!important;box-shadow:0 12px 26px -12px rgba(250,204,21,.7)!important}
+.dash2 .wel .bell{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+.dash2 .wel .sbtn{color:#fff}
+.dash2 .ktl{position:relative;overflow:hidden;color:#fff;border:0!important;box-shadow:0 26px 50px -30px rgba(76,29,149,.8)!important}
+.dash2 .ktl::after{content:"";position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dash2 .ktl.t0{background:linear-gradient(140deg,#8b5cf6,#6d28d9)!important}
+.dash2 .ktl.t1{background:linear-gradient(140deg,#7c3aed,#5b21b6)!important}
+.dash2 .ktl.t2{background:linear-gradient(140deg,#6d28d9,#4c1d95)!important}
+.dash2 .ktl.t3{background:linear-gradient(140deg,#2e1065,#140b2e)!important;outline:1px solid rgba(250,204,21,.35)}
+.dash2 .ktl.t3 b{color:#facc15!important}
+.dash2 .ktl .kti{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.dash2 .ktl small,.dash2 .ktl em{color:rgba(235,230,255,.8)!important}
+.dash2 .ktl b{color:#fff!important}
+.dash2 .afh{background:radial-gradient(520px 360px at 100% 0%,rgba(236,72,153,.32),transparent 65%),radial-gradient(520px 400px at 0% 100%,rgba(59,130,246,.25),transparent 65%),linear-gradient(130deg,#1b0e45,#4c1d95 60%,#2a1266)!important}
+.dash2 .afh .afpct{color:#facc15!important}
+.dash2 .afh .afc{background:#facc15!important;color:#1b0e45!important}
+@media(max-width:760px){.dash2 .afh .afst{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}}
+.dash2 .afh .afs{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(6px)}
