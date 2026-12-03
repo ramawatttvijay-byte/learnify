@@ -344,7 +344,7 @@ const certId = (uid, slug) => 'LF-' + hmacHex(process.env.JWT_SECRET || 'lf', ui
 on('GET', '/certificate/:slug', async ({ db, user, params }) => {
   const slug = params.slug;
   const ac = await db.collection('certificates').findOne({ byAdmin: true, slug, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] });
-  if (ac) return json({ ready: true, id: ac._id, name: ac.name, avatar: user.avatar || '', course: ac.course, mentor: ac.mentor, issuedAt: ac.issuedAt, lessons: ac.lessons || 0, kind: ac.kind || 'completion' });
+  if (ac) return json({ ready: true, id: ac._id, name: ac.name, avatar: user.avatar || '', photo: ac.photo || user.avatar || '', course: ac.course, mentor: ac.mentor, issuedAt: ac.issuedAt, lessons: ac.lessons || 0, kind: ac.kind || 'completion' });
   if (!(await isEnrolled(db, user._id, slug)) && user.role !== 'admin') throw httpError(403, 'Not enrolled');
   const c = (await db.collection('courses').findOne({ _id: slug })) || DEFAULT_COURSES[slug];
   if (!c) throw httpError(404, 'Course not found');
@@ -367,12 +367,12 @@ on('GET', '/verify/:id', async ({ db, params }) => {
 
 on('GET', '/me/certificates', async ({ db, user }) => {
   const cs = await db.collection('certificates').find({ byAdmin: true, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] }).sort({ issuedAt: -1 }).toArray();
-  return json({ certificates: cs.map(c => ({ id: c._id, name: c.name, avatar: user.avatar || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0 })) });
+  return json({ certificates: cs.map(c => ({ id: c._id, name: c.name, avatar: user.avatar || '', photo: c.photo || user.avatar || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0 })) });
 }, { auth: true });
 
 /* admin-issued certificates (team, offline / live-class students) */
 const CERT_KINDS = ['completion', 'achievement', 'participation'];
-const pubCert = c => ({ id: c._id, name: c.name, email: c.email || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0, linked: !!c.userId });
+const pubCert = c => ({ id: c._id, name: c.name, email: c.email || '', photo: c.photo || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0, linked: !!c.userId });
 on('GET', '/admin/certificates', async ({ db }) => {
   const cs = await db.collection('certificates').find({ byAdmin: true }).sort({ issuedAt: -1 }).limit(500).toArray();
   return json({ certificates: cs.map(pubCert) });
@@ -385,10 +385,17 @@ on('POST', '/admin/certificates', async ({ db, body, user }) => {
   const c = (await db.collection('courses').findOne({ _id: slug })) || DEFAULT_COURSES[slug];
   if (!c) throw httpError(400, 'Pick a course');
   const u = email ? await db.collection('users').findOne({ email }) : null;
+  const photo = /^i_[A-Za-z0-9_-]{4,40}$/.test(String(body.photo || '')) ? body.photo : (u?.avatar || '');
   const id = 'LF-' + crypto.getRandomValues(new Uint8Array(5)).reduce((a, b) => a + b.toString(16).padStart(2, '0'), '').toUpperCase();
-  const doc = { _id: id, byAdmin: true, issuedBy: user._id, name, email, userId: u?._id || null, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', lessons: (c.modules || []).length, kind, issuedAt: now() };
+  const doc = { _id: id, byAdmin: true, issuedBy: user._id, name, email, userId: u?._id || null, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', lessons: (c.modules || []).length, kind, photo, issuedAt: now() };
   await db.collection('certificates').insertOne(doc);
   return json({ certificate: pubCert(doc) });
+}, { admin: true });
+on('POST', '/admin/certificates/:id/photo', async ({ db, params, body }) => {
+  const photo = /^i_[A-Za-z0-9_-]{4,40}$/.test(String(body.photo || '')) ? body.photo : '';
+  const r = await db.collection('certificates').updateOne({ _id: clean(params.id, 20).toUpperCase(), byAdmin: true }, { $set: { photo } });
+  if (!r.matchedCount) throw httpError(404, 'Certificate not found');
+  return json({ ok: true, photo });
 }, { admin: true });
 on('DELETE', '/admin/certificates/:id', async ({ db, params }) => {
   const r = await db.collection('certificates').deleteOne({ _id: clean(params.id, 20).toUpperCase(), byAdmin: true });
