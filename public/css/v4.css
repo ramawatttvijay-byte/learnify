@@ -1262,3 +1262,4 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .cx10 .c10-main{right:4.8cqw;top:3.2cqw}
 .cx10 .c10-sgi{height:3.4cqw;width:auto;max-width:17cqw;object-fit:contain;transform:rotate(-3deg)}
 .cx10 .c10-reg{display:block;font:600 .85cqw Inter,sans-serif;color:#5b4a8a;letter-spacing:.06em;margin-bottom:.25cqw}
+.cx10 .c10-name{font-family:Cinzel,"Cormorant Garamond",Georgia,serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.07em;line-height:1.25;margin:.8cqw 0 .9cqw;padding:0;color:#2e1065;background:linear-gradient(180deg,#3b0f8c,#2e1065);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}

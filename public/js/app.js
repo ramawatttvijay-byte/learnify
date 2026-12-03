@@ -564,7 +564,7 @@ if(LIVE){
     <main class="c10-main"><div class="c10-top"><div class="c10-id"><small>Certificate No.</small><b>${esc(r.id)}</b><small>Issued ${dt}</small></div><div class="c10-qr"><img src="${qr}" alt="Scan to verify"><small>Scan to verify</small></div></div>
      <div class="c10-t1">Certificate</div><div class="c10-t2"><i></i>${k[1]}<i></i></div>
      <div class="c10-pres">This is proudly presented to</div>
-     <div class="c10-name">${esc(r.name)}</div><div class="c10-rule"><i></i></div>
+     <div class="c10-name" style="font-size:${Math.min(4.4,64/Math.max(String(r.name).length,1)).toFixed(2)}cqw">${esc(r.name)}</div><div class="c10-rule"><i></i></div>
      <p class="c10-for">${k[2](esc(r.course))}</p>
      <div class="c10-st"><div><small>Training mode</small><b>Live + Recorded</b></div>${r.duration?`<div><small>Duration</small><b>${esc(r.duration)}</b></div>`:`<div><small>Issued by</small><b>Learnify Skill</b></div>`}<div><small>Credential</small><b>Verified ✓</b></div></div>
      <div class="c10-bot"><div class="c10-sig">${CS.sig1?`<img class="c10-sgi" src="/api/img/${esc(CS.sig1)}" alt="">`:'<i>Vijay Ramawat</i>'}<span></span><b>Vijay Ramawat</b><small>Founder &amp; Lead Mentor</small></div><div class="c10-sig">${CS.sig2?`<img class="c10-sgi" src="/api/img/${esc(CS.sig2)}" alt="">`:'<i>Akash Patel</i>'}<span></span><b>Akash Patel</b><small>Co-founder</small></div></div>
