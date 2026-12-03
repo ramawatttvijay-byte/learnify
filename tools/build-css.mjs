@@ -23,6 +23,13 @@ if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1])))
   fs.writeFileSync(path.join(root, 'public/css/site.css'), out);
   const idx = path.join(root, 'public/index.html');
   const html = fs.readFileSync(idx, 'utf8').replace(/css\/site\.css\?v=[0-9a-f]+/, `css/site.css?v=${hash}`);
-  fs.writeFileSync(idx, html);
+  let h2 = html;
+  for (const f of ['backend', 'app', 'watch', 'apple', 'v4']) {
+    const fp = path.join(root, 'public/js', f + '.js');
+    if (!fs.existsSync(fp)) continue;
+    const jh = crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex').slice(0, 10);
+    h2 = h2.replace(new RegExp('js/' + f + '\\.js\\?v=[0-9a-z]+'), `js/${f}.js?v=${jh}`);
+  }
+  fs.writeFileSync(idx, h2);
   console.log('site.css', out.length, 'bytes, v=' + hash);
 }

@@ -1146,3 +1146,7 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 [data-theme="light"] .dash2 .cardp,[data-theme="light"] .dash2 .qt{background:#fff!important;border:1px solid #ece6ff!important;box-shadow:0 22px 44px -32px rgba(76,29,149,.3)!important}
 .dash2 .wel .sbtn{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;box-shadow:none!important}
 .dash2 .wel .sbtn svg{stroke:#fff!important;color:#fff!important}
+.dash2 .achart .ln{stroke-width:2!important}
+.dash2 .achart .dt{r:3.5;stroke-width:1.5!important}
+.dash2 .achart .ar{opacity:.55}
+.dash2 .kspk{filter:none!important}
