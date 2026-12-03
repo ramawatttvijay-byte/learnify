@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=d5e5c0e18a">
+<link rel="stylesheet" href="css/site.css?v=454a3256dd">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -1095,10 +1095,10 @@ function renderReviews(){
         <button type="button" class="tm9b prev" data-tm="-1" aria-label="Previous student">‹</button><button type="button" class="tm9b next" data-tm="1" aria-label="Next student">›</button></div></div>`;
     if(!box.dataset.wired){box.dataset.wired='1';
       const go=i=>{const n=box.querySelectorAll('.tm9s').length;if(!n)return;i=(i+n)%n;box.dataset.i=i;box.querySelectorAll('.tm9s').forEach((e,k)=>{e.classList.toggle('on',k===i);e.setAttribute('aria-hidden',k!==i)});box.querySelectorAll('.tm9t').forEach((e,k)=>{e.classList.toggle('on',k===i);if(k===i)e.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})};
-      box.addEventListener('click',e=>{const t=e.target.closest('[data-tm],[data-go]');if(!t)return;box.dataset.paused='1';go(t.dataset.go!=null?+t.dataset.go:+(box.dataset.i||0)+ +t.dataset.tm)});
-      let sx=0;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){box.dataset.paused='1';go(+(box.dataset.i||0)+(dx<0?1:-1))}});
+      let lastT=0,tch=false;box.addEventListener('click',e=>{const t=e.target.closest('[data-tm],[data-go]');if(!t)return;if(Date.now()-lastT<350)return;lastT=Date.now();box.dataset.paused='1';go(t.dataset.go!=null?+t.dataset.go:+(box.dataset.i||0)+ +t.dataset.tm)});
+      let sx=0;box.addEventListener('touchstart',e=>{tch=true;sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{if(!tch||e.target.closest('[data-tm],[data-go]'))return;tch=false;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40&&Date.now()-lastT>350){lastT=Date.now();box.dataset.paused='1';go(+(box.dataset.i||0)+(dx<0?1:-1))}});
       try{new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){const t=box.querySelector('.tm9');t&&t.classList.add('seen');o.disconnect()}})},{threshold:.35}).observe(box)}catch(_){}
-      setInterval(()=>{if(box.dataset.paused||document.hidden||!box.offsetParent)return;go(+(box.dataset.i||0)+1)},5000);}
+      setInterval(()=>{if(box.dataset.paused||Date.now()-lastT<8000||document.hidden||!box.offsetParent)return;go(+(box.dataset.i||0)+1)},5000);}
   }
   sec.hidden=sec.dataset.page!==curPage()||sec.dataset.empty==='1';
 }
