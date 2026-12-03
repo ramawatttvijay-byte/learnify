@@ -1195,3 +1195,4 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .ac9f .btn{justify-self:start;min-height:46px}
 .ac9f .amsg{grid-column:1/-1;margin:0;font-weight:600;color:#6d28d9}
 @media(max-width:700px){.ac9f{grid-template-columns:1fr}}
+.certov{padding-top:76px!important;align-items:start!important}
