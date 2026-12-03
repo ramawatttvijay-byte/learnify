@@ -771,3 +771,14 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .h9art .h9glow{display:none}
 .h9c1{left:-2%!important;bottom:4%!important}
 .h9i1{top:2%!important;left:-6%!important}
+/* founders v3: smaller photo, wide text like an editorial profile */
+#mentors .fx7{max-width:1180px!important}
+#mentors .fx7c{grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr)!important}
+#mentors .fx7c.rev{grid-template-columns:minmax(0,1.6fr) minmax(0,.62fr)!important}
+#mentors .fx7ph{min-height:340px!important}
+#mentors .fx7b{padding:clamp(30px,4vw,56px) clamp(28px,4.5vw,64px)!important}
+#mentors .fx7s,#mentors .fx7ey{display:none!important}
+#mentors .fx7b h3{margin-top:0!important}
+#mentors .fx7b>p:not(.fx7ey){max-width:none!important}
+@media(max-width:820px){#mentors .fx7c,#mentors .fx7c.rev{grid-template-columns:1fr!important}#mentors .fx7ph{min-height:0!important;aspect-ratio:1/1;max-height:360px}}
+@media(min-width:1000px){#mentors .wrap4{max-width:1240px!important;width:calc(100% - 80px)!important}}
