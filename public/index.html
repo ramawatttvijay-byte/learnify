@@ -990,7 +990,7 @@ const SL=['meta-ads','content-creation','affiliate-marketing','ai-for-work','web
 courses.forEach((c,i)=>{c.s=SL[i];c.price=2499;c.ord=i;c.status=c.s==='affiliate-marketing'?'hidden':'live';c.modules=[]});
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=u=>{u=String(u||'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:''};
-const blob=id=>id?'/api/img/'+encodeURIComponent(id):'';
+const blob=id=>!id?'':/^(\/|https:\/\/)/.test(id)?id:'/api/img/'+encodeURIComponent(id);
 const S={db:null,user:null,assets:null,admin:false,dbC:{},reviews:[],settings:{},loaded:false};
 function allCourses(){
   const out=courses.map(c=>{const o=Object.assign({},c,S.dbC[c.s]||{});if(!o.img)o.img=c.img;return o});
@@ -1086,11 +1086,11 @@ function renderReviews(){
     const sk=r=>{const c=(r.course||'').toLowerCase();return c.includes('meta')?'meta':c.includes('video')?'video':c.includes('ai')?'ai':c.includes('web')?'web':'other'};
     const cur=Math.min(+(box.dataset.i||0),list.length-1);
     box.innerHTML=`<div class="tm9">
-      <div class="tm9side"><div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div><p class="tm9cnt"><b>${list.length}</b> success stories</p></div>
+      <div class="tm9side"><div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div><p class="tm9cnt"><b>${list.length}</b> success ${list.length===1?'story':'stories'}</p></div>
       <div class="tm9stage">${list.map((r,i)=>`<article class="tm9s${i===cur?' on':''}" data-i="${i}" aria-hidden="${i!==cur}">
         <div class="tm9ph">${r.photo?`<img src="${esc(blob(r.photo))}" alt="${esc(r.name)}" loading="lazy">`:`<span class="tm9ini">${esc((r.name||'?').charAt(0).toUpperCase())}</span>`}<span class="tm9sk ${sk(r)}">${esc(r.course||'')}</span></div>
         <div class="tm9tx"><p class="tm9ey">Student success stories</p><h3 class="tm9h">What our students say</h3>
-          <div class="tm9card">${r.result?`<p class="tm9res">${esc(r.result)}</p>`:''}<blockquote>&ldquo;${esc(r.text)}&rdquo;</blockquote>
+          <div class="tm9card">${r.result?`<p class="tm9res">${esc(r.result)}</p>`:''}<blockquote>${esc(r.text)}</blockquote>
           <div class="tm9who"><span><b>${esc(r.name)}</b><small>${esc(r.meta||'')}</small></span><span class="tm9q" aria-hidden="true">&rdquo;</span></div></div></div></article>`).join('')}
         <button type="button" class="tm9b prev" data-tm="-1" aria-label="Previous student">‹</button><button type="button" class="tm9b next" data-tm="1" aria-label="Next student">›</button></div></div>`;
     if(!box.dataset.wired){box.dataset.wired='1';
