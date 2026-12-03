@@ -701,3 +701,4 @@ html:not(.inapp) #compare .cmp::before{left:calc(28px + (100% - 56px - 32px)*.37
 .v3h .v3title.h9h{font-family:"Plus Jakarta Sans",Poppins,sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;line-height:1.04!important}
 .v3h .v3title.h9h .v6g{font-family:"Plus Jakarta Sans",Poppins,sans-serif!important;font-weight:800!important}
 .v3h .v3title.h9h .sf,.v3h .v3title.h9h #v6tw,.v3h .v3title.h9h #v6tw *{font-family:"DM Serif Display",Georgia,serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:1.08em!important;background:linear-gradient(100deg,#5b21b6,#8b5cf6 55%,#a855f7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.v3h .v3title.h9h .dt{margin-left:-.1em!important}
