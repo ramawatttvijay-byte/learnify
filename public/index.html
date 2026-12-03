@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=8ac3ff26ab">
+<link rel="stylesheet" href="css/site.css?v=3486c311d3">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -1464,5 +1464,6 @@ var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m'
     }catch(err){bad(err.message);b.disabled=false;b.textContent='Book my free slot'}});
 })();
 </script>
+<script>/* dashboard always dark purple */(function(){var r=document.documentElement;function pref(){var t;try{t=localStorage.getItem('lf_theme')}catch(e){}return t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}function f(){var d=/^#(dashboard|dash-)/.test(location.hash);if(d){r.dataset.theme='dark';r.dataset.dk='1'}else if(r.dataset.dk){delete r.dataset.dk;r.dataset.theme=pref()}}f();addEventListener('hashchange',f)})()</script>
 </body>
 </html>

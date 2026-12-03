@@ -1063,3 +1063,67 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .dash2 .afh .afc{background:#facc15!important;color:#1b0e45!important}
 @media(max-width:760px){.dash2 .afh .afst{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}}
 .dash2 .afh .afs{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;backdrop-filter:blur(6px)}
+/* ===== Dashboard v7: dark purple premium ===== */
+.dash2{background:radial-gradient(900px 500px at 85% -10%,rgba(124,58,237,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(168,85,247,.12),transparent 60%),#0a0718!important}
+.dash2 .side2{background:linear-gradient(180deg,#1c1042 0%,#120a2c 55%,#0b0720 100%)!important;border-right:1px solid rgba(255,255,255,.07)!important}
+.dash2 .sidenav a.on{background:linear-gradient(90deg,#7c3aed,#a855f7)!important;color:#fff!important;box-shadow:0 14px 30px -14px rgba(168,85,247,.9)!important;border-color:transparent!important}
+.dash2 .sidenav a.on svg{color:#fff!important;stroke:#fff!important}
+.dash2 .sidenav a.on::before{display:none!important}
+.dash2 .sidenav a:not(.on):hover{background:rgba(255,255,255,.06)!important}
+/* KPI tiles */
+.dash2 .ktl{background:linear-gradient(160deg,#1b1438,#100b24)!important;border:1px solid rgba(255,255,255,.08)!important;outline:0!important;box-shadow:0 24px 50px -32px rgba(0,0,0,.9)!important;color:#fff;isolation:isolate}
+.dash2 .ktl::after{right:-20%;bottom:-60%;width:80%;height:120%;background:radial-gradient(closest-side,var(--ka),transparent);opacity:.18;z-index:-1}
+.dash2 .ktl.t0{--ka:#a855f7}.dash2 .ktl.t1{--ka:#f472b6}.dash2 .ktl.t2{--ka:#fbbf24}.dash2 .ktl.t3{--ka:#60a5fa}
+.dash2 .ktl .kti{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.13)!important;color:#e9e3ff!important}
+.dash2 .ktl b,.dash2 .ktl.t3 b{color:#fff!important}
+.dash2 .ktl small{color:#e9e3ff!important;font-weight:600}
+.dash2 .ktl em{color:#9d95c7!important}
+.dash2 .kspk{position:absolute;right:0;bottom:10px;width:46%;height:52%;color:var(--ka);z-index:-1;pointer-events:none;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ka) 45%,transparent))}
+/* Milestones panel */
+.dash2 .ms7{position:relative;overflow:hidden;border-radius:22px;padding:20px 26px 16px;color:#fff;background:radial-gradient(600px 300px at 100% 0%,rgba(236,72,153,.22),transparent 60%),linear-gradient(120deg,#33107e,#5b21b6 55%,#3a0f8a);border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -45px rgba(91,33,182,.9)}
+.dash2 .ms7h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.dash2 .ms7tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-weight:700;font-size:14px}
+.dash2 .ms7tag svg{width:16px;height:16px;color:#facc15}
+.dash2 .ms7all{background:#fff;color:#5b21b6;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.dash2 .ms7b{display:grid;grid-template-columns:auto auto 1fr;gap:18px;align-items:center}
+.dash2 .ms7life small{display:block;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:#ddd3ff}
+.dash2 .ms7life b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dash2 .ms7st{display:flex;gap:10px}
+.dash2 .ms7st>div{min-width:124px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)}
+.dash2 .ms7st b{display:block;font-size:24px;font-weight:800;line-height:1.15}
+.dash2 .ms7st b i{font-style:normal;font-size:15px;opacity:.75}
+.dash2 .ms7st b.t{font-size:16px;padding:4px 0 3px}
+.dash2 .ms7st small{color:#e3dbff;font-size:13px}
+.dash2 .ms7nx{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.dash2 .ms7nx .ring3 .rbg{stroke:rgba(255,255,255,.18)!important}
+.dash2 .ms7nx .ring3 .rfg{stroke:#facc15!important}
+.dash2 .ms7nx .ring3 b{color:#fff!important;font-size:19px}
+.dash2 .ms7nx small{text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;font-weight:700;color:#ddd3ff}
+.dash2 .ms7nx>div>b{display:block;font-size:19px;font-weight:800;margin:2px 0}
+.dash2 .ms7nx p{margin:0;font-size:14px;color:#efe9ff}
+.dash2 .ms7nx p .y{color:#facc15}
+.dash2 .ms7tr{position:relative;height:66px;margin:20px 26px 0 8px}
+.dash2 .ms7bar{position:absolute;left:0;right:0;top:15px;height:6px;border-radius:9px;background:rgba(255,255,255,.16)}
+.dash2 .ms7bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#86efac,#facc15);box-shadow:0 0 14px rgba(250,204,21,.6);min-width:10px}
+.dash2 .ms7d{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px}
+.dash2 .ms7c{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#3d1592;border:2px solid rgba(255,255,255,.35)}
+.dash2 .ms7c svg{width:16px;height:16px}
+.dash2 .ms7d.dn .ms7c{background:#22c55e;border-color:#22c55e}
+.dash2 .ms7d.cur .ms7c{background:#facc15;border-color:#fff;color:#3b0f8c;box-shadow:0 0 0 6px rgba(250,204,21,.22),0 0 22px rgba(250,204,21,.6)}
+.dash2 .ms7d em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+@media(max-width:1100px){.dash2 .ms7b{grid-template-columns:1fr 1fr}.dash2 .ms7nx{grid-column:1/-1}}
+@media(max-width:760px){
+.dash2 .ms7{padding:16px 16px 12px;border-radius:18px}
+.dash2 .ms7b{grid-template-columns:1fr;gap:12px}
+.dash2 .ms7st>div{flex:1;min-width:0}
+.dash2 .ms7nx{padding:12px}
+.dash2 .ms7tr{margin:16px 18px 0 6px}
+.dash2 .ms7c{width:30px;height:30px}
+.dash2 .ms7d em{font-size:10.5px}
+.dash2 .kspk{width:50%;height:42%}
+}
+.dash2 .ktl.t0,.dash2 .ktl.t1,.dash2 .ktl.t2,.dash2 .ktl.t3{background:linear-gradient(160deg,#1b1438,#100b24)!important;outline:0!important}
+.dash2 .kspk{width:48%!important;height:62%!important;bottom:12px!important;right:6px!important}
+.dash2 .ms7nx .ring3 .rfg{stroke-dashoffset:var(--to)!important;transition:stroke-dashoffset 1.2s ease}
+@media(max-width:760px){.dash2 .ms7tag{font-size:12.5px;padding:6px 11px}.dash2 .ms7all{font-size:12px;padding:6px 11px}.dash2 .kspk{width:56%!important;height:46%!important}}
+.dash2 .ktl svg.kspk{position:absolute!important;right:6px!important;bottom:12px!important;left:auto!important;top:auto!important;margin:0!important}
