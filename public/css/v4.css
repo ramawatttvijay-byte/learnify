@@ -1253,3 +1253,12 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .cx10 .c10-st b{font:700 1.3cqw Cinzel,Georgia,serif;color:#2e1065;letter-spacing:.03em}
 .cx10 .c10-pres{margin-top:3cqw}
 .cx10 .c10-for{margin-top:2cqw}
+.cx10 .c10-sl{list-style:none;margin:1.6cqw 0 0;padding:1.2cqw 0 0;border-top:.1cqw solid rgba(243,210,122,.35);width:100%;text-align:left}
+.cx10 .c10-sl li{position:relative;padding-left:1.6cqw;font:500 1.02cqw/1.5 Inter,sans-serif;color:#ece4ff;margin-bottom:.45cqw}
+.cx10 .c10-sl li::before{content:"";position:absolute;left:.2cqw;top:.55cqw;width:.55cqw;height:.55cqw;transform:rotate(45deg);background:#f3d27a}
+.cx10 .c10-ph{margin-top:2cqw;width:13.5cqw;height:13.5cqw}
+.cx10 .c10-sk{margin-top:1.5cqw}
+.cx10 .c10-seal{width:9cqw}
+.cx10 .c10-main{right:4.8cqw;top:3.2cqw}
+.cx10 .c10-sgi{height:3.4cqw;width:auto;max-width:17cqw;object-fit:contain;transform:rotate(-3deg)}
+.cx10 .c10-reg{display:block;font:600 .85cqw Inter,sans-serif;color:#5b4a8a;letter-spacing:.06em;margin-bottom:.25cqw}

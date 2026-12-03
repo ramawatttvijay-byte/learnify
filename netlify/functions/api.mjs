@@ -300,7 +300,7 @@ on('GET', '/public', async ({ db, user, url }) => {
     ...PUBLIC_COLS.map(c => db.collection(c).find({}).sort({ ts: -1 }).limit(200).toArray())
   ]);
   const s = settingsDoc || {};
-  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {} };
+  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {}, cert: s.cert || {} };
   if (full) Object.assign(settings, { promoCodes: s.promoCodes || [], commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500, manager: s.manager || {} });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
@@ -344,7 +344,7 @@ const certId = (uid, slug) => 'LF-' + hmacHex(process.env.JWT_SECRET || 'lf', ui
 on('GET', '/certificate/:slug', async ({ db, user, params }) => {
   const slug = params.slug;
   const ac = await db.collection('certificates').findOne({ byAdmin: true, slug, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] });
-  if (ac) return json({ ready: true, id: ac._id, name: ac.name, avatar: user.avatar || '', photo: ac.photo || user.avatar || '', course: ac.course, mentor: ac.mentor, issuedAt: ac.issuedAt, lessons: ac.lessons || 0, kind: ac.kind || 'completion' });
+  if (ac) return json({ ready: true, slug, id: ac._id, name: ac.name, avatar: user.avatar || '', photo: ac.photo || user.avatar || '', duration: ac.duration || '', course: ac.course, mentor: ac.mentor, issuedAt: ac.issuedAt, lessons: ac.lessons || 0, kind: ac.kind || 'completion' });
   if (!(await isEnrolled(db, user._id, slug)) && user.role !== 'admin') throw httpError(403, 'Not enrolled');
   const c = (await db.collection('courses').findOne({ _id: slug })) || DEFAULT_COURSES[slug];
   if (!c) throw httpError(404, 'Course not found');
@@ -356,7 +356,7 @@ on('GET', '/certificate/:slug', async ({ db, user, params }) => {
   const ex = await db.collection('certificates').findOne({ _id: id });
   const issued = ex?.issuedAt || prog.updatedAt || now();
   if (!ex) await db.collection('certificates').insertOne({ _id: id, userId: user._id, name: user.name, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', issuedAt: issued });
-  return json({ ready: true, id, name: user.name, avatar: user.avatar || '', course: c.t, mentor: c.by || 'Learnify Skill Mentors', issuedAt: issued, lessons: n });
+  return json({ ready: true, slug, id, name: user.name, avatar: user.avatar || '', course: c.t, mentor: c.by || 'Learnify Skill Mentors', issuedAt: issued, lessons: n });
 }, { auth: true });
 
 on('GET', '/verify/:id', async ({ db, params }) => {
@@ -367,12 +367,12 @@ on('GET', '/verify/:id', async ({ db, params }) => {
 
 on('GET', '/me/certificates', async ({ db, user }) => {
   const cs = await db.collection('certificates').find({ byAdmin: true, $or: [{ userId: user._id }, ...(user.email ? [{ email: String(user.email).toLowerCase() }] : [])] }).sort({ issuedAt: -1 }).toArray();
-  return json({ certificates: cs.map(c => ({ id: c._id, name: c.name, avatar: user.avatar || '', photo: c.photo || user.avatar || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0 })) });
+  return json({ certificates: cs.map(c => ({ id: c._id, name: c.name, avatar: user.avatar || '', photo: c.photo || user.avatar || '', duration: c.duration || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0 })) });
 }, { auth: true });
 
 /* admin-issued certificates (team, offline / live-class students) */
 const CERT_KINDS = ['completion', 'achievement', 'participation'];
-const pubCert = c => ({ id: c._id, name: c.name, email: c.email || '', photo: c.photo || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0, linked: !!c.userId });
+const pubCert = c => ({ id: c._id, name: c.name, email: c.email || '', photo: c.photo || '', duration: c.duration || '', slug: c.slug, course: c.course, mentor: c.mentor, kind: c.kind || 'completion', issuedAt: c.issuedAt, lessons: c.lessons || 0, linked: !!c.userId });
 on('GET', '/admin/certificates', async ({ db }) => {
   const cs = await db.collection('certificates').find({ byAdmin: true }).sort({ issuedAt: -1 }).limit(500).toArray();
   return json({ certificates: cs.map(pubCert) });
@@ -387,9 +387,15 @@ on('POST', '/admin/certificates', async ({ db, body, user }) => {
   const u = email ? await db.collection('users').findOne({ email }) : null;
   const photo = /^i_[A-Za-z0-9_-]{4,40}$/.test(String(body.photo || '')) ? body.photo : (u?.avatar || '');
   const id = 'LF-' + crypto.getRandomValues(new Uint8Array(5)).reduce((a, b) => a + b.toString(16).padStart(2, '0'), '').toUpperCase();
-  const doc = { _id: id, byAdmin: true, issuedBy: user._id, name, email, userId: u?._id || null, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', lessons: (c.modules || []).length, kind, photo, issuedAt: now() };
+  const doc = { _id: id, byAdmin: true, issuedBy: user._id, name, email, userId: u?._id || null, slug, course: c.t, mentor: c.by || 'Learnify Skill Mentors', lessons: (c.modules || []).length, kind, photo, duration: clean(body.duration, 30), issuedAt: now() };
   await db.collection('certificates').insertOne(doc);
   return json({ certificate: pubCert(doc) });
+}, { admin: true });
+on('PUT', '/admin/cert-settings', async ({ db, body }) => {
+  const img = v => /^i_[A-Za-z0-9_-]{4,40}$/.test(String(v || '')) ? v : '';
+  const cert = { udyam: clean(body.udyam, 40).toUpperCase(), gst: clean(body.gst, 20).toUpperCase().replace(/[^A-Z0-9]/g, ''), sig1: img(body.sig1), sig2: img(body.sig2) };
+  await db.collection('site').updateOne({ _id: 'settings' }, { $set: { cert } }, { upsert: true });
+  return json({ ok: true, cert });
 }, { admin: true });
 on('POST', '/admin/certificates/:id/photo', async ({ db, params, body }) => {
   const photo = /^i_[A-Za-z0-9_-]{4,40}$/.test(String(body.photo || '')) ? body.photo : '';
