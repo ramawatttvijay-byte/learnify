@@ -562,7 +562,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=3b69e7ea9a">
+<link rel="stylesheet" href="css/site.css?v=b57a787082">
 <script src="js/backend.js?v=202612031400"></script>
 </head>
 <body>
@@ -759,7 +759,7 @@ footer nav a{text-decoration:none}
 
 
 <section class="asec" id="reviews" data-page="home" data-empty="1" hidden>
-  <div class="wrap4"><div class="ahead ar"><h2>Words from our <span class="mute4">students.</span></h2></div><div id="revs"></div></div>
+  <div class="wrap4"><div class="ahead ar"><p class="aeyebrow">Learnify Skill student success stories</p><h2>Learnify Skill students, <span class="mute4">in their own words.</span></h2><p class="tm9lead">Our students learned a skill here and now work with real clients. Here is how they are doing today.</p></div><div id="revs"></div></div>
 </section>
 
 
@@ -1089,7 +1089,7 @@ function renderReviews(){
       <div class="tm9side"><div class="tm9th">${list.map((r,i)=>`<button type="button" class="tm9t${i===cur?' on':''}" data-go="${i}" aria-label="${esc(r.name)}">${r.photo?`<img src="${esc(blob(r.photo))}" alt="">`:esc((r.name||'?').charAt(0))}</button>`).join('')}</div><p class="tm9cnt"><b>${list.length}</b> success ${list.length===1?'story':'stories'}</p></div>
       <div class="tm9stage">${list.map((r,i)=>`<article class="tm9s${i===cur?' on':''}" data-i="${i}" aria-hidden="${i!==cur}">
         <div class="tm9ph">${r.photo?`<img src="${esc(blob(r.photo))}" alt="${esc(r.name)}" loading="lazy">`:`<span class="tm9ini">${esc((r.name||'?').charAt(0).toUpperCase())}</span>`}<span class="tm9sk ${sk(r)}">${esc(r.course||'')}</span></div>
-        <div class="tm9tx"><p class="tm9ey">Student success stories</p><h3 class="tm9h">What our students say</h3>
+        <div class="tm9tx"><p class="tm9ey">Success story</p><h3 class="tm9h">From learning to earning</h3>
           <div class="tm9card">${r.result?`<p class="tm9res">${esc(r.result)}</p>`:''}<blockquote>${esc(r.text)}</blockquote>
           <div class="tm9who"><span><b>${esc(r.name)}</b><small>${esc(r.meta||'')}</small></span><span class="tm9q" aria-hidden="true">&rdquo;</span></div></div></div></article>`).join('')}
         <button type="button" class="tm9b prev" data-tm="-1" aria-label="Previous student">‹</button><button type="button" class="tm9b next" data-tm="1" aria-label="Next student">›</button></div></div>`;

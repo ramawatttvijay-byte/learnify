@@ -995,3 +995,5 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .tm9t{width:52px!important;height:52px!important}
 .tm9b{width:52px!important;height:60px!important;font-size:26px!important}
 @media(max-width:820px){.tm9{grid-template-columns:1fr!important}.tm9ph{min-height:0!important;aspect-ratio:1/1;max-height:340px}}
+#reviews .ahead{display:flex;flex-direction:column;align-items:center}
+.tm9lead{margin:10px auto 0;max-width:560px;text-align:center;color:var(--mute);font-size:16px;line-height:1.6}
