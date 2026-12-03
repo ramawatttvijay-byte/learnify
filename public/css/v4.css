@@ -725,3 +725,36 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 #mentors .fx7c:first-child .fx7b::after{content:"01"}#mentors .fx7c:nth-child(2) .fx7b::after{content:"02"}
 #mentors .fx7tag{padding:12px 22px!important;font-size:14px!important;left:26px!important;bottom:26px!important}
 [data-theme="dark"] html:not(.inapp) #mentors{background:#0e0a20!important;--ink:#fff;--mute:rgba(235,230,255,.7)}
+/* ===== Mission: what is Learnify Skill ===== */
+.ms9{position:relative;padding:clamp(56px,8vw,110px) 0;overflow:hidden}
+.ms9g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;max-width:1200px}
+.ms9art{position:relative;aspect-ratio:1/1.02;max-width:560px;width:100%;justify-self:center}
+.ms9blob{position:absolute;left:8%;right:8%;top:10%;bottom:4%;border-radius:48% 52% 44% 56%/52% 46% 54% 48%;background:radial-gradient(circle at 30% 25%,#c4b5fd,transparent 55%),linear-gradient(150deg,#7c3aed,#4c1d95 70%);box-shadow:0 50px 100px -40px rgba(76,29,149,.6)}
+.ms9blob::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(rgba(255,255,255,.18) 1.4px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(160deg,#000,transparent 70%);mask-image:linear-gradient(160deg,#000,transparent 70%)}
+.ms9ring{position:absolute;inset:2% 0 -2%;border-radius:50%;border:2px dashed rgba(124,58,237,.28);animation:ms9spin 40s linear infinite}
+@keyframes ms9spin{to{transform:rotate(360deg)}}
+.ms9art img{position:absolute;bottom:4%;height:86%;width:auto;filter:grayscale(1) contrast(1.05) drop-shadow(0 30px 40px rgba(20,8,60,.45));transition:filter .6s}
+.ms9art:hover img{filter:grayscale(0) drop-shadow(0 30px 40px rgba(20,8,60,.45))}
+.ms9p1{left:2%;z-index:2}.ms9p2{right:0;height:80%!important;z-index:1;opacity:.95}
+.ms9chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:999px;background:#fff;box-shadow:0 20px 40px -18px rgba(46,16,101,.5);font:700 14px var(--bd);color:#160d33;animation:h9bob 7s ease-in-out infinite}
+.ms9chip span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f3eeff;font-size:16px}
+.ms9chip.c1{left:-4%;top:16%}.ms9chip.c2{right:-2%;top:34%;animation-delay:-2.5s}.ms9chip.c3{left:6%;bottom:2%;animation-delay:-5s}
+.ms9c .aeyebrow{display:inline-flex}
+.ms9c h2{margin:16px 0 0;font:800 clamp(32px,4.2vw,54px)/1.05 var(--hd);letter-spacing:-.035em}
+.ms9c h2 span{background:linear-gradient(90deg,#6d28d9,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ms9l{margin:18px 0 0;font-size:clamp(16px,1.35vw,18.5px);line-height:1.7;color:var(--mute);max-width:600px}
+.ms9s{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ms9s li{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 24px 50px -36px rgba(46,16,101,.45);transition:transform .3s,border-color .3s}
+@media(hover:hover){.ms9s li:hover{transform:translateY(-4px);border-color:rgba(124,58,237,.4)}}
+.ms9i{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#a855f7);box-shadow:0 12px 24px -10px rgba(109,40,217,.7)}
+.ms9i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ms9s b{display:block;font:700 16px/1.25 var(--hd);color:var(--ink)}
+.ms9s b em{font-style:normal;color:#a855f7;margin-right:6px;font-size:13px}
+.ms9s small{display:block;margin-top:5px;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.ms9cta{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:28px}
+.ms9note{font-size:14.5px;color:var(--mute)}.ms9note b{color:var(--ink)}
+@media(max-width:900px){.ms9g{grid-template-columns:1fr}.ms9art{max-width:400px;order:2}.ms9s{grid-template-columns:1fr}.ms9chip{font-size:12px;padding:7px 12px 7px 7px}.ms9chip span{width:26px;height:26px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.ms9ring,.ms9chip{animation:none}}
+.ms9p1{left:-8%!important;height:84%!important}
+.ms9p2{right:-12%!important;height:78%!important;opacity:1!important}
+.ms9art img{-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
