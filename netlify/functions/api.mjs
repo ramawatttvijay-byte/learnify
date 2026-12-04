@@ -675,13 +675,25 @@ on('GET', '/affiliate', async ({ db, user }) => {
   });
 }, { auth: true });
 
+const escM = v => String(v || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function notifyLead(l) {
+  const ws = l.src === 'workshop', when = new Date(l.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+  const subject = (ws ? '🎟 New workshop booking: ' : '📞 New callback request: ') + l.name;
+  const rows = [['Name', escM(l.name)], ['WhatsApp', `<a href="https://wa.me/91${l.phone}">+91 ${l.phone}</a> · <a href="tel:+91${l.phone}">Call</a>`], ['Skill', escM(l.interest) || '—'], ['Details', escM(l.msg) || '—'], ...(l.email ? [['Email', escM(l.email)]] : []), ...(l.ref ? [['Referred by', escM(l.ref)]] : []), ['Booked at', when + ' IST']];
+  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #e6dcff;border-radius:14px;overflow:hidden"><div style="background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:18px 22px"><div style="font-size:13px;opacity:.85">Learnify Skill</div><div style="font-size:20px;font-weight:700;margin-top:4px">${ws ? 'New free workshop booking' : 'New callback request'}</div></div><table style="width:100%;border-collapse:collapse;font-size:15px">${rows.map(r => `<tr><td style="padding:10px 22px;color:#6b5a9a;width:120px;border-bottom:1px solid #f1ecff">${r[0]}</td><td style="padding:10px 22px;color:#1b0e45;font-weight:600;border-bottom:1px solid #f1ecff">${r[1]}</td></tr>`).join('')}</table><div style="padding:16px 22px"><a href="https://wa.me/91${l.phone}" style="display:inline-block;background:#22c55e;color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px">Message on WhatsApp</a> <a href="https://learnifyskill.com/#admin" style="display:inline-block;color:#5b21b6;font-weight:700;padding:10px 12px">Open admin</a></div></div>`;
+  const text = `${subject}\nName: ${l.name}\nWhatsApp: +91 ${l.phone}\nSkill: ${l.interest || '-'}\nDetails: ${l.msg || '-'}\nBooked at: ${when} IST`;
+  if (globalThis.LF_NOTIFY) return globalThis.LF_NOTIFY(subject, html, text);
+  return sendMail(process.env.MAIL_NOTIFY_TO || 'learnifyskill1@gmail.com', subject, html);
+}
 on('POST', '/lead', async ({ db, body, req }) => {
   const name = clean(body.name, 60), phone = clean(body.phone, 15).replace(/\D/g, '');
   if (!name || phone.length < 10) throw httpError(400, 'Please enter your name and a 10-digit phone number');
   const ip = req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for') || 'x';
   const recent = await db.collection('leads').countDocuments({ ip, createdAt: { $gte: new Date(Date.now() - 10 * 60000) } });
   if (recent >= 3) throw httpError(429, 'We already have your request. Our team will call you soon.');
-  await db.collection('leads').insertOne({ _id: newId('l_'), name, phone: phone.slice(-10), email: clean(body.email, 120), interest: clean(body.interest, 80), msg: clean(body.msg, 600), src: clean(body.src, 30), ref: clean(body.ref, 30), ip, status: 'new', createdAt: now() });
+  const lead = { _id: newId('l_'), name, phone: phone.slice(-10), email: clean(body.email, 120), interest: clean(body.interest, 80), msg: clean(body.msg, 600), src: clean(body.src, 30), ref: clean(body.ref, 30), ip, status: 'new', createdAt: now() };
+  await db.collection('leads').insertOne(lead);
+  try { await notifyLead(lead); } catch (e) { console.error('Lead mail error', e); }
   return json({ ok: true }, 201);
 });
 

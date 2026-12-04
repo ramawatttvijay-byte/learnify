@@ -14,8 +14,25 @@ function loadEnv(env) {
   for (const [k, v] of Object.entries(env)) if (typeof v === 'string') process.env[k] = v;
 }
 
+/* Lead alerts by email: Cloudflare Email Routing "send_email" binding (to the verified owner Gmail). */
+const b64 = s => { const b = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < b.length; i++) o += String.fromCharCode(b[i]); return btoa(o).replace(/.{1,76}/g, '$&\r\n'); };
+function makeNotifier(env) {
+  if (!env.MAIL) return null;
+  return async (subject, html, text) => {
+    const { EmailMessage } = await import('cloudflare:email');
+    const from = env.MAIL_NOTIFY_FROM || 'workshop@learnifyskill.com', to = env.MAIL_NOTIFY_TO || 'learnifyskill1@gmail.com';
+    const bd = 'lf' + crypto.randomUUID().replace(/-/g, '');
+    const raw = [`From: Learnify Skill <${from}>`, `To: ${to}`, `Subject: =?UTF-8?B?${b64(subject).replace(/\r\n/g, '')}?=`, `Date: ${new Date().toUTCString()}`,
+      `Message-ID: <${crypto.randomUUID()}@learnifyskill.com>`, 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${bd}"`, '',
+      `--${bd}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text),
+      `--${bd}`, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html), `--${bd}--`, ''].join('\r\n');
+    await env.MAIL.send(new EmailMessage(from, to, raw));
+    return true;
+  };
+}
+
 export class Api extends DurableObject {
-  constructor(state, env) { super(state, env); loadEnv(env); }
+  constructor(state, env) { super(state, env); loadEnv(env); globalThis.LF_NOTIFY = makeNotifier(env); }
   async fetch(request) { return handler(request); }
 }
 
