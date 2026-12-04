@@ -277,6 +277,18 @@ on('POST', '/admin/resets/link', async ({ db, req, body }) => {
   return json({ link, name: u.name, phone: u.phone || '', email: u.email, minutes: RESET_MIN });
 }, { admin: true });
 
+/* Admin sets a new password for a student (passwords are stored hashed, so they can never be read back). */
+on('POST', '/admin/users/set-password', async ({ db, body, user }) => {
+  const u = await findByLogin(db, body.login);
+  if (!u) throw httpError(404, 'No student found with this email or number');
+  if (u.role === 'admin' && u._id !== user._id) throw httpError(403, 'Other admins must change their own password');
+  const pw = String(body.password || '');
+  if (pw.length < 8) throw httpError(400, 'Password must be at least 8 characters');
+  await db.collection('users').updateOne({ _id: u._id }, { $set: { passwordHash: await hashPassword(pw), fails: 0, lockUntil: null, sv: (u.sv || 0) + 1, pwSetByAdmin: now() } });
+  await db.collection('resetRequests').updateMany({ userId: u._id, status: { $ne: 'done' } }, { $set: { status: 'done', doneAt: now() } });
+  return json({ ok: true, name: u.name, email: u.email, phone: u.phone || '' });
+}, { admin: true });
+
 /* ---------------- public site data ---------------- */
 function stripCourse(c, full) {
   const out = { ...c, s: c._id };

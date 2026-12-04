@@ -1268,3 +1268,7 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .dash2 .wel .sbtn{position:absolute!important;top:14px!important;right:14px!important;left:auto!important;z-index:3}
 .dash2 .ktl svg.kspk{position:relative!important;display:block!important;right:auto!important;bottom:auto!important;width:100%!important;height:30px!important;margin-top:10px!important}
 }
+#spF{display:flex;flex-wrap:wrap;gap:10px}#spF input{flex:1 1 220px}
+.sp9{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25)}
+.sp9 small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}.sp9 b{font:700 16px ui-monospace,monospace}
+.sp9b{display:flex;gap:8px;margin-left:auto}
