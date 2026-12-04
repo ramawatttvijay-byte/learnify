@@ -14,7 +14,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/", "/index.html", "/robots.txt", "/sitemap.xml"]
+    "run_worker_first": ["/api/*", "/", "/index.html", "/robots.txt", "/sitemap.xml", "/about", "/about/", "/courses", "/courses/*", "/free-workshop", "/packages", "/jobs", "/contact", "/login", "/privacy-policy", "/terms", "/refund-policy", "/shipping-policy"]
   },
   "durable_objects": {
     "bindings": [{ "name": "API", "class_name": "Api" }]

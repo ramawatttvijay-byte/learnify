@@ -145,13 +145,13 @@
     let b = document.getElementById('cbFab');
     if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'cbFab'; b.dataset.callback = 'float'; b.setAttribute('aria-label', 'Request a free call back');
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Free call</span>'; document.body.appendChild(b); }
-    b.hidden = /^#?(dashboard|admin|watch|login|reset|verify|join|course-)/.test(location.hash) || !!me;
+    b.hidden = /^#?(dashboard|admin|watch|login|reset|verify|join|course-)/.test(window.LFh ? LFh() : location.hash) || !!me;
   };
   window.addEventListener('hashchange', fab); setTimeout(fab, 1200);
   document.addEventListener('click', e => { const t = e.target.closest('[data-callback]'); if (t) { e.preventDefault(); callback(t.dataset.callback || 'button'); } });
   setTimeout(() => {
     try { if (me || document.getElementById('lfCo')) return; if (Date.now() - (+localStorage.getItem('lf_cb_at') || 0) < 7 * 864e5) return; } catch (e) { return; }
-    const h = location.hash.replace('#', ''); if (h && !['home', 'top', ''].includes(h)) return;
+    const h = window.LFh ? LFh() : location.hash.replace('#', ''); if (h && !['home', 'top', ''].includes(h)) return;
     callback('auto');
   }, 45000);
 
