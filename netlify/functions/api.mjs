@@ -706,7 +706,7 @@ on('POST', '/lead', async ({ db, body, req }) => {
   if (recent >= 3) throw httpError(429, 'We already have your request. Our team will call you soon.');
   const lead = { _id: newId('l_'), name, phone: phone.slice(-10), email: clean(body.email, 120), interest: clean(body.interest, 80), msg: clean(body.msg, 600), src: clean(body.src, 30), ref: clean(body.ref, 30), ip, status: 'new', createdAt: now() };
   await db.collection('leads').insertOne(lead);
-  try { await notifyLead(lead); } catch (e) { console.error('Lead mail error', e); }
+  try { await notifyLead(lead); } catch (e) { console.error('Lead mail error:', e && (e.code || ''), e && e.message); }
   return json({ ok: true }, 201);
 });
 

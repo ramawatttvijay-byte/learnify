@@ -26,7 +26,12 @@ function makeNotifier(env) {
       `Message-ID: <${crypto.randomUUID()}@learnifyskill.com>`, 'MIME-Version: 1.0', `Content-Type: multipart/alternative; boundary="${bd}"`, '',
       `--${bd}`, 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text),
       `--${bd}`, 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(html), `--${bd}--`, ''].join('\r\n');
-    await env.MAIL.send(new EmailMessage(from, to, raw));
+    try {
+      await env.MAIL.send({ to, from: { email: from, name: 'Learnify Skill' }, subject, html, text });
+    } catch (e1) {
+      console.error('Mail (object API) failed:', e1 && (e1.code || ''), e1 && e1.message);
+      await env.MAIL.send(new EmailMessage(from, to, raw));
+    }
     return true;
   };
 }
