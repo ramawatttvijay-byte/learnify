@@ -34,7 +34,7 @@ async function call(method, path, body, cookie, headers = {}) {
 }
 
 let admin, alice, bob, aliceCode;
-test('signup, admin role, login, one device', async () => {
+test('signup, admin role, login, two devices', async () => {
   const a = await call('POST', '/auth/signup', { name: 'Boss', email: 'boss@learnify.in', password: 'password123', phone: '9000000002' });
   assert.equal(a.status, 201); assert.equal(a.data.user.role, 'admin'); admin = a.cookie;
   const s = await call('POST', '/auth/signup', { name: 'Alice', email: 'alice@x.com', password: 'password123', phone: '9876543210' });
@@ -45,7 +45,13 @@ test('signup, admin role, login, one device', async () => {
   assert.equal((await call('POST', '/auth/login', { email: 'bob@x.com', password: 'nope' })).status, 401);
   const b2 = await call('POST', '/auth/login', { email: 'bob@x.com', password: 'password123' });
   assert.equal(b2.status, 200);
-  assert.equal((await call('GET', '/me', undefined, bob)).data.user, null, 'old device signed out');
+  assert.equal((await call('GET', '/me', undefined, bob)).data.user.name, 'Bob', 'second device keeps the first signed in');
+  const b3 = await call('POST', '/auth/login', { email: 'bob@x.com', password: 'password123' });
+  assert.equal((await call('GET', '/me', undefined, bob)).data.user, null, 'third device signs out the oldest');
+  assert.equal((await call('GET', '/me', undefined, b2.cookie)).data.user.name, 'Bob');
+  const lo = await call('POST', '/auth/logout', {}, b3.cookie);
+  assert.equal((await call('GET', '/me', undefined, b3.cookie)).data.user, null, 'logout ends that device');
+  assert.equal((await call('GET', '/me', undefined, b2.cookie)).data.user.name, 'Bob', 'logout keeps other device');
   bob = b2.cookie;
   assert.equal((await call('GET', '/me', undefined, bob)).data.user.name, 'Bob');
 });

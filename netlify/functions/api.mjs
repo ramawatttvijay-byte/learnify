@@ -55,7 +55,10 @@ async function currentUser(req, db) {
   const p = verifyToken(readCookie(req));
   if (!p) return null;
   const u = await db.collection('users').findOne({ _id: p.uid });
-  if (!u || u.sv !== p.sv || u.blocked) return null; // sv = one device at a time
+  // sv = "sign out everywhere" version (password change / reset). sid = this device; students keep 2 devices, admins 10.
+  if (!u || u.sv !== p.sv || u.blocked) return null;
+  if (p.sid && Array.isArray(u.sids) && !u.sids.includes(p.sid)) return null;
+  u._sid = p.sid || null;
   return u;
 }
 
@@ -68,11 +71,14 @@ async function peopleById(db, ids) {
   return Object.fromEntries(list.map(u => [u._id, person(u)]));
 }
 
-async function startSession(db, user) {
-  const sv = (user.sv || 0) + 1; // logging in here signs out every other device
-  await db.collection('users').updateOne({ _id: user._id }, { $set: { sv, lastLoginAt: now() } });
-  const token = signToken({ uid: user._id, sv });
-  return sessionCookie(token);
+async function startSession(db, user, remember = true) {
+  // Logging in keeps the student's other device signed in (phone + laptop); the oldest device beyond the limit is signed out.
+  const sv = user.sv || 0, sid = crypto.getRandomValues(new Uint8Array(9)).reduce((a, b) => a + b.toString(16).padStart(2, '0'), '');
+  const keep = user.role === 'admin' ? 10 : 2;
+  const sids = [...(Array.isArray(user.sids) ? user.sids : []), sid].slice(-keep);
+  await db.collection('users').updateOne({ _id: user._id }, { $set: { sv, sids, lastLoginAt: now() } });
+  const token = signToken({ uid: user._id, sv, sid }, remember ? 30 : 2);
+  return sessionCookie(token, remember ? 30 : 0);
 }
 
 async function makeCode(db, name) {
@@ -125,12 +131,12 @@ on('POST', '/auth/login', async ({ body, db }) => {
   if (needsRehash(user.passwordHash)) upd.passwordHash = await hashPassword(String(body.password));
   await db.collection('users').updateOne({ _id: user._id }, { $set: upd });
   user.role = role;
-  const cookie = await startSession(db, user);
+  const cookie = await startSession(db, user, body.remember !== false);
   return json({ user: publicUser(user) }, 200, { 'set-cookie': cookie });
 });
 
 on('POST', '/auth/logout', async ({ db, user }) => {
-  if (user) await db.collection('users').updateOne({ _id: user._id }, { $set: { sv: (user.sv || 0) + 1 } });
+  if (user && user._sid) await db.collection('users').updateOne({ _id: user._id }, { $set: { sids: (user.sids || []).filter(x => x !== user._sid) } });
   return json({ ok: true }, 200, { 'set-cookie': clearCookie() });
 });
 

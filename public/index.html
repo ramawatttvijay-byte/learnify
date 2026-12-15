@@ -563,8 +563,8 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=abc228d9ab">
-<script src="js/backend.js?v=3286ed381c"></script>
+<link rel="stylesheet" href="css/site.css?v=6a350a5c3f">
+<script src="js/backend.js?v=c51d44004a"></script>
 </head>
 <body>
 
@@ -883,6 +883,7 @@ footer nav a{text-decoration:none}
       <div class="afld m-login m-signup m-reset"><div class="lrow"><label for="lp" id="lpL">Password</label><button type="button" class="alink m-login" data-mode="forgot">Forgot password?</button></div>
         <div class="pwin"><input id="lp" type="password" placeholder="Your password" autocomplete="current-password" maxlength="200"><button type="button" class="eye" id="lpEye" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
         <div class="pwmeter m-signup m-reset" id="pwM" aria-hidden="true"><i></i><i></i><i></i></div><small class="ahint m-signup m-reset" id="pwH">At least 8 characters. A mix of letters and numbers is stronger.</small></div>
+      <label class="arem m-login"><input type="checkbox" id="lRem" checked><span>Keep me logged in on this device</span></label>
       <div class="afld m-reset"><label for="lp2">Confirm new password</label><input id="lp2" type="password" placeholder="Type it again" autocomplete="new-password" maxlength="200"></div>
       <p class="ahint m-signup" id="refNote" hidden></p>
       <button class="btn btn-main" id="authBtn" type="submit" style="width:100%;min-height:52px">Log in</button>
@@ -1326,7 +1327,7 @@ async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.
    if(mode==='reset'){const r=await LFAPI.j('/auth/reset',{method:'POST',body:JSON.stringify({token:resetToken,password:pw})});history.replaceState(null,'','#login');setMode('login');$('le').value=r.email||'';$('lp').value='';
     const o=$('authOk');o.innerHTML='<b>Password updated</b><p>Log in with your new password.</p>';o.hidden=false;btn.textContent=T.login[2];return}
    const ph=$('lph').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
-   const u=mode==='signup'?await LFAPI.signup({name:$('ln').value.trim(),email:id.toLowerCase(),phone:'+91'+ph,password:pw}):await LFAPI.login(id,pw);
+   const u=mode==='signup'?await LFAPI.signup({name:$('ln').value.trim(),email:id.toLowerCase(),phone:'+91'+ph,password:pw}):await LFAPI.login(id,pw,!document.getElementById('lRem')||document.getElementById('lRem').checked);
    memUser=u;let after=null;try{after=sessionStorage.getItem('lf_after')}catch(_){}history.replaceState(null,'',after?'/':(u&&u.role==='admin'?'/#admin':'/#dashboard'));location.reload();}
   catch(err){er.textContent=err.message;btn.disabled=false;btn.textContent=old}});
  window.__lfResetRoute=tok=>{resetToken=tok;setMode('reset')};

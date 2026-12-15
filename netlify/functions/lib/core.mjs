@@ -76,7 +76,7 @@ export function verifyToken(tok) {
 
 export const COOKIE = 'lf_session';
 export function sessionCookie(token, maxAgeDays = 30) {
-  return `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeDays * 86400}`;
+  return `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax${maxAgeDays ? `; Max-Age=${maxAgeDays * 86400}` : ''}`;
 }
 export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 export function readCookie(req, name = COOKIE) {

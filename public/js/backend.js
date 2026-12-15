@@ -242,7 +242,7 @@
     get isReady() { return isReady; },
     me: () => me, enrolled: () => (me && me.role === 'admin' && pub ? (pub.courses || []).filter(c => c.status === 'live').map(c => c.s) : enrolled.slice()),
     async reloadMe() { await loadMe(); return me; },
-    async login(email, password) { const d = await j('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }); me = d.user; await loadMe(); await refresh(); return me; },
+    async login(email, password, remember = true) { const d = await j('/auth/login', { method: 'POST', body: JSON.stringify({ email, password, remember }) }); me = d.user; await loadMe(); await refresh(); return me; },
     async signup(f) { let ref = ''; try { ref = localStorage.getItem('lf_ref') || ''; } catch (e) {} const d = await j('/auth/signup', { method: 'POST', body: JSON.stringify({ ...f, ref }) }); me = d.user; await loadMe(); await refresh(); return me; },
     async logout() { try { await j('/auth/logout', { method: 'POST', body: '{}' }); } catch (e) {} me = null; enrolled = []; await refresh(); },
     resumeAfterLogin() { let a = null; try { a = sessionStorage.getItem('lf_after'); sessionStorage.removeItem('lf_after'); } catch (e) {} if (a && a.startsWith('buy:')) { const [, kind, ...id] = a.split(':'); setTimeout(() => buy(kind, id.join(':')), 300); return true; } return false; }

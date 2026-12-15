@@ -101,13 +101,28 @@ function seoHtml(html, origin, path) {
 }
 
 /* Signed course videos from R2, with range requests so the player can seek. */
-async function serveMedia(request, env, url) {
+async function serveMedia(request, env, url, ctx) {
   const path = decodeURIComponent(url.pathname), e = Number(url.searchParams.get('e') || 0), sig = url.searchParams.get('s') || '';
   const good = env.JWT_SECRET && e > Date.now() / 1000 && sig === hmacHex(env.JWT_SECRET, 'media:' + path + ':' + e).slice(0, 32);
   if (!good) return new Response('This video link has expired. Please reload the lesson.', { status: 403 });
   if (!env.MEDIA) return new Response('Media storage is not connected', { status: 503 });
   const key = path.slice('/media/'.length);
   const rh = request.headers.get('range');
+  // Edge cache: after the first view, videos are served from the Cloudflare data centre nearest the student (fast start, smooth seeking).
+  const cacheKey = new Request(url.origin + '/__mediacache/' + key);
+  const cache = caches.default;
+  try {
+    const hit = await cache.match(new Request(cacheKey.url, { headers: rh ? { range: rh } : {} }));
+    if (hit) { const h = new Headers(hit.headers); h.set('cache-control', 'private, max-age=3600'); h.set('x-lf-cache', 'hit'); return new Response(request.method === 'HEAD' ? null : hit.body, { status: hit.status, headers: h }); }
+  } catch (e) {}
+  if (ctx && env.MEDIA && (!rh || /^bytes=0-/.test(rh))) ctx.waitUntil((async () => {
+    try {
+      const full = await env.MEDIA.get(key); if (!full || full.size > 450e6) return;
+      const ch = new Headers(); full.writeHttpMetadata(ch); ch.set('content-type', ch.get('content-type') || 'video/mp4');
+      ch.set('cache-control', 'public, max-age=2592000'); ch.set('content-length', String(full.size)); ch.set('accept-ranges', 'bytes');
+      await cache.put(cacheKey, new Response(full.body, { status: 200, headers: ch }));
+    } catch (e) {}
+  })());
   let range;
   const m = rh && /bytes=(\d*)-(\d*)/.exec(rh);
   if (m) range = m[1] === '' ? { suffix: Number(m[2]) } : m[2] === '' ? { offset: Number(m[1]) } : { offset: Number(m[1]), length: Number(m[2]) - Number(m[1]) + 1 };
@@ -126,12 +141,12 @@ async function serveMedia(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // One home: the old workers.dev link and www both move visitors to learnifyskill.com (the API keeps working everywhere).
     if ((url.hostname.endsWith('.workers.dev') || url.hostname === 'www.' + SITE_HOST) && (url.pathname === '/' || url.pathname === '/index.html' || PAGE_SEO[url.pathname]))
       return Response.redirect(`https://${SITE_HOST}${url.pathname}${url.search}`, 301);
-    if (url.pathname.startsWith('/media/')) return serveMedia(request, env, url);
+    if (url.pathname.startsWith('/media/')) return serveMedia(request, env, url, ctx);
     if (url.pathname === '/api/_diag') {
       // Public, non-secret setup check: which backend runs and which Razorpay Key ID it sees.
       const t = v => String(v || '').replace(/[\s"'`]/g, '');
