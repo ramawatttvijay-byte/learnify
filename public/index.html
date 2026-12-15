@@ -564,7 +564,7 @@ footer nav a{text-decoration:none}
 
 </style>
 <link rel="stylesheet" href="css/site.css?v=abc228d9ab">
-<script src="js/backend.js?v=e87d7cdb80"></script>
+<script src="js/backend.js?v=3286ed381c"></script>
 </head>
 <body>
 
@@ -1288,7 +1288,7 @@ const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
 let memUser=null;
 function getUser(){if(window.LFAPI)return LFAPI.me();if(memUser)return memUser;const u=store.get('lf_user');if(u){try{memUser=JSON.parse(u)}catch(e){}}return memUser}
 function fillDash(){const u=getUser();const nl=document.getElementById('navLogin');if(!u){nl.textContent='Login | Register';nl.href='#login';return}nl.textContent='My Dashboard';nl.href='#dashboard';}
-async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.del('lf_user');location.hash='#login';location.reload()}
+async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.del('lf_user');history.replaceState(null,'','/login');location.reload()}
 {let mode='login',resetToken='';const f=document.getElementById('loginForm'),$=id=>document.getElementById(id);
  const T={login:['Welcome back','Log in to your Learnify Skill account.','Log in'],signup:['Create your account','Join Learnify Skill to learn skills and start earning.','Create account'],
   forgot:['Forgot password?','Enter the email or WhatsApp number on your account. We will send you a link to set a new password.','Send reset link'],reset:['Set a new password','Choose a new password for your Learnify Skill account.','Save new password']};
@@ -1327,7 +1327,7 @@ async function logout(){if(window.LFAPI)await LFAPI.logout();memUser=null;store.
     const o=$('authOk');o.innerHTML='<b>Password updated</b><p>Log in with your new password.</p>';o.hidden=false;btn.textContent=T.login[2];return}
    const ph=$('lph').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
    const u=mode==='signup'?await LFAPI.signup({name:$('ln').value.trim(),email:id.toLowerCase(),phone:'+91'+ph,password:pw}):await LFAPI.login(id,pw);
-   memUser=u;let after=null;try{after=sessionStorage.getItem('lf_after')}catch(_){}location.hash=after?'#home':(u&&u.role==='admin'?'#admin':'#dashboard');location.reload();}
+   memUser=u;let after=null;try{after=sessionStorage.getItem('lf_after')}catch(_){}history.replaceState(null,'',after?'/':(u&&u.role==='admin'?'/#admin':'/#dashboard'));location.reload();}
   catch(err){er.textContent=err.message;btn.disabled=false;btn.textContent=old}});
  window.__lfResetRoute=tok=>{resetToken=tok;setMode('reset')};
  setMode('login');}
@@ -1362,8 +1362,9 @@ function route(){
   const vf=h.match(/^verify-(LF-[0-9A-Fa-f]{10})$/);if(vf)page='verify';
   const rs=h.match(/^reset-([0-9a-f]{40,80})$/);if(rs){page='login';setTimeout(()=>window.__lfResetRoute&&__lfResetRoute(rs[1]),0)}
   if(/^dash-[a-z0-9-]+$/.test(h))page='dashboard';
-  if(page==='dashboard'&&!getUser()){if(window.LFAPI&&!LFAPI.isReady){LFAPI.ready.then(route);return}location.hash='#login';return}
-  if(page==='login'&&getUser()&&!rs){location.hash='#dashboard';return}
+  if(page==='dashboard'&&!getUser()){if(window.LFAPI&&!LFAPI.isReady){LFAPI.ready.then(route);return}history.replaceState(null,'','/login');route();return}
+  if(page==='login'&&!rs&&window.LFAPI&&!LFAPI.isReady){LFAPI.ready.then(route);return}
+  if(page==='login'&&getUser()&&!rs){history.replaceState(null,'','/#dashboard');route();return}
   if(h==='login'&&window.__lfAuthMode&&document.getElementById('loginForm').dataset.mode==='reset')__lfAuthMode('login');
   if(page==='admin'&&window.LFAPI&&!LFAPI.isReady){LFAPI.ready.then(route);return}
   if(h==='meta-ads'){history.replaceState(null,'','/courses/meta-ads');route();return}

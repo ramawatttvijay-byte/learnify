@@ -27,7 +27,16 @@
     try { pub = await j('/public' + (me && me.role === 'admin' ? '?admin=1' : '')); } catch (e) { pub = pub || EMPTY; }
     listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } });
   }
-  async function loadMe() { try { const d = await j('/me'); me = d.user; enrolled = d.enrolled || []; } catch (e) { me = null; enrolled = []; } }
+  // A slow network or a brief server hiccup must not log the student out: only a real "not logged in" answer does.
+  async function loadMe() {
+    for (let i = 0; i < 3; i++) {
+      try { const d = await j('/me'); me = d.user; enrolled = d.enrolled || []; return; }
+      catch (e) {
+        if (e.status === 401 || e.status === 403) { me = null; enrolled = []; return; }
+        if (i < 2) await new Promise(r => setTimeout(r, 600 * (i + 1)));
+      }
+    }
+  }
   const ready = (async () => { await loadMe(); await refresh(); isReady = true; })();
 
   const snap = list => ({ docs: list.map(d => ({ id: d.id, exists: true, data: () => d })), size: list.length, empty: !list.length, metadata: { fromCache: false, hasPendingWrites: false } });
