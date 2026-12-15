@@ -688,7 +688,7 @@ on('GET', '/affiliate', async ({ db, user }) => {
   const { cs, ps, pending, balance } = await walletOf(db, user._id);
   const live = cs.filter(c => c.status !== 'cancelled');
   // "Today" = the last 24 hours, so a sale made late at night still shows until the same time next day.
-  const t = Date.now(), sod = new Date(t - DAY);
+  const t = Date.now(), sod = todayWindowStart();
   const sum = since => live.filter(c => new Date(c.createdAt) >= since).reduce((a, c) => a + c.amount, 0);
   const cnt = since => live.filter(c => new Date(c.createdAt) >= since).length;
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -749,9 +749,15 @@ on('POST', '/admin/leads/:id', async ({ db, params, body }) => {
   return json({ ok: true });
 }, { admin: true });
 
+/* "Today" on dashboards and the leaderboard = yesterday + today (India time): a sale made any time today
+   stays in "Today" until midnight tomorrow, so students have a full day to share it. */
+function todayWindowStart() {
+  const IST = 330 * 60000, startOfTodayIST = Math.floor((Date.now() + IST) / DAY) * DAY - IST;
+  return new Date(startOfTodayIST - DAY);
+}
 on('GET', '/leaderboard', async ({ db, url, user }) => {
   const range = url.searchParams.get('range') || 'all';
-  const since = { today: new Date(Date.now() - DAY), '7d': new Date(Date.now() - 7 * DAY), '30d': new Date(Date.now() - 30 * DAY) }[range];
+  const since = { today: todayWindowStart(), '7d': new Date(Date.now() - 7 * DAY), '30d': new Date(Date.now() - 30 * DAY) }[range];
   const q = { status: { $ne: 'cancelled' } };
   if (since) q.createdAt = { $gte: since };
   const cs = await db.collection('commissions').find(q).toArray();
