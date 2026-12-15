@@ -7,6 +7,7 @@
 //     database), so the site works fully in the meantime.
 import { DurableObject } from 'cloudflare:workers';
 import handler from './netlify/functions/api.mjs';
+import { hmacHex } from './netlify/functions/lib/core.mjs';
 
 const FALLBACK_API = 'https://learnify-qvrc.netlify.app';
 
@@ -37,7 +38,7 @@ function makeNotifier(env) {
 }
 
 export class Api extends DurableObject {
-  constructor(state, env) { super(state, env); loadEnv(env); globalThis.LF_NOTIFY = makeNotifier(env); }
+  constructor(state, env) { super(state, env); loadEnv(env); globalThis.LF_NOTIFY = makeNotifier(env); globalThis.LF_MEDIA = env.MEDIA || null; }
   async fetch(request) { return handler(request); }
 }
 
@@ -99,12 +100,38 @@ function seoHtml(html, origin, path) {
   return html.replace('</head>', ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('') + '</head>');
 }
 
+/* Signed course videos from R2, with range requests so the player can seek. */
+async function serveMedia(request, env, url) {
+  const path = decodeURIComponent(url.pathname), e = Number(url.searchParams.get('e') || 0), sig = url.searchParams.get('s') || '';
+  const good = env.JWT_SECRET && e > Date.now() / 1000 && sig === hmacHex(env.JWT_SECRET, 'media:' + path + ':' + e).slice(0, 32);
+  if (!good) return new Response('This video link has expired. Please reload the lesson.', { status: 403 });
+  if (!env.MEDIA) return new Response('Media storage is not connected', { status: 503 });
+  const key = path.slice('/media/'.length);
+  const rh = request.headers.get('range');
+  let range;
+  const m = rh && /bytes=(\d*)-(\d*)/.exec(rh);
+  if (m) range = m[1] === '' ? { suffix: Number(m[2]) } : m[2] === '' ? { offset: Number(m[1]) } : { offset: Number(m[1]), length: Number(m[2]) - Number(m[1]) + 1 };
+  const obj = await env.MEDIA.get(key, range ? { range } : {});
+  if (!obj) return new Response('Not found', { status: 404 });
+  const h = new Headers();
+  obj.writeHttpMetadata(h);
+  h.set('accept-ranges', 'bytes'); h.set('cache-control', 'private, max-age=3600'); h.set('content-type', h.get('content-type') || 'video/mp4');
+  if (range && obj.range) {
+    const off = obj.range.offset ?? (obj.size - obj.range.suffix), len = obj.range.length ?? (obj.size - off);
+    h.set('content-range', `bytes ${off}-${off + len - 1}/${obj.size}`); h.set('content-length', String(len));
+    return new Response(request.method === 'HEAD' ? null : obj.body, { status: 206, headers: h });
+  }
+  h.set('content-length', String(obj.size));
+  return new Response(request.method === 'HEAD' ? null : obj.body, { status: 200, headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     // One home: the old workers.dev link and www both move visitors to learnifyskill.com (the API keeps working everywhere).
     if ((url.hostname.endsWith('.workers.dev') || url.hostname === 'www.' + SITE_HOST) && (url.pathname === '/' || url.pathname === '/index.html' || PAGE_SEO[url.pathname]))
       return Response.redirect(`https://${SITE_HOST}${url.pathname}${url.search}`, 301);
+    if (url.pathname.startsWith('/media/')) return serveMedia(request, env, url);
     if (url.pathname === '/api/_diag') {
       // Public, non-secret setup check: which backend runs and which Razorpay Key ID it sees.
       const t = v => String(v || '').replace(/[\s"'`]/g, '');

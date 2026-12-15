@@ -289,6 +289,34 @@ on('POST', '/admin/users/set-password', async ({ db, body, user }) => {
   return json({ ok: true, name: u.name, email: u.email, phone: u.phone || '' });
 }, { admin: true });
 
+/* Course videos stored in our own R2 bucket are served from /media/... only with a short-lived signature. */
+function signMedia(src) {
+  if (!/^\/media\//.test(src)) return src;
+  const exp = Math.floor(Date.now() / 1000) + 6 * 3600;
+  return `${src}?e=${exp}&s=${hmacHex(process.env.JWT_SECRET || 'x', 'media:' + src + ':' + exp).slice(0, 32)}`;
+}
+/* Copies queued videos (from MongoDB 'mediaImports') into R2. Only queued items are processed, so it is safe to trigger. */
+on('POST', '/media/process', async ({ db }) => {
+  const R2 = globalThis.LF_MEDIA;
+  if (!R2) throw httpError(503, 'Media storage is not connected');
+  const q = await db.collection('mediaImports').findOneAndUpdate({ status: 'pending' }, { $set: { status: 'working', startedAt: now() } }, { returnDocument: 'after' });
+  const job = q?.value || q;
+  if (!job || !job._id) return json({ ok: true, idle: true, left: 0 });
+  try {
+    const r = await fetch(job.url);
+    if (!r.ok) throw new Error('Download failed: ' + r.status);
+    const len = Number(r.headers.get('content-length') || 0);
+    let body = r.body;
+    if (len) { const fl = new FixedLengthStream(len); r.body.pipeTo(fl.writable); body = fl.readable; }
+    await R2.put(job.key, body, { httpMetadata: { contentType: 'video/mp4' } });
+    await db.collection('mediaImports').updateOne({ _id: job._id }, { $set: { status: 'done', size: len, doneAt: now() } });
+  } catch (e) {
+    await db.collection('mediaImports').updateOne({ _id: job._id }, { $set: { status: 'failed', error: String(e && e.message || e).slice(0, 300) } });
+  }
+  const left = await db.collection('mediaImports').countDocuments({ status: 'pending' });
+  return json({ ok: true, key: job.key, left });
+});
+
 /* ---------------- public site data ---------------- */
 function stripCourse(c, full) {
   const out = { ...c, s: c._id };
@@ -297,7 +325,7 @@ function stripCourse(c, full) {
     const o = { t: m.t, d: m.d || '' };
     if (m.free) o.free = true;
     if (m.dur) o.dur = m.dur;
-    if (full || m.free) { if (m.drive) o.drive = m.drive; if (m.src) o.src = m.src; }
+    if (full || m.free) { if (m.drive) o.drive = m.drive; if (m.src) o.src = signMedia(m.src); }
     else if (m.drive || m.src) o.locked = true;
     return o;
   });
