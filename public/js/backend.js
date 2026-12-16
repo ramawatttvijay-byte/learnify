@@ -37,7 +37,16 @@
       }
     }
   }
-  const ready = (async () => { await loadMe(); await refresh(); isReady = true; })();
+  // /me and /public load side by side; only an admin needs the extra admin copy of /public afterwards.
+  // Opening the dashboard: ask for the earnings numbers at the same time as the account, not after it.
+  try { if (/^#(dashboard$|dash-)/.test(location.hash)) window.__lfAff = j('/affiliate').catch(() => null); } catch (e) {}
+  const ready = (async () => {
+    const pubP = j('/public').then(d => { pub = d; }, () => {});
+    await loadMe();
+    if (me && me.role === 'admin') await refresh();
+    else { await pubP; if (!pub) pub = EMPTY; listeners.forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
+    isReady = true;
+  })();
 
   const snap = list => ({ docs: list.map(d => ({ id: d.id, exists: true, data: () => d })), size: list.length, empty: !list.length, metadata: { fromCache: false, hasPendingWrites: false } });
   const colData = name => !pub ? [] : name === 'courses' ? pub.courses.map(c => ({ ...c, id: c.s })) : (pub[name] || []);

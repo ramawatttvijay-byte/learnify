@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* boot guard: until the router picks a page, show only the page this URL is for (or a spinner), never the whole site stacked */
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';var P=location.pathname.replace(/\/+$/,'')||'/',H=location.hash.slice(1),pg=null;
+var M={'/':'home','/about':'about','/courses':'courses','/contact':'contact','/packages':'packages','/jobs':'jobs','/privacy-policy':'legal','/terms':'legal','/refund-policy':'legal','/shipping-policy':'legal'};
+if(/^(dashboard|dash-|admin|watch-|login|reset-|verify-)/.test(H)||P==='/login')pg=null;
+else if(P==='/'&&H&&H!=='home')pg=/^(about|courses|contact|packages|jobs)$/.test(H)?H:/^course-/.test(H)?'course':(H==='privacy'||H==='terms'||H==='refund'||H==='shipping')?'legal':'home';
+else if(/^\/courses\/[a-z0-9-]+$/.test(P))pg='course';else pg=M[P]||null;
+var st=document.createElement('style');st.id='lfBoot';
+st.textContent=(pg?'[data-page]:not([data-page="'+pg+'"])':'[data-page],body>footer,.site-foot')+'{display:none!important}'+(pg?'':'body::after{content:"";position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(124,58,237,.18);border-top-color:#7c3aed;animation:lfspin .7s linear infinite;z-index:9}@keyframes lfspin{to{transform:rotate(360deg)}}');
+document.head.appendChild(st);setTimeout(function(){var b=document.getElementById('lfBoot');if(b)b.remove()},12000)}catch(e){}})();</script>
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -563,8 +572,8 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=6a350a5c3f">
-<script src="js/backend.js?v=c51d44004a"></script>
+<link rel="stylesheet" href="css/site.css?v=6891f58226">
+<script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
 
@@ -1373,7 +1382,8 @@ function route(){
   if(!page){target=document.getElementById(h);const p=target&&target.closest('[data-page]');page=p?p.dataset.page:'home'}
   PAGE=page;
   document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==page);
-  if(page==='legal'){document.querySelectorAll('.lgdoc').forEach(a=>a.hidden=a.id!==h);document.querySelectorAll('.lgnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||a.getAttribute('href')===cleanOf(h)));scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),60)}
+  {const b=document.getElementById('lfBoot');if(b)b.remove()}
+  if(page==='legal'){document.querySelectorAll('.lgdoc').forEach(a=>a.hidden=a.id!==h);document.querySelectorAll('.lgnav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h||a.getAttribute('href')===cleanOf(h)));scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(()=>scrollTo({top:0,left:0,behavior:'instant'}));setTimeout(()=>scrollTo({top:0,left:0,behavior:'instant'}),60)}
   document.getElementById('mbar').hidden=page!=='course'||!curCourse||curCourse.status==='hidden';
   document.body.classList.toggle('oncourse',page==='course');
   document.documentElement.classList.toggle('inapp',page==='dashboard');
@@ -1385,7 +1395,7 @@ function route(){
   if(page==='watch'&&window.LFWatch)LFWatch.show(wt[1],+wt[2]||0);
   if(page==='verify'&&window.LFApp&&LFApp.verify)LFApp.verify(vf[1]);
   if((page==='packages'||page==='jobs')&&window.LFApp)LFApp.page(page);
-  if(target&&!pages.includes(h)&&page!=='dashboard'&&page!=='legal'){requestAnimationFrame(()=>target.scrollIntoView())}else{window.scrollTo(0,0)}
+  if(target&&!pages.includes(h)&&page!=='dashboard'&&page!=='legal'){requestAnimationFrame(()=>target.scrollIntoView())}else{scrollTo({top:0,left:0,behavior:'instant'})}
 }
 window.addEventListener('hashchange',route);route();
 if(window.LFAPI)LFAPI.ready.then(()=>{fillDash();if(LFAPI.me())LFAPI.resumeAfterLogin()});
@@ -1447,7 +1457,7 @@ document.getElementById('lf').addEventListener('submit',e=>{
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
 
-<script src="js/app.js?v=45a79766aa"></script>
+<script src="js/app.js?v=006700f8a8"></script>
 <script src="js/watch.js?v=5fc94fd536"></script>
 <script src="js/apple.js?v=bdb22e4b62"></script>
 <script src="js/v4.js?v=97dac5edd7"></script>

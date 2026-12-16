@@ -1275,3 +1275,5 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .arem{display:flex;align-items:center;gap:9px;margin:2px 0 6px;font-size:14px;color:var(--mute);cursor:pointer;user-select:none}
 .arem input{width:18px;height:18px;accent-color:#6d28d9;margin:0;flex:none}
 .arem[hidden]{display:none}
+.lfspin{width:34px;height:34px;margin:28vh auto;border-radius:50%;border:3px solid rgba(124,58,237,.18);border-top-color:#7c3aed;animation:lfspin .7s linear infinite}
+@keyframes lfspin{to{transform:rotate(360deg)}}

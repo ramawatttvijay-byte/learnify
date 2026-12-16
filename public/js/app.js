@@ -64,7 +64,7 @@ const who=(n,em,av,cls='')=>`<span class="who ${cls}">${avatar(n,av)}<span class
 let SAMPLE='<p class="sample2">Preview with sample numbers. Real earnings, sales and payouts appear once student accounts and payments are connected.</p>';
 const LIVE=!!window.LFAPI;let liveLoaded=false,REFS=[];
 async function loadLive(){if(!LIVE||!L.getUser()){liveLoaded=true;return}
- try{const a=await LFAPI.j('/affiliate');SAMPLE='';
+ try{let a=null;if(window.__lfAff){a=await window.__lfAff;window.__lfAff=null}if(!a)a=await LFAPI.j('/affiliate');SAMPLE='';
   const en=LFAPI.enrolled(),nAll=L.visible().length;
   Object.assign(ME,{all:a.all,today:a.today,w:a.d7,m:a.d30,bal:a.balance,todayN:a.todayN,wN:a.d7N,mN:a.d30N,allN:a.allN,pending:a.pending,comm:a.commission,comboComm:a.comboCommission,commPct:a.commissionPct,clicks:a.clicks||0,clicks30:a.clicks30||0,minPayout:a.minPayout,code:a.code,
    goal:Math.max(10000,Math.ceil(((a.d30||0)*1.25)/5000)*5000),pkg:en.length&&en.length>=nAll?'Complete':en.length?'Single Skill':'Free'});
@@ -104,7 +104,11 @@ function mount(){
 function show(hash){
   mount();
   {const nv=document.querySelector('nav');if(nv)document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px')}
-  if(LIVE&&!liveLoaded){document.getElementById('mainp').innerHTML='<div class="empty2">Loading your dashboard…</div>';loadLive().then(()=>{const r=document.getElementById('app');r.innerHTML='';delete r.dataset.ready;show(hash)});return}
+  if(LIVE&&!liveLoaded){const mp=document.getElementById('mainp');
+   // Already showing a view: refresh the numbers quietly in the background, never blank the page.
+   if(mp.dataset.view){if(!show._bg){show._bg=1;loadLive().then(()=>{show._bg=0;show(hash)})}return}
+   if(!show._first){show._first=1;mp.innerHTML='<div class="lfspin" role="status" aria-label="Loading your dashboard"></div>';loadLive().then(()=>{const r=document.getElementById('app');r.innerHTML='';delete r.dataset.ready;show(current||hash)})}
+   return}
   current=hash||'dashboard';
   let mod=current==='dashboard'?'dashboard':current.replace(/^dash-/,''),arg='';
   if(ALIAS[mod]){mod=ALIAS[mod];current='dash-'+mod}
@@ -112,10 +116,15 @@ function show(hash){
   document.querySelectorAll('#side2 [data-m]').forEach(a=>a.classList.toggle('on',a.dataset.m===current||(mod==='learn'&&a.dataset.m==='dash-courses')));
   const m=document.getElementById('mainp');
   const fn=VIEWS[mod]||VIEWS.dashboard;
-  m.innerHTML=fn(arg);
+  const html=fn(arg),same=m.dataset.view===current;
+  // Same screen, same content (data refresh with nothing new): leave the page exactly as it is.
+  if(same&&m._html===html){if(window.__lfAfterShow)window.__lfAfterShow();return}
+  const y=scrollY;m.innerHTML=html;m._html=html;m.dataset.view=current;
   const sb=document.getElementById('sbtn');if(sb)sb.addEventListener('click',()=>{document.getElementById('side2').classList.add('open');document.getElementById('scrim').classList.add('open')});
   (AFTER[mod]||(()=>{}))(arg);
-  enter(m);
+  // Animate only when the student opens a different screen; a refresh of the same screen swaps in place.
+  if(same){m.querySelectorAll('[data-cu]').forEach(el=>{const v=Number(el.dataset.cu)||0,f=el.dataset.fmt||'inr';el.textContent=f==='inr'?inr(Math.round(v)):Math.round(v).toLocaleString('en-IN')+(f==='pct'?'%':'')});if(scrollY!==y)scrollTo({top:y,behavior:'instant'})}
+  else enter(m);
   if(window.__lfAfterShow)window.__lfAfterShow();
 }
 // Data arrives in several pieces on first load; draw once per burst instead of once per piece.
