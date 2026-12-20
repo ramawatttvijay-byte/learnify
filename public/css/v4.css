@@ -1361,3 +1361,4 @@ wide text like an editorial profile */
 #special-trainers .ahead h2{font-size:clamp(46px,6.6vw,92px)!important;line-height:.98!important;letter-spacing:-.04em!important;margin-top:18px}
 #special-trainers .ahead h2 .mute4{background:linear-gradient(90deg,#4b1ff5,#a60eef 55%,#ff0a8c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;padding-bottom:.06em}
 @media(max-width:600px){#special-trainers .aeyebrow{font-size:12.5px!important;padding:8px 14px!important}}
+#special-trainers{padding-top:clamp(24px,4vw,48px)!important}
