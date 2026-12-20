@@ -1381,3 +1381,4 @@ wide text like an editorial profile */
 [data-theme="dark"] .lfwm-t span{color:#f3f1ff}
 [data-theme="dark"] .lfwm-t b{background:linear-gradient(90deg,#8b7bff,#c88bff 60%,#ff6bb5);-webkit-background-clip:text;background-clip:text}
 @media(max-width:600px){.lfwm-i{width:32px;height:32px;border-radius:10px;font-size:18px}.lfwm-t{font-size:20px;gap:5px}}
+#themeTgl,.tgl{display:none!important}
