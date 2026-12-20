@@ -572,7 +572,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=3749882bb7">
+<link rel="stylesheet" href="css/site.css?v=03673936d7">
 <script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
@@ -743,6 +743,12 @@ footer nav a{text-decoration:none}
 
 
 
+<section class="asec str" id="special-trainers" aria-labelledby="strH" hidden>
+  <div class="wrap4">
+    <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Meet your<br><span class="mute4">special trainer.</span></h2></div>
+    <div class="fx7" id="strGrid"></div>
+  </div>
+</section>
 <section class="asec" id="mentors">
   <div class="wrap4">
     <div class="ahead ar"><p class="aeyebrow">The people behind Learnify Skill</p><h2>Meet the<br><span class="mute4">founders.</span></h2></div>
@@ -764,12 +770,6 @@ footer nav a{text-decoration:none}
         </div>
       </article>
     </div>
-  </div>
-</section>
-<section class="asec str" id="special-trainers" aria-labelledby="strH" hidden>
-  <div class="wrap4">
-    <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Learn from our<br><span class="mute4">special trainer.</span></h2></div>
-    <div class="strg" id="strGrid"></div>
   </div>
 </section>
 
@@ -1135,7 +1135,12 @@ const strImg=x=>/^i_/.test(x)?blob(x):x;
 function renderSpecial(){
   const g=document.getElementById('strGrid'),sec=document.getElementById('special-trainers');if(!g||!sec)return;
   const L=strList();sec.hidden=!L.length;
-  g.innerHTML=L.map((t,i)=>`<figure class="strc" style="--d:${i*80}ms"><div class="strp"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"><span class="strb">★ Special trainer</span></div><figcaption><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</figcaption></figure>`).join('');
+  g.innerHTML=L.map((t,i)=>`<article class="fx7c${i%2?' rev':''}">
+    <div class="fx7ph"><div class="mph"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"></div><span class="fx7tag">Special trainer</span></div>
+    <div class="fx7b"><span class="fx7q" aria-hidden="true">&ldquo;</span>
+      <p class="fx7ey">${esc(t.role||'Special trainer · Learnify Skill')}</p><h3>${esc(t.name)}</h3><i class="fx7ln" aria-hidden="true"></i>
+      ${t.bio?`<p>${esc(t.bio)}</p>`:''}
+    </div></article>`).join('');
 }
 
 /* ===== Course detail page ===== */
@@ -1273,9 +1278,10 @@ function adminSettings(box){
     <h2>Team photos</h2>
     <div class="frow">${[['vijay','Vijay Ramawat'],['akash','Akash Patel']].map(([k,n])=>`<div class="fld"><span>${n}</span><div class="upl">${st[k]?`<img class="sq" src="${esc(blob(st[k]))}" alt="">`:''}<label class="bsm">${st[k]?'Replace photo':'Upload photo'}<input type="file" accept="image/*" data-ph="${k}" hidden></label></div></div>`).join('')}</div>
     <h2 style="margin-top:8px">Special trainers (home page)</h2>
-    <small class="muted" style="display:block;margin:-4px 0 10px">Shown on the home page in the “Special trainer” section: photo and name only (role is optional).</small>
+    <small class="muted" style="display:block;margin:-4px 0 10px">Shown on the home page above the founders, as “Meet your special trainer”: photo, name, role and bio.</small>
     <div class="strA">${strList().map((t,i)=>`<div class="strAi"><img src="${esc(strImg(t.img))}" alt=""><span><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</span><button type="button" class="bsm" data-strdel="${i}">Remove</button></div>`).join('')||'<p class="muted">No trainers yet.</p>'}</div>
     <div class="frow"><div class="fld"><label for="trN">Trainer name</label><input id="trN" placeholder="e.g. Riya Sharma"></div><div class="fld"><label for="trR">Role (optional)</label><input id="trR" placeholder="e.g. Meta Ads trainer"></div><div class="fld"><span>Photo</span><label class="bsm">Choose photo<input type="file" accept="image/*" id="trF" hidden></label></div></div>
+    <div class="fld"><label for="trB">Bio (about the trainer)</label><textarea id="trB" rows="4" placeholder="Who they are, their experience, what they teach…"></textarea></div>
     <div class="abar" style="margin-top:0"><button type="button" class="btn btn-alt" id="trAdd">Add special trainer</button></div>
     <h2 style="margin-top:8px">WhatsApp</h2>
     <div class="fld"><label for="sW">WhatsApp number for enquiries</label><input id="sW" inputmode="tel" value="${esc(st.wa||'')}" placeholder="10-digit number"><small>Used by "Enroll now" (when a course has no payment link), "Ask on WhatsApp" and the contact form.</small></div>
@@ -1292,9 +1298,9 @@ function adminSettings(box){
   const save=async patch=>{if(!S.db){msg('sMsg','Saving is not available in this view.');return false}try{await S.db.doc('site/settings').set(Object.assign({},S.settings,patch));return true}catch(e){msg('sMsg','Could not save. Please try again.');return false}};
   const saveStr=async L=>{if(await save({trainers:L})){S.settings.trainers=L;renderSpecial();renderAdmin();msg('sMsg','Special trainers updated on the home page.',true)}};
   box.querySelectorAll('[data-strdel]').forEach(b=>b.onclick=()=>{const L=strList().slice();L.splice(+b.dataset.strdel,1);saveStr(L)});
-  {const ab=document.getElementById('trAdd');if(ab)ab.onclick=async()=>{const n=document.getElementById('trN').value.trim(),r=document.getElementById('trR').value.trim(),f=document.getElementById('trF').files[0];
+  {const ab=document.getElementById('trAdd');if(ab)ab.onclick=async()=>{const n=document.getElementById('trN').value.trim(),r=document.getElementById('trR').value.trim(),bio=document.getElementById('trB').value.trim(),f=document.getElementById('trF').files[0];
     if(!n){msg('sMsg','Please enter the trainer’s name.');return}if(!f){msg('sMsg','Please choose a photo.');return}
-    ab.disabled=true;const id=await upload(f,'sMsg');ab.disabled=false;if(!id)return;saveStr([...strList(),{name:n,role:r,img:id}].slice(0,12))}}
+    ab.disabled=true;const id=await upload(f,'sMsg');ab.disabled=false;if(!id)return;saveStr([...strList(),{name:n,role:r,bio,img:id}].slice(0,12))}}
   box.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const id=await upload(file,'sMsg');if(id&&await save({[inp.dataset.ph]:id})){S.settings[inp.dataset.ph]=id;renderAdmin();msg('sMsg','Photo updated on the About page.',true)}});
   document.getElementById('sForm').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('sW').value.replace(/\D/g,'');if(n&&n.length<10){msg('sMsg','Please enter a valid WhatsApp number.');return}const cp=+document.getElementById('sC').value,hd=+document.getElementById('sH').value,mp=+document.getElementById('sP').value;const pc=document.getElementById('sPc').value;const gv=i=>document.getElementById(i).value.trim();const manager={name:gv('mN'),role:gv('mR'),phone:gv('mP').replace(/\D/g,''),email:gv('mE'),community:gv('mC')};if(manager.community&&!/^https:\/\//.test(manager.community)){msg('sMsg','Community link must start with https://');return}if(await save({wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc,manager})){Object.assign(S.settings,{manager,wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc.toUpperCase().split(/[\s,]+/).filter(Boolean)});renderAdmin();msg('sMsg','Saved.',true)}};
 }
