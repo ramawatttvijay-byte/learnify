@@ -1421,3 +1421,6 @@ wide text like an editorial profile */
 @media(max-width:600px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .ws9wa,.cb5wa{margin-top:14px;background:linear-gradient(90deg,#16a34a,#22c55e)!important;width:100%}
 .ftci a[href^="mailto"]{font-size:14px}
+/* wordmark: "Learnify" and "Skill" set together, no gap */
+.lfwm-t{gap:0!important}
+.lfwm-t b{padding-right:0!important}
