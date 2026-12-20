@@ -572,7 +572,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=03673936d7">
+<link rel="stylesheet" href="css/site.css?v=1193035869">
 <script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
@@ -743,7 +743,7 @@ footer nav a{text-decoration:none}
 
 
 
-<section class="asec str" id="special-trainers" aria-labelledby="strH" hidden>
+<section class="asec str" id="special-trainers" aria-labelledby="strH">
   <div class="wrap4">
     <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Meet your<br><span class="mute4">special trainer.</span></h2></div>
     <div class="fx7" id="strGrid"></div>
@@ -1134,7 +1134,10 @@ const strList=()=>Array.isArray((S.settings||{}).trainers)?S.settings.trainers:S
 const strImg=x=>/^i_/.test(x)?blob(x):x;
 function renderSpecial(){
   const g=document.getElementById('strGrid'),sec=document.getElementById('special-trainers');if(!g||!sec)return;
-  const L=strList();sec.hidden=!L.length;
+  const L=strList();sec.hidden=false;
+  if(!L.length){g.innerHTML=`<article class="fx7c str-soon"><div class="fx7ph"><div class="mph str-sil"><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="26" fill="rgba(255,255,255,.85)"/><path d="M14 150c2-34 22-54 46-54s44 20 46 54z" fill="rgba(255,255,255,.85)"/></svg></div><span class="fx7tag">Special trainer</span></div>
+    <div class="fx7b"><span class="fx7q" aria-hidden="true">&ldquo;</span><p class="fx7ey">Special trainer · Learnify Skill</p><h3>Revealing soon</h3><i class="fx7ln" aria-hidden="true"></i>
+      <p>A special trainer is joining Learnify Skill to teach live, on screen, alongside our founders. Their name, story and the skills they will teach will be shared here very soon.</p></div></article>`;return}
   g.innerHTML=L.map((t,i)=>`<article class="fx7c${i%2?' rev':''}">
     <div class="fx7ph"><div class="mph"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"></div><span class="fx7tag">Special trainer</span></div>
     <div class="fx7b"><span class="fx7q" aria-hidden="true">&ldquo;</span>
