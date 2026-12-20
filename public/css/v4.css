@@ -1352,13 +1352,13 @@ wide text like an editorial profile */
 .str-sil{background:linear-gradient(150deg,#4b1ff5,#a60eef 60%,#ff0a8c)!important;display:grid;place-items:end center;min-height:100%}
 .str-sil svg{width:70%;height:auto;opacity:.9}
 .str-soon .fx7ph{min-height:300px}
-/* special trainer: bigger, louder heading */
-#special-trainers{position:relative}
-#special-trainers::before{content:"";position:absolute;left:50%;top:40px;width:min(900px,90vw);height:420px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(166,14,239,.16),rgba(255,10,140,.06) 45%,transparent 70%);pointer-events:none;z-index:0}
-#special-trainers .wrap4{position:relative;z-index:1}
-#special-trainers .ahead{text-align:center;margin-bottom:clamp(36px,5vw,64px)}
-#special-trainers .aeyebrow{font-size:15px!important;font-weight:800!important;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px!important;color:#fff!important;background:linear-gradient(90deg,#4b1ff5,#a60eef 60%,#ff0a8c)!important;border:0!important;box-shadow:0 14px 30px -14px rgba(166,14,239,.8)}
-#special-trainers .ahead h2{font-size:clamp(46px,6.6vw,92px)!important;line-height:.98!important;letter-spacing:-.04em!important;margin-top:18px}
-#special-trainers .ahead h2 .mute4{background:linear-gradient(90deg,#4b1ff5,#a60eef 55%,#ff0a8c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;padding-bottom:.06em}
-@media(max-width:600px){#special-trainers .aeyebrow{font-size:12.5px!important;padding:8px 14px!important}}
 #special-trainers{padding-top:clamp(24px,4vw,48px)!important}
+/* special trainer card: same look as founders, clear (not zoomed) photo, more room for a long bio */
+#special-trainers .fx7c{grid-template-columns:400px minmax(0,1fr)!important;align-items:center}
+#special-trainers .fx7ph{align-self:center;justify-self:stretch;width:auto!important;aspect-ratio:4/5;height:auto!important;min-height:0!important;margin:22px 0 22px 22px;border-radius:26px;overflow:hidden}
+#special-trainers .fx7b{padding-left:clamp(28px,3.4vw,52px)!important}
+#special-trainers .fx7ph .mph{height:100%;aspect-ratio:auto;border-radius:0}
+#special-trainers .fx7ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+#special-trainers .fx7b>p:not(.fx7ey){max-width:none!important}
+#special-trainers .fx7n{display:none}
+@media(max-width:860px){#special-trainers .fx7c{grid-template-columns:1fr!important}#special-trainers .fx7ph{margin:14px 14px 0;aspect-ratio:4/4.4}}
