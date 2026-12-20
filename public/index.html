@@ -572,7 +572,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=45f5700fa4">
+<link rel="stylesheet" href="css/site.css?v=3749882bb7">
 <script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
@@ -766,9 +766,9 @@ footer nav a{text-decoration:none}
     </div>
   </div>
 </section>
-<section class="asec str" id="special-trainers" aria-labelledby="strH">
+<section class="asec str" id="special-trainers" aria-labelledby="strH" hidden>
   <div class="wrap4">
-    <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Learn from our<br><span class="mute4">special trainers.</span></h2></div>
+    <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Learn from our<br><span class="mute4">special trainer.</span></h2></div>
     <div class="strg" id="strGrid"></div>
   </div>
 </section>
@@ -1129,7 +1129,7 @@ function renderTeam(){
 }
 
 /* ===== Special trainers (home page) ===== */
-const STR_DEFAULT=[{name:'Vijay Ramawat',role:'Meta Ads & Web Development',img:'founder-vijay.webp'},{name:'Akash Patel',role:'AI & Video Editing',img:'founder-akash2.webp'}];
+const STR_DEFAULT=[];
 const strList=()=>Array.isArray((S.settings||{}).trainers)?S.settings.trainers:STR_DEFAULT;
 const strImg=x=>/^i_/.test(x)?blob(x):x;
 function renderSpecial(){

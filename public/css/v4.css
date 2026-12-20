@@ -1295,3 +1295,6 @@ html:not(.inapp) #mentors .aeyebrow{background:#fff!important;border-color:rgba(
 .strAi{display:flex;align-items:center;gap:12px;background:var(--card,#fff);border:1px solid var(--line,#e6e3f4);border-radius:12px;padding:8px 10px}
 .strAi img{width:44px;height:44px;border-radius:10px;object-fit:cover}
 .strAi span{flex:1;min-width:0}.strAi small{display:block;color:#6b6890}
+.str .strc:only-child{width:320px}
+.str .strc:only-child figcaption b{font-size:24px}
+@media(max-width:600px){.str .strc:only-child{width:72%}}
