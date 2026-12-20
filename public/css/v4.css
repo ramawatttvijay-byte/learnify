@@ -1424,3 +1424,26 @@ wide text like an editorial profile */
 /* wordmark: "Learnify" and "Skill" set together, no gap */
 .lfwm-t{gap:0!important}
 .lfwm-t b{padding-right:0!important}
+/* footer: light, like the rest of the site */
+html:not(.inapp) body .ft3{background:linear-gradient(180deg,#f6f4fd 0%,#efe9fd 100%)!important;color:#4a4870!important;border-top:1px solid #e6e1f8!important}
+html:not(.inapp) body .ft3 h4{color:#14143a!important}
+html:not(.inapp) body .ft3 a{color:#55557a!important}
+html:not(.inapp) body .ft3 a:hover{color:#7c1fe8!important}
+html:not(.inapp) body .ftb p{color:#5f5a78!important}
+html:not(.inapp) body .ftb .ftwm{align-self:flex-start}
+html:not(.inapp) body .ftb img.lfwm-m{height:44px!important;width:44px!important}
+html:not(.inapp) body .ftg{border-bottom-color:#e2dcf6!important}
+html:not(.inapp) body .ftbot,html:not(.inapp) body .ftbot span{color:#6b6890!important}
+html:not(.inapp) body .ftct .ftcard{background:#fff!important;border-color:#e6e1f8!important;box-shadow:0 24px 48px -32px rgba(75,31,245,.35)}
+html:not(.inapp) body .ftci+.ftci{border-top-color:#efeafb!important}
+html:not(.inapp) body .ftci small{color:#8a86ab!important}
+html:not(.inapp) body .ftci a{color:#14143a!important}
+html:not(.inapp) body .ftci a:hover{color:#7c1fe8!important}
+html:not(.inapp) body .ft3 a:not(.btn){color:#55557a!important}
+html:not(.inapp) body .ft3 a:not(.btn):hover{color:#7c1fe8!important}
+html:not(.inapp) body .ft3 .ftci a:not(.btn){color:#14143a!important}
+html:not(.inapp) body .ft3 .ftci a:not(.btn):hover{color:#7c1fe8!important}
+html:not(.inapp) body .ft3 .lfwm-t b{background:linear-gradient(90deg,#4b1ff5,#a60eef 65%,#ff0a8c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;font-size:23px!important}
+html:not(.inapp) body .ft3 .lfwm-t span{color:#14143a!important;font-size:23px!important}
+html:not(.inapp) body .ft3 .ftbot{color:#6b6890!important}
+html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#fff!important}
