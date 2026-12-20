@@ -1458,3 +1458,9 @@ html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#f
  #special-trainers .fx7b>p:not(.fx7ey){font-size:15.5px!important;line-height:1.7!important}
  #special-trainers .fx7q{font-size:110px!important;right:18px!important}
 }
+/* founders on phones: taller photo, face higher, small tag at the very bottom so it never covers the face */
+@media(max-width:860px){
+ #mentors .fx7ph{aspect-ratio:4/4.9!important;min-height:0!important;width:100%!important;justify-self:stretch!important}
+ #mentors .fx7ph img{object-position:50% 14%!important}
+ #mentors .fx7tag{left:12px!important;bottom:12px!important;font-size:10.5px!important;padding:7px 12px!important;letter-spacing:.12em!important}
+}
