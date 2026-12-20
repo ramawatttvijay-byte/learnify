@@ -572,7 +572,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=847f873490">
+<link rel="stylesheet" href="css/site.css?v=45f5700fa4">
 <script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
@@ -764,6 +764,12 @@ footer nav a{text-decoration:none}
         </div>
       </article>
     </div>
+  </div>
+</section>
+<section class="asec str" id="special-trainers" aria-labelledby="strH">
+  <div class="wrap4">
+    <div class="ahead ar"><p class="aeyebrow">Special trainer</p><h2 id="strH">Learn from our<br><span class="mute4">special trainers.</span></h2></div>
+    <div class="strg" id="strGrid"></div>
   </div>
 </section>
 
@@ -1122,33 +1128,14 @@ function renderTeam(){
   });
 }
 
-/* ===== Course trainer box ===== */
-const TRAINERS={
- vijay:{n:'Vijay Ramawat',role:'Founder · Learnify Skill',img:'founder-vijay.webp'},
- akash:{n:'Akash Patel',role:'Co-founder · Learnify Skill',img:'founder-akash2.webp'}};
-const TRAIN_BY_COURSE={
- 'meta-ads':{k:'vijay',bio:'Vijay has run Meta Ads for brands for more than 5 years through his own digital agency, where he leads a 15-member team. In this course he builds every campaign live on screen, from a fresh ad account to leads on WhatsApp, and shows you exactly how he reads results and scales them for real clients.',st:[['5+ yrs','running Meta Ads'],['15','member agency team'],['Live','daily on Zoom']],sk:['Meta Ads','Lead generation','WhatsApp campaigns','Scaling']},
- 'web-development':{k:'vijay',bio:'Vijay builds the landing pages and websites his agency uses to turn ad clicks into real leads. In class he builds pages live, with and without code, and shows you how to launch a fast, mobile-first business website on your own.',st:[['Live','builds in every class'],['Real','business websites'],['Hinglish','simple teaching']],sk:['Landing pages','Websites','AI coding','Launch & SEO']},
- 'content-creation':{k:'akash',bio:'Akash creates content and video edits with AI tools every day and runs Meta Ads for ed-tech and career programs. He edits live on screen in every class, from hook and script to the final cut, so you learn the exact workflow behind reels that grow.',st:[['Live','teaches every class'],['Daily','AI edits & content'],['Real','client projects']],sk:['AI video editing','Reels','Scripting','Content research']},
- 'ai-for-work':{k:'akash',bio:'Akash uses AI tools every day to create content, edit videos and automate repetitive work. In every class he works on screen, step by step, so you learn exactly what works on real client projects and can start earning from it.',st:[['Live','teaches every class'],['AI','used every day'],['Real','client workflows']],sk:['AI tools','Automation','Prompting','AI content']}};
-function trainerBox(c){
-  const t=TRAIN_BY_COURSE[c.s];
-  const key=t?t.k:(/vijay/i.test(c.by||'')?'vijay':/akash/i.test(c.by||'')?'akash':null);
-  if(!key)return `<section class="cdbox"><h2>Your mentor</h2><div class="ment"><span class="rv-av">${esc((c.by||'L').charAt(0))}</span><span><b style="font-family:var(--hd);font-size:18px">${esc(c.by)}</b><br><small class="muted">Teaches live, on screen, in every class.</small></span></div></section>`;
-  const p=TRAINERS[key],d=t||{bio:'Teaches live, on screen, in every class, step by step in simple Hinglish.',st:[],sk:[]};
-  const wa=waLink(`Hi Learnify Skill, I want to talk to ${p.n} about the ${c.t} course.`);
-  return `<section class="trn" aria-labelledby="trnH">
-    <div class="trn-ph"><div class="trn-img" data-ph="${key}"><img src="${p.img}" alt="${esc(p.n)}, your trainer for ${esc(c.t)}" loading="lazy"></div><span class="trn-live"><i></i>Live trainer</span></div>
-    <div class="trn-b">
-      <p class="trn-ey">Your trainer</p>
-      <h2 id="trnH">${esc(p.n)}</h2>
-      <p class="trn-role">${esc(p.role)}</p>
-      <p class="trn-bio">${esc(d.bio)}</p>
-      ${d.st.length?`<ul class="trn-st">${d.st.map(x=>`<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''}
-      ${d.sk.length?`<div class="trn-sk">${d.sk.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
-      ${wa?`<a class="trn-cta" href="${esc(wa)}" target="_blank" rel="noopener">Ask ${esc(p.n.split(' ')[0])} a question <span aria-hidden="true">→</span></a>`:''}
-    </div>
-  </section>`;
+/* ===== Special trainers (home page) ===== */
+const STR_DEFAULT=[{name:'Vijay Ramawat',role:'Meta Ads & Web Development',img:'founder-vijay.webp'},{name:'Akash Patel',role:'AI & Video Editing',img:'founder-akash2.webp'}];
+const strList=()=>Array.isArray((S.settings||{}).trainers)?S.settings.trainers:STR_DEFAULT;
+const strImg=x=>/^i_/.test(x)?blob(x):x;
+function renderSpecial(){
+  const g=document.getElementById('strGrid'),sec=document.getElementById('special-trainers');if(!g||!sec)return;
+  const L=strList();sec.hidden=!L.length;
+  g.innerHTML=L.map((t,i)=>`<figure class="strc" style="--d:${i*80}ms"><div class="strp"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"><span class="strb">★ Special trainer</span></div><figcaption><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</figcaption></figure>`).join('');
 }
 
 /* ===== Course detail page ===== */
@@ -1175,8 +1162,8 @@ function renderCourse(slug){
     <h1>${esc(c.t)}</h1><p class="lead">${esc(c.d)}</p>
     <div class="cdfacts">${mods.length?`<span>${mods.length} lessons</span>`:''}<span>Recorded + daily live</span><span>Taught in Hinglish</span><span>Mentor: ${esc(c.by)}</span></div>
     <section class="cdbox"><h2>What you get</h2><div class="gets">${GETS.map(g=>`<div><i>${g[0]}</i><span><b>${g[1]}</b><small>${g[2]}</small></span></div>`).join('')}</div></section>
-    ${trainerBox(c)}
     <section class="cdbox"><h2>Syllabus</h2>${mods.length?`<ol class="syl">${mods.map((m,i)=>`<li><span class="no">${String(i+1).padStart(2,'0')}</span><span class="tx"><b>${esc(m.t)}${m.free?'<span class="fre">FREE</span>':''}</b>${m.d?`<small>${esc(m.d)}</small>`:''}</span>${lessonBtn(m,i)}</li>`).join('')}</ol>`:`<div class="empty">The full syllabus will be shared at launch. Join the waitlist and we'll send it on WhatsApp.</div>`}</section>
+    <section class="cdbox"><h2>Your mentor</h2><div class="ment"><span class="rv-av">${esc((c.by||'L').charAt(0))}</span><span><b style="font-family:var(--hd);font-size:18px">${esc(c.by)}</b><br><small class="muted">Teaches live, on screen, in every class.</small></span></div></section>
   </div>
   <aside class="cds"><div class="th">${th?`<img src="${esc(th)}" alt="">`:''}</div><div class="in">
     <div class="pz pz2">${wasOf(c)?`<div class="pmv"><span class="pml">Course price</span><s>${priceTxt(wasOf(c))}</s><span class="poff">${Math.round((1-c.price/wasOf(c))*100)}% OFF</span></div>`:''}<div class="pnr"><b class="pnow">${priceTxt(c.price)}</b>${wasOf(c)?`<span class="ptag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>with promo code</span>`:''}</div><small>One-time payment${wasOf(c)?` · you save ${priceTxt(wasOf(c)-c.price)}`:''}</small></div>
@@ -1187,7 +1174,6 @@ function renderCourse(slug){
   </div></aside></div>`;
   const mb=document.getElementById('mbar');mb.hidden=false;mb.innerHTML=`<div>${wasOf(c)?`<s class="prw">${priceTxt(wasOf(c))}</s> `:''}<b>${priceTxt(c.price)}</b> <small class="pcode">promo price</small><br><small class="muted">${esc(c.t)}</small></div>${enroll.replace(/class="btn btn-main"/,'class="btn btn-main" style="width:auto"').replace(/ · ₹[\d,]+/,'')}`;
   w.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>playLesson(mods[+b.dataset.play])));
-  try{renderTeam()}catch(e){}
 }
 function playLesson(m){const d=document.getElementById('vd');document.getElementById('vdT').textContent=m.t;const v=document.getElementById('vdV'),fr=document.getElementById('vdF');if(m.drive){v.hidden=true;fr.parentElement.hidden=false;fr.src='https://drive.google.com/file/d/'+encodeURIComponent(m.drive)+'/preview'}else{fr.parentElement.hidden=true;v.hidden=false;v.src=blob(m.video)}if(d.showModal)d.showModal();else d.setAttribute('open','');if(!m.drive&&v.play)v.play().catch(()=>{})}
 document.getElementById('vdX').addEventListener('click',()=>document.getElementById('vd').close());
@@ -1286,6 +1272,11 @@ function adminSettings(box){
   box.innerHTML=`<div class="agrid"><form class="aform" id="sForm" novalidate style="grid-column:1/-1">
     <h2>Team photos</h2>
     <div class="frow">${[['vijay','Vijay Ramawat'],['akash','Akash Patel']].map(([k,n])=>`<div class="fld"><span>${n}</span><div class="upl">${st[k]?`<img class="sq" src="${esc(blob(st[k]))}" alt="">`:''}<label class="bsm">${st[k]?'Replace photo':'Upload photo'}<input type="file" accept="image/*" data-ph="${k}" hidden></label></div></div>`).join('')}</div>
+    <h2 style="margin-top:8px">Special trainers (home page)</h2>
+    <small class="muted" style="display:block;margin:-4px 0 10px">Shown on the home page in the “Special trainer” section: photo and name only (role is optional).</small>
+    <div class="strA">${strList().map((t,i)=>`<div class="strAi"><img src="${esc(strImg(t.img))}" alt=""><span><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</span><button type="button" class="bsm" data-strdel="${i}">Remove</button></div>`).join('')||'<p class="muted">No trainers yet.</p>'}</div>
+    <div class="frow"><div class="fld"><label for="trN">Trainer name</label><input id="trN" placeholder="e.g. Riya Sharma"></div><div class="fld"><label for="trR">Role (optional)</label><input id="trR" placeholder="e.g. Meta Ads trainer"></div><div class="fld"><span>Photo</span><label class="bsm">Choose photo<input type="file" accept="image/*" id="trF" hidden></label></div></div>
+    <div class="abar" style="margin-top:0"><button type="button" class="btn btn-alt" id="trAdd">Add special trainer</button></div>
     <h2 style="margin-top:8px">WhatsApp</h2>
     <div class="fld"><label for="sW">WhatsApp number for enquiries</label><input id="sW" inputmode="tel" value="${esc(st.wa||'')}" placeholder="10-digit number"><small>Used by "Enroll now" (when a course has no payment link), "Ask on WhatsApp" and the contact form.</small></div>
     <h2 style="margin-top:8px">Affiliate commission</h2>
@@ -1299,6 +1290,11 @@ function adminSettings(box){
     <div class="abar"><button class="btn btn-main" type="submit">Save settings</button><span class="amsg" id="sMsg"></span></div>
   </form></div>`;
   const save=async patch=>{if(!S.db){msg('sMsg','Saving is not available in this view.');return false}try{await S.db.doc('site/settings').set(Object.assign({},S.settings,patch));return true}catch(e){msg('sMsg','Could not save. Please try again.');return false}};
+  const saveStr=async L=>{if(await save({trainers:L})){S.settings.trainers=L;renderSpecial();renderAdmin();msg('sMsg','Special trainers updated on the home page.',true)}};
+  box.querySelectorAll('[data-strdel]').forEach(b=>b.onclick=()=>{const L=strList().slice();L.splice(+b.dataset.strdel,1);saveStr(L)});
+  {const ab=document.getElementById('trAdd');if(ab)ab.onclick=async()=>{const n=document.getElementById('trN').value.trim(),r=document.getElementById('trR').value.trim(),f=document.getElementById('trF').files[0];
+    if(!n){msg('sMsg','Please enter the trainer’s name.');return}if(!f){msg('sMsg','Please choose a photo.');return}
+    ab.disabled=true;const id=await upload(f,'sMsg');ab.disabled=false;if(!id)return;saveStr([...strList(),{name:n,role:r,img:id}].slice(0,12))}}
   box.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const id=await upload(file,'sMsg');if(id&&await save({[inp.dataset.ph]:id})){S.settings[inp.dataset.ph]=id;renderAdmin();msg('sMsg','Photo updated on the About page.',true)}});
   document.getElementById('sForm').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('sW').value.replace(/\D/g,'');if(n&&n.length<10){msg('sMsg','Please enter a valid WhatsApp number.');return}const cp=+document.getElementById('sC').value,hd=+document.getElementById('sH').value,mp=+document.getElementById('sP').value;const pc=document.getElementById('sPc').value;const gv=i=>document.getElementById(i).value.trim();const manager={name:gv('mN'),role:gv('mR'),phone:gv('mP').replace(/\D/g,''),email:gv('mE'),community:gv('mC')};if(manager.community&&!/^https:\/\//.test(manager.community)){msg('sMsg','Community link must start with https://');return}if(await save({wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc,manager})){Object.assign(S.settings,{manager,wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc.toUpperCase().split(/[\s,]+/).filter(Boolean)});renderAdmin();msg('sMsg','Saved.',true)}};
 }
@@ -1306,7 +1302,7 @@ document.querySelectorAll('.atabs button').forEach(b=>b.addEventListener('click'
 
 /* ===== Connect the backend ===== */
 let raT=0;function refreshAll(){clearTimeout(raT);raT=setTimeout(refreshAllNow,60)}
-function refreshAllNow(){renderCards();renderReviews();renderTeam();const p=curPage();if(p==='course'&&curCourse)renderCourse(curCourse.s);if(p==='admin'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.aform')))renderAdmin()}
+function refreshAllNow(){renderCards();renderReviews();renderTeam();try{renderSpecial()}catch(e){}const p=curPage();if(p==='course'&&curCourse)renderCourse(curCourse.s);if(p==='admin'&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.aform')))renderAdmin()}
 (async()=>{
   if(!window.claude||!claude.use)return;
   try{

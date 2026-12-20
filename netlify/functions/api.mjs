@@ -346,7 +346,7 @@ on('GET', '/public', async ({ db, user, url }) => {
     ...PUBLIC_COLS.map(c => db.collection(c).find({}).sort({ ts: -1 }).limit(200).toArray())
   ]);
   const s = settingsDoc || {};
-  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {}, cert: s.cert || {} };
+  const settings = { wa: s.wa || '', social: s.social || {}, vijay: s.vijay || '', akash: s.akash || '', text: s.text || {}, cert: s.cert || {}, trainers: Array.isArray(s.trainers) ? s.trainers : null };
   if (full) Object.assign(settings, { promoCodes: s.promoCodes || [], commissionPct: commissionPct(s), holdDays: s.holdDays ?? 7, minPayout: s.minPayout ?? 500, manager: s.manager || {} });
   const data = { courses: courses.map(c => stripCourse(c, full)), settings };
   PUBLIC_COLS.forEach((c, i) => { data[c] = cols[i].map(d => { const o = { ...d, id: d._id }; delete o._id; return o; }); });
@@ -851,6 +851,7 @@ on('PUT', '/admin/settings', async ({ db, body }) => {
     const m = body.manager, link = clean(m.community, 300);
     set.manager = { name: clean(m.name, 60), role: clean(m.role, 60), phone: clean(m.phone, 15).replace(/\D/g, ''), email: clean(m.email, 120), community: isHttps(link) ? link : '', img: /^i_[\w-]{4,40}$/.test(m.img || '') ? m.img : '' };
   }
+  if (Array.isArray(body.trainers)) set.trainers = body.trainers.slice(0, 12).map(t => ({ name: clean(t && t.name, 60), role: clean(t && t.role, 60), img: /^i_[\w-]{4,40}$/.test((t && t.img) || '') ? t.img : (/^[a-z0-9-]+\.webp$/.test((t && t.img) || '') ? t.img : '') })).filter(t => t.name && t.img);
   if (body.minPayout != null) set.minPayout = Math.max(0, Math.round(Number(body.minPayout) || 0));
   await db.collection('site').updateOne({ _id: 'settings' }, { $set: set }, { upsert: true });
   return json({ ok: true });
