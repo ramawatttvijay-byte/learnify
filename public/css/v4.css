@@ -1447,3 +1447,14 @@ html:not(.inapp) body .ft3 .lfwm-t b{background:linear-gradient(90deg,#4b1ff5,#a
 html:not(.inapp) body .ft3 .lfwm-t span{color:#14143a!important;font-size:23px!important}
 html:not(.inapp) body .ft3 .ftbot{color:#6b6890!important}
 html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#fff!important}
+/* special trainer on phones/tablets: photo on top (full, clear), bio below at full width */
+@media(max-width:860px){
+ #special-trainers .fx7c{grid-template-columns:1fr!important;display:grid!important}
+ #special-trainers .fx7ph{margin:12px 12px 0!important;border-radius:22px!important;width:auto!important}
+ #special-trainers .fx7ph img{width:100%!important;height:auto!important;object-fit:contain!important}
+ #special-trainers .fx7tag{left:12px!important;bottom:12px!important;font-size:10.5px!important;padding:7px 12px!important}
+ #special-trainers .fx7b{padding:22px 20px 26px!important}
+ #special-trainers .fx7b h3{font-size:30px!important}
+ #special-trainers .fx7b>p:not(.fx7ey){font-size:15.5px!important;line-height:1.7!important}
+ #special-trainers .fx7q{font-size:110px!important;right:18px!important}
+}
