@@ -572,7 +572,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=67c25e7f2b">
+<link rel="stylesheet" href="css/site.css?v=1ca6458c73">
 <script src="js/backend.js?v=e28f3e3564"></script>
 </head>
 <body>
@@ -1139,10 +1139,10 @@ function renderSpecial(){
     <div class="fx7b"><span class="fx7q" aria-hidden="true">&ldquo;</span><p class="fx7ey">Special trainer · Learnify Skill</p><h3>Revealing soon</h3><i class="fx7ln" aria-hidden="true"></i>
       <p>A special trainer is joining Learnify Skill to teach live, on screen, alongside our founders. Their name, story and the skills they will teach will be shared here very soon.</p></div></article>`;return}
   g.innerHTML=L.map((t,i)=>`<article class="fx7c${i%2?' rev':''}">
-    <div class="fx7ph"><div class="mph"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"></div><span class="fx7tag">Special trainer</span></div>
+    <div class="fx7ph">${t.img?`<div class="mph"><img src="${esc(strImg(t.img))}" alt="${esc(t.name)}, special trainer at Learnify Skill" loading="lazy"></div>`:`<div class="mph str-sil"><svg viewBox="0 0 120 150" aria-hidden="true"><circle cx="60" cy="52" r="26" fill="rgba(255,255,255,.85)"/><path d="M14 150c2-34 22-54 46-54s44 20 46 54z" fill="rgba(255,255,255,.85)"/></svg></div>`}<span class="fx7tag">Special trainer</span></div>
     <div class="fx7b"><span class="fx7q" aria-hidden="true">&ldquo;</span>
       <p class="fx7ey">${esc(t.role||'Special trainer · Learnify Skill')}</p><h3>${esc(t.name)}</h3><i class="fx7ln" aria-hidden="true"></i>
-      ${t.bio?`<p>${esc(t.bio)}</p>`:''}
+      ${t.bio?String(t.bio).split(/\n\s*\n/).map(x=>`<p>${esc(x.trim())}</p>`).join(''):''}
     </div></article>`).join('');
 }
 
@@ -1282,7 +1282,7 @@ function adminSettings(box){
     <div class="frow">${[['vijay','Vijay Ramawat'],['akash','Akash Patel']].map(([k,n])=>`<div class="fld"><span>${n}</span><div class="upl">${st[k]?`<img class="sq" src="${esc(blob(st[k]))}" alt="">`:''}<label class="bsm">${st[k]?'Replace photo':'Upload photo'}<input type="file" accept="image/*" data-ph="${k}" hidden></label></div></div>`).join('')}</div>
     <h2 style="margin-top:8px">Special trainers (home page)</h2>
     <small class="muted" style="display:block;margin:-4px 0 10px">Shown on the home page above the founders, as “Meet your special trainer”: photo, name, role and bio.</small>
-    <div class="strA">${strList().map((t,i)=>`<div class="strAi"><img src="${esc(strImg(t.img))}" alt=""><span><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</span><button type="button" class="bsm" data-strdel="${i}">Remove</button></div>`).join('')||'<p class="muted">No trainers yet.</p>'}</div>
+    <div class="strA">${strList().map((t,i)=>`<div class="strAi">${t.img?`<img src="${esc(strImg(t.img))}" alt="">`:'<span class="str-nop">No photo</span>'}<span><b>${esc(t.name)}</b>${t.role?`<small>${esc(t.role)}</small>`:''}</span><button type="button" class="bsm" data-strdel="${i}">Remove</button></div>`).join('')||'<p class="muted">No trainers yet.</p>'}</div>
     <div class="frow"><div class="fld"><label for="trN">Trainer name</label><input id="trN" placeholder="e.g. Riya Sharma"></div><div class="fld"><label for="trR">Role (optional)</label><input id="trR" placeholder="e.g. Meta Ads trainer"></div><div class="fld"><span>Photo</span><label class="bsm">Choose photo<input type="file" accept="image/*" id="trF" hidden></label></div></div>
     <div class="fld"><label for="trB">Bio (about the trainer)</label><textarea id="trB" rows="4" placeholder="Who they are, their experience, what they teach…"></textarea></div>
     <div class="abar" style="margin-top:0"><button type="button" class="btn btn-alt" id="trAdd">Add special trainer</button></div>
@@ -1302,8 +1302,7 @@ function adminSettings(box){
   const saveStr=async L=>{if(await save({trainers:L})){S.settings.trainers=L;renderSpecial();renderAdmin();msg('sMsg','Special trainers updated on the home page.',true)}};
   box.querySelectorAll('[data-strdel]').forEach(b=>b.onclick=()=>{const L=strList().slice();L.splice(+b.dataset.strdel,1);saveStr(L)});
   {const ab=document.getElementById('trAdd');if(ab)ab.onclick=async()=>{const n=document.getElementById('trN').value.trim(),r=document.getElementById('trR').value.trim(),bio=document.getElementById('trB').value.trim(),f=document.getElementById('trF').files[0];
-    if(!n){msg('sMsg','Please enter the trainer’s name.');return}if(!f){msg('sMsg','Please choose a photo.');return}
-    ab.disabled=true;const id=await upload(f,'sMsg');ab.disabled=false;if(!id)return;saveStr([...strList(),{name:n,role:r,bio,img:id}].slice(0,12))}}
+    if(!n){msg('sMsg','Please enter the trainer’s name.');return}ab.disabled=true;const id=f?await upload(f,'sMsg'):'';ab.disabled=false;if(f&&!id)return;saveStr([...strList(),{name:n,role:r,bio,img:id}].slice(0,12))}}
   box.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const id=await upload(file,'sMsg');if(id&&await save({[inp.dataset.ph]:id})){S.settings[inp.dataset.ph]=id;renderAdmin();msg('sMsg','Photo updated on the About page.',true)}});
   document.getElementById('sForm').onsubmit=async e=>{e.preventDefault();const n=document.getElementById('sW').value.replace(/\D/g,'');if(n&&n.length<10){msg('sMsg','Please enter a valid WhatsApp number.');return}const cp=+document.getElementById('sC').value,hd=+document.getElementById('sH').value,mp=+document.getElementById('sP').value;const pc=document.getElementById('sPc').value;const gv=i=>document.getElementById(i).value.trim();const manager={name:gv('mN'),role:gv('mR'),phone:gv('mP').replace(/\D/g,''),email:gv('mE'),community:gv('mC')};if(manager.community&&!/^https:\/\//.test(manager.community)){msg('sMsg','Community link must start with https://');return}if(await save({wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc,manager})){Object.assign(S.settings,{manager,wa:n,commissionPct:cp,holdDays:hd,minPayout:mp,promoCodes:pc.toUpperCase().split(/[\s,]+/).filter(Boolean)});renderAdmin();msg('sMsg','Saved.',true)}};
 }

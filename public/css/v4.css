@@ -1362,3 +1362,5 @@ wide text like an editorial profile */
 #special-trainers .fx7b>p:not(.fx7ey){max-width:none!important}
 #special-trainers .fx7n{display:none}
 @media(max-width:860px){#special-trainers .fx7c{grid-template-columns:1fr!important}#special-trainers .fx7ph{margin:14px 14px 0;aspect-ratio:4/4.4}}
+#special-trainers .fx7b>p:not(.fx7ey)+p:not(.fx7ey){margin-top:12px!important}
+.str-nop{width:44px;height:44px;border-radius:10px;background:#efe8ff;color:#7c3aed;font-size:9px;display:grid;place-items:center;text-align:center}
