@@ -1399,3 +1399,6 @@ wide text like an editorial profile */
 .cb9et b{font:800 18px/1.15 var(--hd);letter-spacing:-.01em;color:#fff}
 .cb9et small{font:600 12.5px/1.35 var(--bd)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(235,230,255,.78)!important}
 @media(max-width:600px){.cb9em{width:112px;height:112px}.cb9g{gap:8px;padding:10px;border-radius:24px}.cb9g .cb9i img{width:24px;height:24px}.cb9g .cb9i svg{width:21px;height:21px}.cb9c{width:48px;height:48px}.cb9c b{font-size:18px}}
+.lfwm-m{width:44px;height:44px;flex:none;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(124,31,232,.28))}
+.logo.lfwm{gap:8px}
+@media(max-width:600px){.lfwm-m{width:38px;height:38px}}
