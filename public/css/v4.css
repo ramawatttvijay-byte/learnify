@@ -1372,3 +1372,12 @@ wide text like an editorial profile */
 #special-trainers .fx7ph::after{display:none!important}
 #special-trainers .str-sil{aspect-ratio:4/5!important}
 @media(max-width:860px){#special-trainers .fx7ph{aspect-ratio:auto!important}}
+/* top-bar wordmark: clean, on-brand, highlighted */
+.logo.lfwm{display:inline-flex!important;align-items:center;gap:10px;text-decoration:none;line-height:1}
+.lfwm-i{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 21px/1 var(--hd);color:#fff;background:linear-gradient(135deg,#4b1ff5,#a60eef 60%,#ff0a8c);box-shadow:0 10px 22px -10px rgba(166,14,239,.75)}
+.lfwm-t{display:inline-flex;align-items:baseline;gap:6px;font:800 23px/1 var(--hd);letter-spacing:-.03em;white-space:nowrap}
+.lfwm-t b{font-weight:800;background:linear-gradient(90deg,#4b1ff5,#a60eef 65%,#ff0a8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lfwm-t span{color:#14143a}
+[data-theme="dark"] .lfwm-t span{color:#f3f1ff}
+[data-theme="dark"] .lfwm-t b{background:linear-gradient(90deg,#8b7bff,#c88bff 60%,#ff6bb5);-webkit-background-clip:text;background-clip:text}
+@media(max-width:600px){.lfwm-i{width:32px;height:32px;border-radius:10px;font-size:18px}.lfwm-t{font-size:20px;gap:5px}}
