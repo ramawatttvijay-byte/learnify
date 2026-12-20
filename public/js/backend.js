@@ -154,8 +154,8 @@
       if (!/^[6-9]\d{9}$/.test(phone)) { m.textContent = 'Please enter a valid 10-digit mobile number.'; m.className = 'co-msg bad'; f.phone.focus(); return; }
       const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
       try { await j('/lead', { method: 'POST', body: JSON.stringify({ name, phone, interest: f.interest.value, src: src || 'site', ref: savedRef() }) });
-        sh.querySelector('.cb5-in').innerHTML = `<div class="cb5-ok"><span class="cb5-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 class="co-t">Request received</h3><p class="cb5-s">Thanks ${esc(name.split(' ')[0])}! Our mentor will call you on +91 ${esc(phone)} within 24 hours.</p><button type="button" class="btn btn-main co-pay">Done</button></div>`;
-        sh.querySelector('.cb5-ok .btn').onclick = close;
+        sh.querySelector('.cb5-in').innerHTML = `<div class="cb5-ok"><span class="cb5-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3 class="co-t">Request received</h3><p class="cb5-s">Thanks ${esc(name.split(' ')[0])}! Our mentor will call you on +91 ${esc(phone)} within 24 hours.</p><a class="btn btn-main co-pay cb5wa" target="_blank" rel="noopener" href="https://wa.me/918398893178?text=${encodeURIComponent('Hi Learnify Skill, I requested a free call back.\nName: ' + name + '\nPhone: ' + phone + (f.interest.value ? '\nInterested in: ' + f.interest.value : ''))}">Message us on WhatsApp</a><button type="button" class="btn btn-alt co-pay">Done</button></div>`;
+        sh.querySelector('.cb5-ok .btn-alt').onclick = close;
       } catch (err) { m.textContent = err.message || 'Could not send. Please try again.'; m.className = 'co-msg bad'; b.disabled = false; b.textContent = 'Request a call back'; }
     };
   }
