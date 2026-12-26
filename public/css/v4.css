@@ -1464,3 +1464,19 @@ html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#f
  #mentors .fx7ph img{object-position:50% 14%!important}
  #mentors .fx7tag{left:12px!important;bottom:12px!important;font-size:10.5px!important;padding:7px 12px!important;letter-spacing:.12em!important}
 }
+/* Hero: the four skills turning in a 3D ring */
+.lfart{display:grid;place-items:center}
+.lfring{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%}
+.lfrot{position:absolute;left:50%;top:46%;width:270px;height:300px;margin:-150px 0 0 -135px;transform-style:preserve-3d;transform:rotateX(-6deg);animation:lfrot 26s linear infinite}
+.lfart:hover .lfrot{animation-play-state:paused}
+.lfcd{position:absolute;inset:0;transform:rotateY(calc(var(--i)*90deg)) translateZ(250px);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:22px;overflow:hidden;border:1px solid #e9e1ff;box-shadow:0 30px 60px -28px rgba(60,20,140,.45),0 2px 0 #efe8ff;display:flex;flex-direction:column}
+.lfcd img{width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;display:block}
+.lfcb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
+.lfcb small{font:600 12px var(--bd);color:#7a3cf0;letter-spacing:.01em}
+.lfcb b{font:800 19px/1.2 var(--hd);color:#14143a;letter-spacing:-.02em}
+.lfcb span{font:800 18px var(--hd);color:#6a1bf2;margin-top:4px}
+.lfcb s{font-weight:500;font-size:14px;color:#9a96b8;margin-right:4px}
+@keyframes lfrot{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(-360deg)}}
+.lfart .h9c1{z-index:3}
+@media(max-width:900px){.lfrot{width:172px;height:200px;margin:-100px 0 0 -86px}.lfcd{transform:rotateY(calc(var(--i)*90deg)) translateZ(140px);border-radius:16px}.lfcb{padding:10px 12px 12px}.lfcb b{font-size:15px}.lfcb span{font-size:14px}.lfcb small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.lfrot{animation:none}}
