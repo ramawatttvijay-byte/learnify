@@ -785,14 +785,15 @@ on('GET', '/leaderboard', async ({ db, url, user }) => {
   const st = (await db.collection('site').findOne({ _id: 'settings' })) || {};
   const ownEm = [...FULL_EARN, ...(Array.isArray(st.fullEarn) ? st.fullEarn : [])];
   const owners = new Set((await db.collection('users').find({ email: { $in: ownEm } }).toArray()).map(u => u._id));
-  if (owners.size) { const oc = await asFull(db, cs.filter(c => owners.has(c.affiliateId))); const by = Object.fromEntries(oc.map(c => [c._id, c])); cs = cs.map(c => by[c._id] || c); }
+  let dbg = [owners.size, 0, 0];
+  if (owners.size) { const oc = await asFull(db, cs.filter(c => owners.has(c.affiliateId))); dbg = [owners.size, oc.length, oc.reduce((a, c) => a + c.amount, 0), oc.map(c => String(c.orderId).slice(0, 12))]; const by = Object.fromEntries(oc.map(c => [c._id, c])); cs = cs.map(c => by[c._id] || c); }
   const tot = {};
   cs.forEach(c => { tot[c.affiliateId] = (tot[c.affiliateId] || 0) + c.amount; });
   const top = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 20);
   const ppl = await peopleById(db, top.map(t => t[0]));
   const all = Object.entries(tot).sort((a, b) => b[1] - a[1]);
   const mine = all.findIndex(([id]) => id === user._id);
-  return json({ range, top: top.map(([id, v]) => ({ ...(ppl[id] || person(null)), v, me: id === user._id || undefined })), myRank: mine < 0 ? null : mine + 1, myTotal: mine < 0 ? 0 : all[mine][1] });
+  return json({ range, top: top.map(([id, v]) => ({ ...(ppl[id] || person(null)), v, me: id === user._id || undefined })), myRank: mine < 0 ? null : mine + 1, myTotal: mine < 0 ? 0 : all[mine][1], ...(user.role === 'admin' ? { dbg } : {}) });
 }, { auth: true });
 
 on('POST', '/payouts', async ({ db, user, body }) => {
