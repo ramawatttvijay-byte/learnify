@@ -96,6 +96,9 @@ test('learn is locked until payment; Razorpay verify unlocks and pays referrer',
   await db.collection('site').updateOne({ _id: 'settings' }, { $set: { fullEarn: ['alice@x.com'] } }, { upsert: true });
   const affF = await call('GET', '/affiliate', undefined, alice);
   assert.equal(affF.data.all, 2499, 'owner account sees full sale amount'); assert.equal((await call('GET', '/leaderboard', undefined, alice)).data.top[0].v, 2499); assert.equal(affF.data.sales[0].amt, 2499); assert.equal(affF.data.balance, 0);
+  await db.collection('commissions').insertOne({ _id: 'c_manual', affiliateId: affF.data && (await db.collection('users').findOne({ email: 'alice@x.com' }))._id, title: 'Combo', amount: 4550, status: 'pending', releaseAt: new Date(Date.now() + 9e8), createdAt: new Date() });
+  assert.equal((await call('GET', '/affiliate', undefined, alice)).data.all, 2499 + 6999, 'hand-added sale counts at its full price');
+  await db.collection('commissions').deleteOne({ _id: 'c_manual' });
   await db.collection('site').updateOne({ _id: 'settings' }, { $set: { fullEarn: [] } });
   assert.equal(aff.data.referrals.length, 1);
   const lb = await call('GET', '/leaderboard?range=7d', undefined, alice);
