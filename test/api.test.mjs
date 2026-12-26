@@ -93,6 +93,10 @@ test('learn is locked until payment; Razorpay verify unlocks and pays referrer',
   assert.equal((await call('POST', '/pay/order', { kind: 'course', id: 'meta-ads' }, bob)).status, 409, 'already owned');
   const aff = await call('GET', '/affiliate', undefined, alice);
   assert.equal(aff.data.all, 1625); assert.equal(aff.data.pending, 1625); assert.equal(aff.data.balance, 0);
+  await db.collection('site').updateOne({ _id: 'settings' }, { $set: { fullEarn: ['alice@x.com'] } }, { upsert: true });
+  const affF = await call('GET', '/affiliate', undefined, alice);
+  assert.equal(affF.data.all, 2499, 'owner account sees full sale amount'); assert.equal(affF.data.sales[0].amt, 2499); assert.equal(affF.data.balance, 0);
+  await db.collection('site').updateOne({ _id: 'settings' }, { $set: { fullEarn: [] } });
   assert.equal(aff.data.referrals.length, 1);
   const lb = await call('GET', '/leaderboard?range=7d', undefined, alice);
   assert.equal(lb.data.top.length, 1); assert.equal(lb.data.top[0].n, 'Alice'); assert.equal(lb.data.top[0].v, 1625); assert.equal(lb.data.top[0].me, true); assert.equal(lb.data.top[0].em, 'al•••e@x.com'); assert.ok(!JSON.stringify(lb.data).includes('alice@x.com')); assert.equal(lb.data.myRank, 1);

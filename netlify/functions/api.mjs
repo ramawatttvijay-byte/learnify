@@ -458,10 +458,11 @@ on('DELETE', '/admin/certificates/:id', async ({ db, params }) => {
 /* ---------------- live updates for the dashboard bell ---------------- */
 on('GET', '/pulse', async ({ db, user, url }) => {
   const since = new Date(url.searchParams.get('since') || Date.now() - DAY);
-  const [cs, ps] = await Promise.all([
+  let [cs, ps] = await Promise.all([
     db.collection('commissions').find({ affiliateId: user._id, createdAt: { $gt: since } }).toArray(),
     db.collection('payouts').find({ userId: user._id, doneAt: { $gt: since } }).toArray()
   ]);
+  if (fullEarn(user, (await db.collection('site').findOne({ _id: 'settings' })) || {})) cs = await asFull(db, cs);
   const items = [
     ...cs.map(c => ({ t: 'sale', d: c.createdAt, title: 'New sale · +₹' + c.amount, body: `${c.buyerName} joined ${c.title}` })),
     ...ps.map(p => ({ t: 'payout', d: p.doneAt, title: p.status === 'paid' ? 'Payout sent · ₹' + p.amount : 'Payout rejected', body: p.status === 'paid' ? 'Sent to your ' + (p.method === 'bank' ? 'bank account' : 'UPI') : (p.note || 'Please check your KYC details') }))
@@ -497,6 +498,16 @@ const rk = n => String(process.env[n] || '').replace(/[\s"'`]/g, '');
 // Affiliate commission: a share of what the buyer paid (default 65%), rounded up to the next ₹5.
 // ₹2,499 course → ₹1,625; ₹6,999 combo → ₹4,550.
 const commissionPct = s => Math.min(90, Math.max(0, Number(s?.commissionPct ?? 65)));
+// Owner accounts whose dashboard shows the full amount each sale was paid, not the commission cut.
+const FULL_EARN = ['thevijayramawat@gmail.com'];
+const fullEarn = (user, s) => [...FULL_EARN, ...(Array.isArray(s?.fullEarn) ? s.fullEarn : [])].includes(String(user?.email || '').toLowerCase());
+const saleFull = o => (o ? (o.resale ? (o.listPrice || o.amount) : o.amount) : 0);
+async function asFull(db, cs) {
+  if (!cs.length) return cs;
+  const os = await db.collection('orders').find({ _id: { $in: cs.map(c => c.orderId) } }).toArray();
+  const by = Object.fromEntries(os.map(o => [o._id, o]));
+  return cs.map(c => (by[c.orderId] ? { ...c, amount: saleFull(by[c.orderId]) } : c));
+}
 const commissionFor = (amount, s) => Math.ceil((Number(amount) || 0) * commissionPct(s) / 100 / 5) * 5;
 
 async function razorpay(path, payload) {
@@ -691,7 +702,10 @@ on('POST', '/ref/click', async ({ db, body }) => {
 });
 
 on('GET', '/affiliate', async ({ db, user }) => {
-  const { cs, ps, pending, balance } = await walletOf(db, user._id);
+  const w0 = await walletOf(db, user._id);
+  const { ps, pending, balance } = w0;
+  const s0 = (await db.collection('site').findOne({ _id: 'settings' })) || {};
+  const cs = fullEarn(user, s0) ? await asFull(db, w0.cs) : w0.cs;
   const live = cs.filter(c => c.status !== 'cancelled');
   // "Today" = the last 24 hours, so a sale made late at night still shows until the same time next day.
   const t = Date.now(), sod = todayWindowStart();
