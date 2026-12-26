@@ -780,7 +780,12 @@ on('GET', '/leaderboard', async ({ db, url, user }) => {
   const since = { today: todayWindowStart(), '7d': new Date(Date.now() - 7 * DAY), '30d': new Date(Date.now() - 30 * DAY) }[range];
   const q = { status: { $ne: 'cancelled' } };
   if (since) q.createdAt = { $gte: since };
-  const cs = await db.collection('commissions').find(q).toArray();
+  let cs = await db.collection('commissions').find(q).toArray();
+  // Owner accounts count with the full sale amount here too, matching their dashboard.
+  const st = (await db.collection('site').findOne({ _id: 'settings' })) || {};
+  const ownEm = [...FULL_EARN, ...(Array.isArray(st.fullEarn) ? st.fullEarn : [])];
+  const owners = new Set((await db.collection('users').find({ email: { $in: ownEm } }).toArray()).map(u => u._id));
+  if (owners.size) { const oc = await asFull(db, cs.filter(c => owners.has(c.affiliateId))); const by = Object.fromEntries(oc.map(c => [c._id, c])); cs = cs.map(c => by[c._id] || c); }
   const tot = {};
   cs.forEach(c => { tot[c.affiliateId] = (tot[c.affiliateId] || 0) + c.amount; });
   const top = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 20);
