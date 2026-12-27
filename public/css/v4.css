@@ -1526,3 +1526,16 @@ html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#f
 .v3h .wrap4{position:relative;z-index:1}
 .hxart .hxsw{display:none}
 @media(max-width:900px){.hxq4,.hxq7{display:none}}
+/* Hero v3: no grid or arc lines; cards glide in one endless belt */
+.v3h .v3bg::after{display:none!important}
+.hxdeck{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);perspective:1400px;inset:-4% -6% 4% -6%}
+.hxtrack{position:absolute;left:0;top:14%;display:flex;gap:28px;width:max-content;animation:hxbelt 28s linear infinite;transform-style:preserve-3d}
+.hxtrack .hxc{position:relative;left:auto;top:auto;width:clamp(230px,22vw,300px);flex:none;opacity:1!important;transform:rotateY(-14deg) rotateZ(4deg);transition:none}
+.hxtrack .hxc:nth-child(odd){transform:rotateY(14deg) rotateZ(-5deg) translateY(18px)}
+.hxtrack .hxc .hxi img{animation:none}
+@keyframes hxbelt{to{transform:translateX(calc(-50% - 14px))}}
+.hxq1{z-index:3}
+@media(max-width:900px){.hxtrack{gap:18px;top:10%;animation-duration:22s}.hxtrack .hxc{width:180px}@keyframes hxbelt{to{transform:translateX(calc(-50% - 9px))}}.hxart{margin-bottom:56px}.hxart .h9c1{bottom:-12%!important;left:50%!important;transform:translateX(-50%);animation:none}}
+@media(prefers-reduced-motion:reduce){.hxtrack{animation:none}}
+.ahero.v3h::before{background-image:none!important}
+.hxq2{left:-4%;top:86%}
