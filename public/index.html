@@ -571,7 +571,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=2a37d008fb">
+<link rel="stylesheet" href="css/site.css?v=7b9f65bb07">
 <script src="js/backend.js?v=c5cd0110c6"></script>
 </head>
 <body>
@@ -597,6 +597,7 @@ footer nav a{text-decoration:none}
 <div data-page="home" class="ah">
 <header class="ahero v3h">
   <div class="v3bg" aria-hidden="true"></div>
+  <div class="hxbg" aria-hidden="true"><i class="hxw1"></i><i class="hxw2"></i><svg class="hxwave" viewBox="0 0 1440 260" preserveAspectRatio="none"><path d="M0 170C220 110 420 230 700 190S1180 60 1440 110V260H0Z"/></svg><i class="hxq hxq4"></i><i class="hxq hxq5"></i><i class="hxq hxq6"></i><i class="hxq hxq7"></i></div>
   <div class="wrap4 v3grid">
     <div class="v3copy">
       <p class="v3eye"><i></i><span data-tx="hero.eye" data-txl="Hero: small label above the headline">Learn · Build · Grow</span></p>
@@ -1518,7 +1519,6 @@ var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m'
 function set(){c.forEach(function(e,i){var p=(i-n+4)%4;e.className='hxc p'+p});dots.forEach(function(e,i){e.className=i===n?'on':''})}
 set();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function go(){n=(n+1)%4;set()}t=setInterval(go,3600);
-var a=document.querySelector('.hxart');a.addEventListener('mouseenter',function(){clearInterval(t)});a.addEventListener('mouseleave',function(){clearInterval(t);t=setInterval(go,3600)});
 document.addEventListener('visibilitychange',function(){clearInterval(t);if(!document.hidden)t=setInterval(go,3600)})})();</script>
 </body>
 </html>
