@@ -1480,3 +1480,36 @@ html:not(.inapp) body .ft3 a.btn,html:not(.inapp) body .ft3 a.btn:hover{color:#f
 .lfart .h9c1{z-index:3}
 @media(max-width:900px){.lfrot{width:172px;height:200px;margin:-100px 0 0 -86px}.lfcd{transform:rotateY(calc(var(--i)*90deg)) translateZ(140px);border-radius:16px}.lfcb{padding:10px 12px 12px}.lfcb b{font-size:15px}.lfcb span{font-size:14px}.lfcb small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.lfrot{animation:none}}
+/* Hero v2: tilted 3D course cards that take turns (two in view at a time) */
+.hxart{display:block;perspective:1600px}
+.hxsw{position:absolute;inset:-20% -40% -25% -10%;border-radius:50%;background:radial-gradient(60% 55% at 70% 45%,rgba(124,58,237,.42),rgba(168,85,247,.18) 45%,transparent 72%),radial-gradient(35% 30% at 95% 90%,rgba(91,33,182,.5),transparent 70%);filter:blur(6px);z-index:0}
+.hxdeck{position:absolute;inset:0;transform-style:preserve-3d;z-index:2}
+.hxc{position:absolute;left:4%;top:16%;width:54%;background:#fff;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 70px -30px rgba(60,20,150,.55),0 0 0 6px rgba(255,255,255,.55);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .9s ease,filter .9s ease;will-change:transform,opacity}
+.hxi{aspect-ratio:16/11;overflow:hidden;background:#2a0e6b}
+.hxi img{width:100%;height:100%;object-fit:cover;display:block}
+.hxb{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.hxb b{font:800 clamp(20px,2vw,26px)/1.15 var(--hd);color:#14143a;letter-spacing:-.02em}
+.hxb small{font:500 15px/1.35 var(--bd);color:#4b3d8f}
+.hxb span{font:800 clamp(22px,2.2vw,30px) var(--hd);color:#4b1ff5;margin-top:6px;letter-spacing:-.02em}
+.hxc.p0{z-index:4;transform:translate3d(0,0,60px) rotateY(16deg) rotateZ(-7deg);opacity:1}
+.hxc.p1{z-index:3;transform:translate3d(78%,8%,-40px) rotateY(-18deg) rotateZ(7deg);opacity:1}
+.hxc.p2{z-index:2;transform:translate3d(110%,14%,-260px) rotateY(-30deg) rotateZ(10deg) scale(.86);opacity:0}
+.hxc.p3{z-index:1;transform:translate3d(-40%,10%,-260px) rotateY(30deg) rotateZ(-12deg) scale(.86);opacity:0}
+.hxc:not([class*=" p"]){opacity:0}
+.hxc.p0 .hxi img{animation:hxzoom 3.6s ease-out both}
+@keyframes hxzoom{from{transform:scale(1.08)}}
+.hxq{position:absolute;width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,#a875ff,#5b1ff3 70%);box-shadow:inset -6px -8px 0 rgba(40,10,110,.35),0 14px 24px -10px rgba(75,31,245,.6);transform:rotate(28deg);z-index:1;animation:hxfl 6s ease-in-out infinite}
+.hxq1{left:42%;top:4%}.hxq2{left:-2%;top:70%;width:34px;height:34px;animation-delay:-2s}.hxq3{right:-4%;top:64%;width:30px;height:30px;animation-delay:-4s;opacity:.85}
+@keyframes hxfl{50%{transform:rotate(40deg) translateY(-14px)}}
+.hxch{position:absolute;right:2%;top:2%;width:72px;height:72px;z-index:1;fill:#8b5cf6;stroke:#a875ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;animation:hxfl 7s ease-in-out infinite -1s}
+.hxch rect{stroke:none}.hxch path{fill:none}
+.hxdots{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.hxdots i{width:8px;height:8px;border-radius:99px;background:rgba(75,31,245,.25);transition:width .4s,background .4s}
+.hxdots i.on{width:26px;background:#4b1ff5}
+.hxart .h9c1{z-index:5;left:-8%;top:auto;bottom:10%}
+@media(max-width:900px){.hxc{width:58%;left:2%;top:12%;border-radius:18px;box-shadow:0 26px 44px -22px rgba(60,20,150,.55),0 0 0 4px rgba(255,255,255,.55)}.hxb{padding:10px 12px 12px}.hxb small{font-size:12px}.hxb b{font-size:16px}.hxb span{font-size:18px}.hxc.p1{transform:translate3d(66%,8%,-40px) rotateY(-16deg) rotateZ(7deg)}.hxq{width:30px;height:30px}.hxch{width:48px;height:48px}.hxart .h9c1{left:0;bottom:4%}}
+@media(prefers-reduced-motion:reduce){.hxc,.hxq,.hxch,.hxc.p0 .hxi img{transition:none;animation:none}}
+.hxart .h9c1{top:auto!important;bottom:-6%!important;left:-6%!important}
+.hxc{top:9%}
+.hxdots{left:auto;right:6%;transform:none;bottom:-3%}
+@media(max-width:900px){.hxart .h9c1{bottom:-8%!important;left:0!important}.hxq1{left:56%}.hxc{top:6%}}

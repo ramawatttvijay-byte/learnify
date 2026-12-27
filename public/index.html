@@ -571,7 +571,7 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=843b609e38">
+<link rel="stylesheet" href="css/site.css?v=2a37d008fb">
 <script src="js/backend.js?v=c5cd0110c6"></script>
 </head>
 <body>
@@ -606,9 +606,12 @@ footer nav a{text-decoration:none}
       <ul class="h8t"><li>Live daily on Zoom</li><li>Simple Hinglish</li><li>Certificate with ID</li><li>Earn 65% as an affiliate</li></ul>
       
     </div>
-    <div class="h9art lfart" aria-hidden="true">
-      <div class="h9glow"></div>
-      <div class="lfring"><div class="lfrot"><div class="lfcd" style="--i:0"><img src="course-meta-v8.webp" alt="" width="640" height="400" fetchpriority="high"><div class="lfcb"><small>Digital Marketing</small><b>Meta Ads Mastery</b><span><s>₹4,999</s> ₹2,499</span></div></div><div class="lfcd" style="--i:1"><img src="course-video-v7.webp" alt="" width="640" height="400" loading="eager"><div class="lfcb"><small>Video Editing</small><b>Video Editing Mastery</b><span><s>₹4,999</s> ₹2,499</span></div></div><div class="lfcd" style="--i:2"><img src="course-ai-v7.webp" alt="" width="640" height="400" loading="eager"><div class="lfcb"><small>Artificial Intelligence</small><b>AI &amp; Automation</b><span><s>₹4,999</s> ₹2,499</span></div></div><div class="lfcd" style="--i:3"><img src="course-web-v8.webp" alt="" width="640" height="400" loading="eager"><div class="lfcb"><small>Web Development</small><b>Web Development</b><span><s>₹4,999</s> ₹2,499</span></div></div></div></div>
+    <div class="h9art hxart" aria-hidden="true">
+      <div class="hxsw"></div>
+      <i class="hxq hxq1"></i><i class="hxq hxq2"></i><i class="hxq hxq3"></i>
+      <svg class="hxch" viewBox="0 0 64 64"><rect x="8" y="40" width="9" height="16" rx="2"/><rect x="22" y="32" width="9" height="24" rx="2"/><rect x="36" y="24" width="9" height="32" rx="2"/><path d="M8 34 26 20l10 7L56 8"/><path d="M45 8h11v11"/></svg>
+      <div class="hxdeck"><div class="hxc" data-k="web"><div class="hxi"><img src="course-web-v8.webp" alt="" width="640" height="400" fetchpriority="high"></div><div class="hxb"><b>Web Development</b><small>Build modern websites with Claude</small><span>₹2,499</span></div></div><div class="hxc" data-k="meta"><div class="hxi"><img src="course-meta-v8.webp" alt="" width="640" height="400" fetchpriority="high"></div><div class="hxb"><b>Meta Ads</b><small>Grow any business with Meta Ads</small><span>₹2,499</span></div></div><div class="hxc" data-k="ai"><div class="hxi"><img src="course-ai-v7.webp" alt="" width="640" height="400" loading="lazy"></div><div class="hxb"><b>AI &amp; Automation</b><small>Get work done faster with AI tools</small><span>₹2,499</span></div></div><div class="hxc" data-k="video"><div class="hxi"><img src="course-video-v7.webp" alt="" width="640" height="400" loading="lazy"></div><div class="hxb"><b>Video Editing</b><small>Edit reels and videos with AI</small><span>₹2,499</span></div></div></div>
+      <div class="hxdots"><i></i><i></i><i></i><i></i></div>
       <div class="h9c h9c1"><i class="h9live"></i><span><b>Live classes every day</b><small>All 4 skills · on Zoom</small></span></div>
     </div>
   </div>
@@ -1511,5 +1514,11 @@ var f=document.getElementById('ws9f');if(!f)return;var m=f.querySelector('.ws9m'
     }catch(err){bad(err.message);b.disabled=false;b.textContent='Book my free slot'}});
 })();
 </script>
+<script>(function(){var d=document.querySelector('.hxdeck');if(!d)return;var c=[].slice.call(d.children),dots=[].slice.call(document.querySelectorAll('.hxdots i')),n=0,t;
+function set(){c.forEach(function(e,i){var p=(i-n+4)%4;e.className='hxc p'+p});dots.forEach(function(e,i){e.className=i===n?'on':''})}
+set();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function go(){n=(n+1)%4;set()}t=setInterval(go,3600);
+var a=document.querySelector('.hxart');a.addEventListener('mouseenter',function(){clearInterval(t)});a.addEventListener('mouseleave',function(){clearInterval(t);t=setInterval(go,3600)});
+document.addEventListener('visibilitychange',function(){clearInterval(t);if(!document.hidden)t=setInterval(go,3600)})})();</script>
 </body>
 </html>
