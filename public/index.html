@@ -571,10 +571,22 @@ footer nav a{text-decoration:none}
 @media(max-width:860px){.ftg{grid-template-columns:repeat(2,minmax(0,1fr))}.ftb{grid-column:1/-1}}
 
 </style>
-<link rel="stylesheet" href="css/site.css?v=8f3b8e2dba">
+<link rel="stylesheet" href="css/site.css?v=c4911d4b06">
 <script src="js/backend.js?v=c5cd0110c6"></script>
 </head>
 <body>
+<div class="nyov" id="nyov" role="dialog" aria-modal="true" aria-labelledby="nyovT" hidden>
+  <canvas class="nyfw" id="nyfw" aria-hidden="true"></canvas>
+  <div class="nyov-in">
+    <img src="logo-mark.webp" alt="" width="64" height="64" class="nyov-logo">
+    <p class="nyov-eye">Learnify Skill wishes you</p>
+    <h2 id="nyovT"><span class="nyov-h">Happy New Year</span><span class="nyov-y">2027</span></h2>
+    <p class="nyov-sub">Naya saal, nayi skill, nayi kamai. Aapko aur aapke parivaar ko naye saal ki dher saari shubhkamnayein!</p>
+    <button type="button" class="nyov-go" id="nyovGo">Website dekho →</button>
+  </div>
+  <button type="button" class="nyov-x" id="nyovX" aria-label="Close">×</button>
+</div>
+<div class="nylights" aria-hidden="true"><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i><i style="--d:0.9s;--c:#a855f7"></i><i style="--d:1.2s;--c:#4ade80"></i><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i><i style="--d:0.9s;--c:#a855f7"></i><i style="--d:1.2s;--c:#4ade80"></i><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i><i style="--d:0.9s;--c:#a855f7"></i><i style="--d:1.2s;--c:#4ade80"></i><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i><i style="--d:0.9s;--c:#a855f7"></i><i style="--d:1.2s;--c:#4ade80"></i><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i><i style="--d:0.9s;--c:#a855f7"></i><i style="--d:1.2s;--c:#4ade80"></i><i style="--d:0.0s;--c:#f5b301"></i><i style="--d:0.3s;--c:#ff4d8d"></i><i style="--d:0.6s;--c:#22d3ee"></i></div>
 
 <div class="prog" id="prog" aria-hidden="true"></div>
 <nav aria-label="Main">
@@ -1522,5 +1534,16 @@ function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTrans
 for(var i=0;i<N;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,s:.4+Math.random()*1.1,w:Math.random()*6.28,c:Math.random()<.25});
 var on=true;document.addEventListener('visibilitychange',function(){on=!document.hidden;if(on)requestAnimationFrame(t)});
 function t(){if(!on)return;x.clearRect(0,0,W,H);for(var i=0;i<f.length;i++){var p=f[i];p.y+=p.s;p.w+=.01;p.x+=Math.sin(p.w)*.5;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=p.c?'rgba(245,179,1,.75)':'rgba(255,255,255,.95)';x.shadowColor='rgba(124,58,237,.7)';x.shadowBlur=7;x.fill()}requestAnimationFrame(t)}requestAnimationFrame(t)})();</script>
+<script>(function(){var end=new Date('2027-01-11T00:00:00+05:30');if(new Date()>end)return;document.documentElement.classList.add('ny27on');
+var o=document.getElementById('nyov');if(!o)return;var seen=false;try{seen=sessionStorage.getItem('ny27')}catch(e){}if(seen||document.documentElement.classList.contains('inapp'))return;
+o.hidden=false;document.documentElement.style.overflow='hidden';var still=matchMedia('(prefers-reduced-motion: reduce)').matches,run=!still,raf;
+function close(){o.classList.add('out');run=false;try{sessionStorage.setItem('ny27','1')}catch(e){}document.documentElement.style.overflow='';setTimeout(function(){o.hidden=true},500);document.removeEventListener('keydown',k)}
+function k(e){if(e.key==='Escape')close()}document.addEventListener('keydown',k);
+document.getElementById('nyovX').onclick=close;document.getElementById('nyovGo').onclick=close;setTimeout(function(){document.getElementById('nyovGo').focus()},50);
+if(still)return;var c=document.getElementById('nyfw'),x=c.getContext('2d'),W,H,P=[],dpr=Math.min(2,devicePixelRatio||1),C=['#f5b301','#ffe08a','#ff4d8d','#a855f7','#22d3ee','#ffffff','#4ade80'];
+function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+function burst(){var bx=W*(.12+Math.random()*.76),by=H*(.12+Math.random()*.4),col=C[Math.floor(Math.random()*C.length)],n=70;for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=2+Math.random()*3.2;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.3?'#ffffff':col})}}
+var tk=0;function t(){if(!run){x.clearRect(0,0,W,H);return}x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+if(tk++%28===0)burst();for(var i=P.length-1;i>=0;i--){var p=P[i];p.vx*=.985;p.vy=p.vy*.985+.045;p.x+=p.vx;p.y+=p.vy;p.l-=.012;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill()}x.globalAlpha=1;raf=requestAnimationFrame(t)}burst();burst();t()})();</script>
 </body>
 </html>
